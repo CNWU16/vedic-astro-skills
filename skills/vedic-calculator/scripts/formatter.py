@@ -113,6 +113,12 @@ def format_structured_data(chart, transit_data, meta, user_info):
         if 'UL' in sp:
             lines.append(f"| UL (Upapada Lagna) | {sp['UL']['sign']} | {sp['UL']['house']} | 婚姻/伴侣宫 |")
         lines.append("")
+
+    # 反差信号：板块 1 反差句的开关，calc 判（读法见 vedic-core SKILL 板块 1）
+    lc = chart.get('lagna_contrast')
+    if lc:
+        lines.append(f"**反差信号**（板块 1 反差句开关 · calc 判，禁手推）：{lc['text']}")
+        lines.append("")
     
     # === 量化数据 ===
     lines.append("## 量化数据\n")

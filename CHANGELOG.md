@@ -18,6 +18,8 @@ All notable changes to this project will be documented in this file.
   VRY 补救只认大运星本身是成立 VRY 的宫主。节点定位星正负同时成立只记负面。五大贤者「受凶星相位」只管本节。
 - core Step 0 第 1 条与板块 1：上升星座只是底色，命主星与坐在、照着上升宫的星逐颗改第一印象，按 1 宫诊断的读法，月亮那层留在月亮；
   反差信号只认四条（AL 6/8/12、上升与月亮一奇一偶、主星天生相敌、命主星 D1 强 D9 弱），去掉「等」。
+- calculator engine v1.0.6：四条反差信号下沉为 `lagna_contrast`，`structured_data.md`「特殊点位」表下印「反差信号」一行（无信号写「无」）；
+  板块 1 与 Step 0 改为照读、禁手推（读盘路径没有这一行时按四条自判并注明）。24 盘基线只多这个键。
 
 ## [Unreleased] - 2026-11-14
 

@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.0.5"
+ENGINE_VERSION = "v1.0.6"
 
 
 def ayanamsa_value(jd):
@@ -556,6 +556,34 @@ def calc_yoga_prescan(lagna_sign_idx, planets, house_lords, graha_drishti, mutua
                        'house': sh, 'sign': planets.get(star, {}).get('sign')}
     res['mahapurusha'] = maha
     return res
+
+# 板块 1 反差句的结构性信号（2026-11-29，产品 T-167 第 3 条判法下沉；读法见 vedic-core SKILL 板块 1，禁手推）。
+# 四条：AL 落上升起 6/8/12 宫；上升与月亮一奇一偶（元素不同且不属火风、土水两组）；命主星与月亮所在星座主星
+# 任一方视对方为天生敌（BPHS 自然友敌表）；命主星 D1 入旺／MT／本座而 D9 落陷／敌座。
+# 文字与产品 worker/validators/backfill._lagna_contrast 逐字一致，产品可直接换读。
+_ELEMENT_CN = ('火', '土', '风', '水')  # sign_idx % 4
+_D1_STRONG = {'exalted': '入旺', 'moolatrikona': '入 MT', 'own_sign': '本座'}
+_D9_WEAK = {'debilitated': '落陷', 'enemy': '落敌座'}
+
+
+def calc_lagna_contrast(lagna, planets, dignity, varga_internal, special_points, natural_rel):
+    """返回 {'signals': [...], 'text': '；' 连接，无信号为 '无'}。"""
+    signals = []
+    al_house = (special_points.get('AL') or {}).get('house')
+    if al_house in (6, 8, 12):
+        signals.append(f'AL 落上升起第 {al_house} 宫')
+    li, mi = lagna['sign_idx'], planets['Moon']['sign_idx']
+    if li % 2 != mi % 2:
+        signals.append(f'上升{_ELEMENT_CN[li % 4]}象、月亮{_ELEMENT_CN[mi % 4]}象')
+    lord1, lord_m = SIGN_LORDS[li], SIGN_LORDS[mi]
+    if lord1 != lord_m and (lord_m in natural_rel[lord1]['enemy'] or lord1 in natural_rel[lord_m]['enemy']):
+        signals.append(f'上升主星{lord1}、月亮所在星座主星{lord_m}自然相敌')
+    d1 = (dignity.get(lord1) or {}).get('basic')
+    d9 = (((varga_internal.get('D9') or {}).get('dignity') or {}).get(lord1) or {}).get('dignity')
+    if d1 in _D1_STRONG and d9 in _D9_WEAK:
+        signals.append(f'命主星{lord1} D1 {_D1_STRONG[d1]}、D9 {_D9_WEAK[d9]}')
+    return {'signals': signals, 'text': '；'.join(signals) or '无'}
+
 
 def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
     """落陷解除（Neecha Bhanga）证据：每颗 D1 落陷星（七曜）逐式核，读法与档位口径见 p1_p12.md P7（2026-10-30）。
@@ -1115,6 +1143,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     
     # 15. Special Points (AL, UL)
     special_points = calc_special_points(lagna, planets)
+    lagna_contrast = calc_lagna_contrast(lagna, planets, dignity_data, varga_internal, special_points, NATURAL_REL)  # 板块1 反差信号（禁手推）
     
     # 16. 过运：engine 不再给（旧 calc_transits 把本机墙上时间当 UT，且 skill 内无消费者）；
     #     过运一律走 transit.py。
@@ -1168,6 +1197,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         'dignity': dignity_data,
         'd9_dignity': d9_dignity,
         'varga_internal': varga_internal,
+        'lagna_contrast': lagna_contrast,
         'combustion': combustion,
         'karakas': karakas,
         'graha_drishti': graha_drishti,
