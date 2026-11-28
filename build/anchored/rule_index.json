@@ -1,14 +1,14 @@
 {
- "source_commit": "9e61bac5a9a4",
- "generated_at": "2026-11-12T20:38:49Z",
+ "source_commit": "d029653d43cd",
+ "generated_at": "2026-11-28T15:41:16Z",
  "repo": "vedic-astrology-skills",
- "anchor_count": 311,
- "section_count": 123,
+ "anchor_count": 313,
+ "section_count": 124,
  "file_hashes": {
-  "SKILL.md": "8f8eed14f127",
-  "resources/p1_p12.md": "f6ca03ab0bf7",
-  "resources/yogas.md": "9d022da701a4",
-  "resources/house_framework.md": "54540b7e3141",
+  "SKILL.md": "a475f729ca8d",
+  "resources/p1_p12.md": "48f3b20bd408",
+  "resources/yogas.md": "1186d410aa20",
+  "resources/house_framework.md": "324ed8437cb6",
   "resources/qa_rules.md": "ddd22c651777",
   "resources/synthesis.md": "f939d473c599"
  },
@@ -291,7 +291,7 @@
    "file": "SKILL.md",
    "level": "L2",
    "title": "1. 上升星座 + 命主星",
-   "text": "```\n1. 上升星座 + 命主星\n   - 上升星座 → 人生舞台基调\n   - 命主星 → 落宫+状态速览（详细审计留给Step 1）\n   - 一句话：\"你这盘的主角是[命主星]，站在[落宫]的舞台上\"\n\n2. 月亮概况\n   - 落座+落宫 → 内心底色\n   - 盈月/亏月 → 天然属性（外显/续航合成规则见p1_p12 P2.5——亏月削弱的是续航不是外显度）\n\n3. 当前大运\n   - 当前Mahadasha + Antardasha → 人生处于什么阶段\n   - 一句话定性：\"你现在正在经历[大运星]掌控的人生阶段\"\n\n4. 九星力量一览表\n   | 排名 | 行星 | Shadbala | 状态速览 |\n   |------|------|---------|---------|\n   | 1    | [星] | [%]     | [最强/入旺/...] |\n   | ...  | ...  | ...     | ... |\n   | 9    | [星] | [%]     | [最弱/落陷/...] |\n   ⚠️ Rahu/Ketu 无 Shadbala：排名与百分比留空（\"—\"），状态速览按尊贵度+落宫定性\n\n   一句话：\"你全盘最强的牌是[星]，最需要注意的短板是[星]\"\n```"
+   "text": "```\n1. 上升星座 + 命主星\n   - 上升：星座的元素、模式、守护星是底色；坐在、照着上升宫的星各带来什么，和底色合起来，就是别人第一眼看到的这个人。反差信号（板块 1 四条）一条都不成立，这个人表里一致，别人刚认识他看到的就是他本来的样子；有信号，才按信号写里外的不同。\n   - 命主星落在哪、处境如何，坐在上升宫的星，照着上升宫的星，照合成判法（synthesis.md）逐颗问它们怎么改第一印象，\"几样各在自己那一层起作用，不是比输赢\"；每颗星的样子按 1 宫诊断的读法（house_framework；板块 1 定稿时按这份报告自己的 1 宫诊断），不按星的泛泛性质（木星不一定是软、热心）\n   - 命主星 → 落宫+状态速览（详细审计留给Step 1）\n   - 一句话：\"你这盘的主角是[命主星]，站在[落宫]的舞台上\"\n\n2. 月亮概况\n   - 落座+落宫 → 内心底色\n   - 月亮：把落座、落宫、盈亏和影响月亮的星合起来判，外显方向照 p1_p12 P2.5；月亮那层留在月亮，不挪到第一眼\n   - 盈月/亏月 → 天然属性（自然吉凶唯一名单见 p1_p12 P1.2；外显/续航合成规则见p1_p12 P2.5——亏月削弱的是续航不是外显度）\n\n3. 当前大运\n   - 当前Mahadasha + Antardasha → 人生处于什么阶段\n   - 一句话定性：\"你现在正在经历[大运星]掌控的人生阶段\"\n\n4. 九星力量一览表\n   | 排名 | 行星 | Shadbala | 状态速览 |\n   |------|------|---------|---------|\n   | 1    | [星] | [%]     | [最强/入旺/...] |\n   | ...  | ...  | ...     | ... |\n   | 9    | [星] | [%]     | [最弱/落陷/...] |\n   ⚠️ Rahu/Ketu 无 Shadbala：排名与百分比留空（\"—\"），状态速览按尊贵度+落宫定性\n\n   一句话：\"你全盘最强的牌是[星]，最需要注意的短板是[星]\"\n```"
   },
   {
    "id": "A-SK-3dafb31a",
@@ -1022,6 +1022,20 @@
    "text": "```\nCore-Driver (1宫主) = 忠诚者\n  → 永远服务盘主，力量越强越好\n\nYogakaraka (同掌吉凶宫) = CEO\n  → 同时管三角宫和角宫，最高价值\n\nFaithful (5/9宫主) = 盟友\n  → 三角宫主，天然吉利\n\nTrader (2/4/7/10宫主) = 交易者\n  → Kendradhipati法则：吉星管角宫→变怠工，凶星管角宫→变自律\n\nGrowth-Hacker (3/6/11宫主) = 竞争者\n  → 带毒增长，力量越强副作用越大\n\nDestroyer (8/12宫主) = 清理者\n  → 擅长结束和清理，科研/审计/海外有价值\n```"
   },
   {
+   "id": "A-P12-a439321a",
+   "file": "resources/p1_p12.md",
+   "level": "L1",
+   "title": "P1.2 自然吉凶名单（全 skill 唯一口径）",
+   "text": "### P1.2 自然吉凶名单（全 skill 唯一口径）"
+  },
+  {
+   "id": "A-P12-ae9e13b7",
+   "file": "resources/p1_p12.md",
+   "level": "L2",
+   "title": "自然吉星 = Jupiter / Venus / Mercury / 盈月",
+   "text": "```\n自然吉星 = Jupiter / Venus / Mercury / 盈月\n自然凶星 = Saturn / Mars / Sun（温和）/ Rahu / Ketu / 亏月\n```"
+  },
+  {
    "id": "A-P12-7c966796",
    "file": "resources/p1_p12.md",
    "level": "L1",
@@ -1033,7 +1047,7 @@
    "file": "resources/p1_p12.md",
    "level": "L2",
    "title": "Soft-Betrayal（欺骗性风险）：",
-   "text": "```\nSoft-Betrayal（欺骗性风险）：\n  触发条件：自然吉星（Jupiter/Venus/Mercury/Moon）担任GH或Destroyer角色\n  典型案例：\n    Jupiter掌6 = 过度扩张导致崩盘\n    Venus掌8 = 沉溺感官导致毁灭\n    Jupiter掌12 = 无节制的精神追求导致现实脱节\n  审计要求：分析中必须标注\"欺骗性风险\"\n  人话翻译：\"这颗星看着友善，但它管的事不友善\"\n  禁止：美化为\"成长的力量\"\"深层的智慧\"\n\nHard-Construction（高压红利）：\n  触发条件：自然凶星（Saturn/Mars/Rahu/Ketu）担任Core-Driver或Yogakaraka角色\n  典型案例：\n    Saturn为Yogakaraka = 极度自律出成果\n    Mars为Core-Driver = 过程痛苦但结果是真的\n  审计要求：分析中必须标注\"高压红利\"\n  人话翻译：\"过程苦但结果是真的\"\n  禁止：淡化过程的痛苦，不能只说结果好\n```"
+   "text": "```\nSoft-Betrayal（欺骗性风险）：\n  触发条件：自然吉星（见 P1.2，月亮只算盈月）担任GH或Destroyer角色\n  典型案例：\n    Jupiter掌6 = 过度扩张导致崩盘\n    Venus掌8 = 沉溺感官导致毁灭\n    Jupiter掌12 = 无节制的精神追求导致现实脱节\n  审计要求：分析中必须标注\"欺骗性风险\"\n  人话翻译：\"这颗星看着友善，但它管的事不友善\"\n  禁止：美化为\"成长的力量\"\"深层的智慧\"\n\nHard-Construction（高压红利）：\n  触发条件：自然凶星（见 P1.2，含 Sun 与亏月）担任Core-Driver或Yogakaraka角色\n  典型案例：\n    Saturn为Yogakaraka = 极度自律出成果\n    Mars为Core-Driver = 过程痛苦但结果是真的\n  审计要求：分析中必须标注\"高压红利\"\n  人话翻译：\"过程苦但结果是真的\"\n  禁止：淡化过程的痛苦，不能只说结果好\n```"
   },
   {
    "id": "A-P12-385ea260",
@@ -1173,7 +1187,7 @@
    "file": "resources/p1_p12.md",
    "level": "L2",
    "title": "入旺(Exalted) = F1赛车（最高性能）",
-   "text": "```\n入旺(Exalted) = F1赛车（最高性能）\nMoolatrikona(MT) = 特等座驾\n入庙(Own) = 豪华车（在自己家，舒适）\n友方(Friend) = 普通车（还行）\n中性(Neutral) = 一般\n敌方(Enemy) = 破车（不舒服）\n落陷(Debilitated) = 故障车\n⚠️ 死敌(great_enemy)/至友(great_friend)两档不在本车表内——它们属\"环境兼容\"轴，见下方\n   \"复合尊贵度=敌方/死敌 -> 客居他乡\"、\"=至友/友方 -> 如鱼得水\"。关键：great_enemy 是\n   敌友关系档、偏弱但能量未反转，≠ 落陷(debilitated)；engine 已按 Panchadha Maitri 分出\n   这两档，禁把 great_enemy 写成\"落陷/陷落\"（落陷专指 debilitated 第9档）。\n\n落陷解除(Neecha Bhanga)——❌ 禁手推：读 structured_data「落陷解除」表（calc 逐式核，含证据、去重、档位）。\n  解除式（Phaladeepika 第 7 章，有出处，计数）：\n    7.26/29/30  落座主（所落之座的主）或旺主（入旺之座的主）在 Lagna 或 Moon 起角宫——两主各算一式\n    7.27        落座主与旺主互为角宫\n    7.28        受落座主照射（本星落吉位时加强）\n    7.3         落陷且逆行、落吉位（非 6/8/12 宫）、不燃烧\n  缓冲项（旧\"补救六条\"里无出处的几条，只进叙述、不计数）：本星在角宫、受木金水月照、旺主在三方宫、\n    落座主旺庙友且六力≥100%、与旺主同宫（出处待核）。\n  \"旺主\"另读（注：在落陷之座入旺的星）见表中\"旺主另读\"列：两读档位不同时叙述并列写，大运计数按正文读法。\n  档位（叙述档，不是百分比）：\n    落陷 / 落陷有缓冲     → 按落陷读\n    落陷解除（1 式）      → 仍按落陷读，叙述注明\"有解\"\n    落陷解除·多重（≥2 式）→ 落陷明显缓解，叙述按\"艰难但有托底\"\n    大运不计落陷（独立式≥3，表中\"是\"）→ house_framework 大运负面条件2 不计落陷；燃烧/败相若在仍计\n  基础率（1950–2009 年 3,000 盘的 1,709 颗落陷星）：≥1 式 90%、≥2 式 44%、≥3 式 20%——\n    \"有没有解除\"几乎人人都有，分不开盘，只能按档读；❌ 禁把单式写成\"落陷已取消\"。\n\n  结算顺序（唯一，以本节为准）：\n    ① D1 尊贵度原值（calc）→ ② 落陷解除档（calc，上表）＝ D1 最终状态\n    ③ 逆行只记\"得力\"（P2），不改档；落陷逆行落吉位已在 ② 的 7.3 计过，不再加\n    ④ D9 层（Step 2）只定承载，不回写 D1 最终状态：Vargottama 三分类；D9 落陷且非 Vargottama 的星查 Pushkara 补丁减一档\n      （落陷 Vargottama 不查 Pushkara）。D1 落陷解除与 D9 层各算各的，❌ 不把 D9 的缓和再加回 D1\n    下游（core 各步、house_framework、合盘）一律读 ② 的档位，❌ 不按原始 debilitated 重判——执行见下方\"下游读法\"\n\n  下游读法（唯一；SKILL 各步只放指针，不复写）：\n    一颗落陷星不论以什么身份出现——本星、格局参与星、宫主、天然指示星（Bhava Karaka）、其他星或节点的定位星、大运／小运主星——都按 ② 的档位读：\n    | 档位 | 格局参与星（yogas Step 2） | 宫主／定位星 | Bhava Karaka | 叙述 |\n    | 落陷／有缓冲／单式 | 受损：增益×0.2 | 受损 | 基础设施受损 | 单式注明\"有解\" |\n    | 多重 | 弱：低实现但有潜力，不按×0.2（六力再高也最高到弱档） | 偏弱、有托底 | 基础设施部分受损（有托底） | 艰难但有托底 |\n    由它推出的评级（力量排序、格局等级、宫位、专题、蓝图、大运基调）同样按档位。\n    不受本表影响：大运负面条件2 只看\"大运不计落陷\"列；燃烧、战败、Shadbala<100% 照旧另算，不因落陷解除抵消。\n    反方向：P7.2 判了[表强实弱]的入旺／根本三角星，作宫主、参与星、定位星时按实际受损项与六力判档，❌ 不按\"入旺\"抬高。\n\n  ⚠️ D9入旺/D9强不在上述解除式内——D1弱+D9强不构成落陷解除，\n    唯一裁决见下方\"身份继承矩阵补充档\"\n\nPushkara补丁（唯一定义——D9审计\"落陷检查Pushkara补丁\"指的就是本条）：\n  Pushkara Navamsa = 行星落在滋养性的navamsa区段（每星座固定两个），\n    落入者受滋养保护——受损/落陷行星获得恢复力缓冲，困境后能回血；\n  Pushkara Bhaga = 星座内一个精确滋养度数点，效力更强的点状加持。\n  判定：❌ 不要自行按度数推算——structured_data 的\n  \"Pushkara Navamsa（滋养保护区）/ Pushkara Bhaga（精确滋养度）\"行由calc精确计算，直接读。\n  应用（D9 层，Step 2）：D9 落陷且非 Vargottama 的星在Pushkara → 违约程度减轻一档（如\"违约\"缓和为\"艰难但可恢复\"），不回写 D1 最终状态（结算顺序④）；\n        正常星在Pushkara → 顺境更稳，锦上添花，一句带过即可。\n\n  ⚠️ 解除式由 calc 逐条核完，模型只读表；表里证据与盘面对不上时报 calc 问题，❌ 不自行改档\n```"
+   "text": "```\n入旺(Exalted) = F1赛车（最高性能）\nMoolatrikona(MT) = 特等座驾\n入庙(Own) = 豪华车（在自己家，舒适）\n友方(Friend) = 普通车（还行）\n中性(Neutral) = 一般\n敌方(Enemy) = 破车（不舒服）\n落陷(Debilitated) = 故障车\n⚠️ 死敌(great_enemy)/至友(great_friend)两档不在本车表内——它们属\"环境兼容\"轴，见下方\n   \"复合尊贵度=敌方/死敌 -> 客居他乡\"、\"=至友/友方 -> 如鱼得水\"。关键：great_enemy 是\n   敌友关系档、偏弱但能量未反转，≠ 落陷(debilitated)；engine 已按 Panchadha Maitri 分出\n   这两档，禁把 great_enemy 写成\"落陷/陷落\"（落陷专指 debilitated 第9档）。\n\n落陷解除(Neecha Bhanga)——❌ 禁手推：读 structured_data「落陷解除」表（calc 逐式核，含证据、去重、档位）。\n  解除式（Phaladeepika 第 7 章，有出处，计数）：\n    7.26/29/30  落座主（所落之座的主）或旺主（入旺之座的主）在 Lagna 或 Moon 起角宫——两主各算一式\n    7.27        落座主与旺主互为角宫\n    7.28        受落座主照射（本星落吉位时加强）\n    7.3         落陷且逆行、落吉位（非 6/8/12 宫）、不燃烧\n  缓冲项（旧\"补救六条\"里无出处的几条，只进叙述、不计数）：本星在角宫、受木金水与盈月照、旺主在三方宫、\n    落座主旺庙友且六力≥100%、与旺主同宫（出处待核）。\n  \"旺主\"另读（注：在落陷之座入旺的星）见表中\"旺主另读\"列：两读档位不同时叙述并列写，大运计数按正文读法。\n  档位（叙述档，不是百分比）：\n    落陷 / 落陷有缓冲     → 按落陷读\n    落陷解除（1 式）      → 仍按落陷读，叙述注明\"有解\"\n    落陷解除·多重（≥2 式）→ 落陷明显缓解，叙述按\"艰难但有托底\"\n    大运不计落陷（独立式≥3，表中\"是\"）→ house_framework 大运负面条件2 不计落陷；燃烧/败相若在仍计\n  基础率（1950–2009 年 3,000 盘的 1,709 颗落陷星）：≥1 式 90%、≥2 式 44%、≥3 式 20%——\n    \"有没有解除\"几乎人人都有，分不开盘，只能按档读；❌ 禁把单式写成\"落陷已取消\"。\n\n  结算顺序（唯一，以本节为准）：\n    ① D1 尊贵度原值（calc）→ ② 落陷解除档（calc，上表）＝ D1 最终状态\n    ③ 逆行只记\"得力\"（P2），不改档；落陷逆行落吉位已在 ② 的 7.3 计过，不再加\n    ④ D9 层（Step 2）只定承载，不回写 D1 最终状态：Vargottama 三分类；D9 落陷且非 Vargottama 的星查 Pushkara 补丁减一档\n      （落陷 Vargottama 不查 Pushkara）。D1 落陷解除与 D9 层各算各的，❌ 不把 D9 的缓和再加回 D1\n    下游（core 各步、house_framework、合盘）一律读 ② 的档位，❌ 不按原始 debilitated 重判——执行见下方\"下游读法\"\n\n  下游读法（唯一；SKILL 各步只放指针，不复写）：\n    一颗落陷星不论以什么身份出现——本星、格局参与星、宫主、天然指示星（Bhava Karaka）、其他星或节点的定位星、大运／小运主星——都按 ② 的档位读：\n    | 档位 | 格局参与星（yogas Step 2） | 宫主／定位星 | Bhava Karaka | 叙述 |\n    | 落陷／有缓冲／单式 | 受损：增益×0.2 | 受损 | 基础设施受损 | 单式注明\"有解\" |\n    | 多重 | 弱：低实现但有潜力，不按×0.2（六力再高也最高到弱档） | 偏弱、有托底 | 基础设施部分受损（有托底） | 艰难但有托底 |\n    由它推出的评级（力量排序、格局等级、宫位、专题、蓝图、大运基调）同样按档位。\n    不受本表影响：大运负面条件2 只看\"大运不计落陷\"列；燃烧、战败、Shadbala<100% 照旧另算，不因落陷解除抵消。\n    反方向：P7.2 判了[表强实弱]的入旺／根本三角星，作宫主、参与星、定位星时按实际受损项与六力判档，❌ 不按\"入旺\"抬高。\n\n  ⚠️ D9入旺/D9强不在上述解除式内——D1弱+D9强不构成落陷解除，\n    唯一裁决见下方\"身份继承矩阵补充档\"\n\nPushkara补丁（唯一定义——D9审计\"落陷检查Pushkara补丁\"指的就是本条）：\n  Pushkara Navamsa = 行星落在滋养性的navamsa区段（每星座固定两个），\n    落入者受滋养保护——受损/落陷行星获得恢复力缓冲，困境后能回血；\n  Pushkara Bhaga = 星座内一个精确滋养度数点，效力更强的点状加持。\n  判定：❌ 不要自行按度数推算——structured_data 的\n  \"Pushkara Navamsa（滋养保护区）/ Pushkara Bhaga（精确滋养度）\"行由calc精确计算，直接读。\n  应用（D9 层，Step 2）：D9 落陷且非 Vargottama 的星在Pushkara → 违约程度减轻一档（如\"违约\"缓和为\"艰难但可恢复\"），不回写 D1 最终状态（结算顺序④）；\n        正常星在Pushkara → 顺境更稳，锦上添花，一句带过即可。\n\n  ⚠️ 解除式由 calc 逐条核完，模型只读表；表里证据与盘面对不上时报 calc 问题，❌ 不自行改档\n```"
   },
   {
    "id": "A-P12-43cf407a",
@@ -1215,7 +1229,7 @@
    "file": "resources/p1_p12.md",
    "level": "L2",
    "title": "Rahu/Ketu 无宫可管、无尊贵度、无Shadbala——P1/P7/P9对节点全部不适用。",
-   "text": "```\nRahu/Ketu 无宫可管、无尊贵度、无Shadbala——P1/P7/P9对节点全部不适用。\n本节是全系统判定节点强弱的唯一口径，其他文件（Dasha速查表、love/career等）\n一律引用本节；❌ 禁止引用任何\"节点旺陷表\"（各派互斥，本体系不采用）。\n⚠️ 自然吉凶名单（本节\"与自然吉/凶星紧合\"判定的唯一口径，消除 Sun 归类歧义）：\n   自然吉星 = Jupiter / Venus / Mercury / Moon；\n   自然凶星 = Saturn / Mars / **Sun（温和 mild malefic）** / Rahu / Ketu。\n\n三要素代理判定（逐项检查）：\n  1. 定位星(dispositor)状态：节点落座星座的守护星\n     正面 = 入旺/入庙/友方 且 Shadbala≥100%（节点有稳固后台）\n     负面 = 落陷/燃烧/战争败北/Shadbala<100%（节点悬空失控）\n  2. 落宫性质：\n     正面 = 吉路(1/4/5/7/9/10) 或 Rahu落3/11（Upachaya增长位）\n     负面 = 凶路(6/8/12)\n  3. 紧密合相星(<5°)：\n     正面 = 与自然吉星紧合（能量被引导，借该吉星的领域出力）\n     负面 = 与自然凶星紧合（破坏性放大）\n     无紧合 = 本要素不计，只看要素1+2\n\n综合：正面≥2项 → 节点偏强；负面≥2项 → 节点偏弱；正负各半 → 混合，分层陈述\n```"
+   "text": "```\nRahu/Ketu 无宫可管、无尊贵度、无Shadbala——P1/P7/P9对节点全部不适用。\n本节是全系统判定节点强弱的唯一口径，其他文件（Dasha速查表、love/career等）\n一律引用本节；❌ 禁止引用任何\"节点旺陷表\"（各派互斥，本体系不采用）。\n⚠️ 本节\"与自然吉/凶星紧合\"读 P1.2 唯一名单（Sun 算温和凶星，月亮按盈亏）。\n\n三要素代理判定（逐项检查）：\n  1. 定位星(dispositor)状态：节点落座星座的守护星\n     正面 = 入旺/入庙/友方 且 Shadbala≥100%（节点有稳固后台）\n     负面 = 落陷/燃烧/战争败北/Shadbala<100%（节点悬空失控）\n     正负同时成立（如入庙、六力够，但燃烧或战败）→ 只记负面，叙述写\"位置强，执行受燃烧/战败拖累\"两层\n  2. 落宫性质：\n     正面 = 吉路(1/4/5/7/9/10) 或 Rahu落3/11（Upachaya增长位）\n     负面 = 凶路(6/8/12)\n  3. 紧密合相星(<5°)：\n     正面 = 与自然吉星紧合（能量被引导，借该吉星的领域出力）\n     负面 = 与自然凶星紧合（破坏性放大）\n     无紧合 = 本要素不计，只看要素1+2\n\n综合：正面≥2项 → 节点偏强；负面≥2项 → 节点偏弱；正负各半 → 混合，分层陈述\n```"
   },
   {
    "id": "A-P12-87bfe795",
@@ -1271,7 +1285,7 @@
    "file": "resources/p1_p12.md",
    "level": "L2",
    "title": "正面条件（满足≥2条 → 正面倾向）：",
-   "text": "```\n正面条件（满足≥2条 → 正面倾向）：\n  1. 定位星强（入旺/入庙/友方 且 Shadbala≥100%）\n  2. 落吉路(1/4/5/7/9/10) 或 Rahu落3/11\n  3. 与自然吉星紧密合相（<5°）\n\n负面条件（满足任一即标注风险）：\n  1. 定位星受损（落陷/燃烧/战争败北/Shadbala<100%）\n  2. 落凶路(6/8/12)\n  3. 与自然凶星紧密合相（<5°）\n\n判定档位沿用house_framework五档顺序判定逻辑（危机→困难→混合→正面→平淡）。\n速查表填法：节点行\"大运星P1\"列（即P1身份列）填\"—（节点不掌宫）\"，\"尊贵度\"列填定位星状态\n（如\"定位星Venus入庙\"）。\n⚠️ 定位星查表（禁心算节点强弱）：定位星 = 节点当前所在星座的守护星（查 SIGN_LORDS，确定映射）；\n其尊贵度/Shadbala/燃烧状态直接读 structured_data 中【该定位星（Sun~Saturn 之一）】的行，不要凭通识判。\n节点的落宫、与吉/凶星的紧密合相（<5°）structured_data 已直接提供，照读即可。\n```"
+   "text": "```\n正面条件（满足≥2条 → 正面倾向）：\n  1. 定位星强（入旺/入庙/友方 且 Shadbala≥100%）\n  2. 落吉路(1/4/5/7/9/10) 或 Rahu落3/11\n  3. 与自然吉星紧密合相（<5°）\n\n负面条件（满足任一即标注风险）：\n  1. 定位星受损（落陷/燃烧/战争败北/Shadbala<100%）\n  2. 落凶路(6/8/12)\n  3. 与自然凶星紧密合相（<5°）\n（定位星强与受损同时成立——如入庙但燃烧或战败——只记负面 1，不记正面 1。）\n\n判定档位沿用house_framework五档顺序判定逻辑（危机→困难→混合→正面→平淡）。\n速查表填法：节点行\"大运星P1\"列（即P1身份列）填\"—（节点不掌宫）\"，\"尊贵度\"列填定位星状态\n（如\"定位星Venus入庙\"）。\n⚠️ 定位星查表（禁心算节点强弱）：定位星 = 节点当前所在星座的守护星（查 SIGN_LORDS，确定映射）；\n其尊贵度/Shadbala/燃烧状态直接读 structured_data 中【该定位星（Sun~Saturn 之一）】的行，不要凭通识判。\n节点的落宫、与吉/凶星的紧密合相（<5°）structured_data 已直接提供，照读即可。\n```"
   },
   {
    "id": "A-P12-ec83241c",
@@ -1327,7 +1341,7 @@
    "file": "resources/p1_p12.md",
    "level": "L2",
    "title": "Parashari相位规则（全相位=7th, 特殊相位见下）：",
-   "text": "```\nParashari相位规则（全相位=7th, 特殊相位见下）：\n  所有行星 → 对面(7th)全力相位\n  Mars → 额外相位 4th 和 8th\n  Jupiter → 额外相位 5th 和 9th\n  Saturn → 额外相位 3rd 和 10th\n\n影响：\n  吉星相位 = 加油（保护/增益）\n  Mars相位 = 追尾+20%（冲突但增力）\n  Saturn相位 = 限速（延迟但持久）\n  Rahu相位 = 放大/越界纹理（膨胀、非传统或过度聚焦）——只改写过程，不单独决定形成或获利\n  Sun相位 = 聚光灯（曝光/权威审视，该宫主题被摆上台面）\n  Ketu相位 = 降低附着/去中心化纹理（照第7对宫，无特殊5/9相位；口径对齐底层 jhora Ketu=[7]）\n    → 不能单独翻译成切断、分离或死亡；必须交给定位星、领域分盘和Dasha接力结算\n\n  多相位叠加/吉凶相位并存 → 按house_framework\"相位合成铁律\"分层陈述\n  （吉定结果保底、凶定过程摩擦），禁止择一或对冲抵消\n  几处信号怎么合成见 synthesis.md（Saturn 限速是主调，不是全部）\n\n具体查 structured_data 的「Graha Drishti（吠陀行星相位·宫位照射）」表（星→宫照射，calc 已按上述规则算好，❌ 禁手推 Parashari 相位）。\n⚠️ 口径别混：graha drishti(宫位照射)一律读「Graha Drishti」表；**❌禁自行推算西占度数 orb 相位**（合/六合/刑/三合/冲——不属 KN Rao 体系，原「主要相位关系」表已废弃删除，此禁令防幻觉/历史残留）。\n```"
+   "text": "```\nParashari相位规则（全相位=7th, 特殊相位见下）：\n  所有行星 → 对面(7th)全力相位\n  Mars → 额外相位 4th 和 8th\n  Jupiter → 额外相位 5th 和 9th\n  Saturn → 额外相位 3rd 和 10th\n\n影响：\n  吉星相位（P1.2 名单，月亮只算盈月）= 加油（保护/增益）\n  Mars相位 = 追尾+20%（冲突但增力）\n  Saturn相位 = 限速（延迟但持久）\n  Rahu相位 = 放大/越界纹理（膨胀、非传统或过度聚焦）——只改写过程，不单独决定形成或获利\n  Sun相位 = 聚光灯（曝光/权威审视，该宫主题被摆上台面）\n  Ketu相位 = 降低附着/去中心化纹理（照第7对宫，无特殊5/9相位；口径对齐底层 jhora Ketu=[7]）\n    → 不能单独翻译成切断、分离或死亡；必须交给定位星、领域分盘和Dasha接力结算\n\n  多相位叠加/吉凶相位并存 → 按house_framework\"相位合成铁律\"分层陈述\n  （吉定结果保底、凶定过程摩擦），禁止择一或对冲抵消\n  几处信号怎么合成见 synthesis.md（Saturn 限速是主调，不是全部）\n\n具体查 structured_data 的「Graha Drishti（吠陀行星相位·宫位照射）」表（星→宫照射，calc 已按上述规则算好，❌ 禁手推 Parashari 相位）。\n⚠️ 口径别混：graha drishti(宫位照射)一律读「Graha Drishti」表；**❌禁自行推算西占度数 orb 相位**（合/六合/刑/三合/冲——不属 KN Rao 体系，原「主要相位关系」表已废弃删除，此禁令防幻觉/历史残留）。\n```"
   },
   {
    "id": "A-P12-2e42d91b",
@@ -1530,7 +1544,7 @@
    "file": "resources/yogas.md",
    "level": "L2",
    "title": "条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙",
-   "text": "```\n条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙\n  → 5颗星各形成一个独立格局：\n\n  火星贤者格局 Ruchaka Yoga (Mars in Kendra + 入旺Capricorn/入庙Aries或Scorpio)\n    → 勇武、领导力、体魄强健、军事/执法/工程才能\n\n  水星贤者格局 Bhadra Yoga (Mercury in Kendra + 入旺Virgo/入庙Gemini)\n    → 智慧、商业才能、沟通/写作/教育天赋\n\n  木星贤者格局 Hamsa Yoga (Jupiter in Kendra + 入旺Cancer/入庙Sagittarius或Pisces)\n    → 学识、精神智慧、道德感、教育/学术/法律\n\n  金星贤者格局 Malavya Yoga (Venus in Kendra + 入旺Pisces/入庙Taurus或Libra)\n    → 艺术鉴赏、人际魅力、奢华享受、美学/设计/外交\n\n  土星贤者格局 Shasha Yoga (Saturn in Kendra + 入旺Libra/入庙Capricorn或Aquarius)\n    → 权威、纪律、管理才能、政治/行政/建筑\n\n评估：\n  参与星燃烧/逆行/战争 → 格局打折\n  参与星受凶星相位 → 效力减弱\n  成立 → \"你有[格局名]，在[领域]有先天的高起点\"\n```"
+   "text": "```\n条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙\n  → 5颗星各形成一个独立格局：\n\n  火星贤者格局 Ruchaka Yoga (Mars in Kendra + 入旺Capricorn/入庙Aries或Scorpio)\n    → 勇武、领导力、体魄强健、军事/执法/工程才能\n\n  水星贤者格局 Bhadra Yoga (Mercury in Kendra + 入旺Virgo/入庙Gemini)\n    → 智慧、商业才能、沟通/写作/教育天赋\n\n  木星贤者格局 Hamsa Yoga (Jupiter in Kendra + 入旺Cancer/入庙Sagittarius或Pisces)\n    → 学识、精神智慧、道德感、教育/学术/法律\n\n  金星贤者格局 Malavya Yoga (Venus in Kendra + 入旺Pisces/入庙Taurus或Libra)\n    → 艺术鉴赏、人际魅力、奢华享受、美学/设计/外交\n\n  土星贤者格局 Shasha Yoga (Saturn in Kendra + 入旺Libra/入庙Capricorn或Aquarius)\n    → 权威、纪律、管理才能、政治/行政/建筑\n\n评估：\n  参与星燃烧/逆行/战争 → 格局打折\n  参与星受凶星相位 → 效力减弱（只管本节五大贤者；凶星照 p1_p12 P1.2，亏月算；相位读 Graha Drishti 表）\n  成立 → \"你有[格局名]，在[领域]有先天的高起点\"\n```"
   },
   {
    "id": "A-YG-3f09036d",
@@ -1663,7 +1677,7 @@
    "file": "resources/house_framework.md",
    "level": "L2",
    "title": "查看宫内星的：",
-   "text": "```\n查看宫内星的：\n  自带属性 → 吉星进驻=加持，凶星进驻=干扰\n  合相情况 → 多颗星同宫=事务繁忙\n```"
+   "text": "```\n查看宫内星的：\n  自带属性 → 吉星进驻=加持，凶星进驻=干扰（吉凶照 p1_p12 P1.2，月亮按盈亏；下同）\n  合相情况 → 多颗星同宫=事务繁忙\n```"
   },
   {
    "id": "A-HF-6d206363",
@@ -1810,14 +1824,14 @@
    "file": "resources/house_framework.md",
    "level": "L2",
    "title": "1. P1身份=吉角色（Core-Driver / Yogakaraka / Faithful）",
-   "text": "```\n1. P1身份=吉角色（Core-Driver / Yogakaraka / Faithful）\n2. P7尊贵度≥友方（Friend/Own/Moolatrikona/Exalted）\n3. P9 Shadbala≥120%\n4. 落在吉路（1/4/5/7/9/10宫）\n5. Vargottama或Dig Bala加成\n```"
+   "text": "```\n1. P1身份=吉角色（Core-Driver / Yogakaraka / Faithful）\n2. P7尊贵度≥友方（Friend/Own/Moolatrikona/Exalted）——p1_p12 P7.2 判了[表强实弱]的入旺／根本三角星不算满足（照 P7 下游读法）\n3. P9 Shadbala≥120%\n4. 落在吉路（1/4/5/7/9/10宫）\n5. Vargottama或Dig Bala加成——Dig Bala加成＝本星落在自己的方位强宫（从 Lagna 起：Jupiter/Mercury 1、Sun/Mars 10、Saturn 7、Moon/Venus 4），不看分数\n```"
   },
   {
-   "id": "A-HF-ad7de947",
+   "id": "A-HF-9029d8fc",
    "file": "resources/house_framework.md",
    "level": "L2",
-   "title": "1. P1身份=凶角色（Destroyer管8/12 或 Growth-Hacker管6）",
-   "text": "```\n1. P1身份=凶角色（Destroyer管8/12 或 Growth-Hacker管6）\n2. P2受损（燃烧/落陷/败相）——⚠️ 落陷读 structured_data「落陷解除」表：「大运不计落陷」=是（独立解除式≥3，见 p1_p12 P7）则**不计落陷**；燃烧/败相仍计。其余档（单式、多重、有缓冲）仍计落陷，叙述注明\"有解\"或\"有托底\"\n3. 落在凶路（6/8/12宫）且无VRY补救\n4. P9 Shadbala<100%\n5. 与凶星紧密合相（<5°）\n```"
+   "title": "1. P1身份=凶角色（Destroyer管8/12 或 Growth-Hacker管6）——只管 3/11、不管 6 的 Growth-Hacker 不算",
+   "text": "```\n1. P1身份=凶角色（Destroyer管8/12 或 Growth-Hacker管6）——只管 3/11、不管 6 的 Growth-Hacker 不算\n2. P2受损（燃烧/落陷/败相）——⚠️ 落陷读 structured_data「落陷解除」表：「大运不计落陷」=是（独立解除式≥3，见 p1_p12 P7）则**不计落陷**；燃烧/败相仍计。其余档（单式、多重、有缓冲）仍计落陷，叙述注明\"有解\"或\"有托底\"\n3. 落在凶路（6/8/12宫）且无VRY补救——补救只认大运星本身是「结构格局预扫」里成立的那条 VRY 的宫主；凶宫里别的星成立 VRY 不算\n4. P9 Shadbala<100%\n5. 与自然凶星（p1_p12 P1.2，月亮按盈亏）紧密合相（<5°）\n```"
   },
   {
    "id": "A-HF-9898448e",
@@ -2301,8 +2315,8 @@
    "anchor": "A-SK-ae09e9d8",
    "file": "SKILL.md",
    "title": "Step 0: 身份概览",
-   "section_hash": "f2047c5b2528",
-   "n_lines": 35
+   "section_hash": "81f5ca8f7138",
+   "n_lines": 37
   },
   {
    "anchor": "A-SK-3dafb31a",
@@ -2511,8 +2525,8 @@
    "anchor": "A-SK-42de71ff",
    "file": "SKILL.md",
    "title": "各板块内容指引",
-   "section_hash": "a2850cf344ba",
-   "n_lines": 100
+   "section_hash": "bc7b4d2e9c6a",
+   "n_lines": 107
   },
   {
    "anchor": "A-SK-3dbf322c",
@@ -2578,10 +2592,17 @@
    "n_lines": 29
   },
   {
+   "anchor": "A-P12-a439321a",
+   "file": "resources/p1_p12.md",
+   "title": "P1.2 自然吉凶名单（全 skill 唯一口径）",
+   "section_hash": "16a21289c7a9",
+   "n_lines": 10
+  },
+  {
    "anchor": "A-P12-7c966796",
    "file": "resources/p1_p12.md",
    "title": "P1.3 纹理审计（必须标注，不可省略）",
-   "section_hash": "87ffbbdf81d3",
+   "section_hash": "f5618601c9a0",
    "n_lines": 25
   },
   {
@@ -2644,7 +2665,7 @@
    "anchor": "A-P12-561676e8",
    "file": "resources/p1_p12.md",
    "title": "P7 尊贵度 [关键权重]",
-   "section_hash": "4bd18986da63",
+   "section_hash": "e6a3664a125d",
    "n_lines": 65
   },
   {
@@ -2665,15 +2686,15 @@
    "anchor": "A-P12-57a4f0e4",
    "file": "resources/p1_p12.md",
    "title": "P7.4 节点(Rahu/Ketu)强弱判定唯一口径",
-   "section_hash": "30e51b35a10c",
-   "n_lines": 25
+   "section_hash": "0d9cc93732ff",
+   "n_lines": 24
   },
   {
    "anchor": "A-P12-87bfe795",
    "file": "resources/p1_p12.md",
    "title": "P7.4.1 节点结果引擎（节点本命与Dasha解释必做）",
-   "section_hash": "fd3069175e6e",
-   "n_lines": 55
+   "section_hash": "893600fcc066",
+   "n_lines": 56
   },
   {
    "anchor": "A-P12-ec83241c",
@@ -2700,7 +2721,7 @@
    "anchor": "A-P12-d3008850",
    "file": "resources/p1_p12.md",
    "title": "P10 相位 [重要权重]",
-   "section_hash": "767393a49835",
+   "section_hash": "4d8600ace71c",
    "n_lines": 28
   },
   {
@@ -2798,7 +2819,7 @@
    "anchor": "A-YG-bdc25787",
    "file": "resources/yogas.md",
    "title": "Pancha Mahapurusha Yoga（五大贤者格局）",
-   "section_hash": "2e21ae6e612d",
+   "section_hash": "a973fb84fc44",
    "n_lines": 26
   },
   {
@@ -2868,7 +2889,7 @@
    "anchor": "A-HF-5dd9273d",
    "file": "resources/house_framework.md",
    "title": "2. 租客（宫内行星）",
-   "section_hash": "a4e42a4b4b64",
+   "section_hash": "e66d029359db",
    "n_lines": 7
   },
   {
@@ -2931,7 +2952,7 @@
    "anchor": "A-HF-a83b8c47",
    "file": "resources/house_framework.md",
    "title": "大运正负面判断规则",
-   "section_hash": "6288e8272aeb",
+   "section_hash": "e31b4a0e1b3d",
    "n_lines": 39
   },
   {

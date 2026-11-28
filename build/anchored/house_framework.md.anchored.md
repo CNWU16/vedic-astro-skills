@@ -64,7 +64,7 @@
 <!-- ANCHOR: A-HF-bf8b7681 L2 -->
 ```
 查看宫内星的：
-  自带属性 → 吉星进驻=加持，凶星进驻=干扰
+  自带属性 → 吉星进驻=加持，凶星进驻=干扰（吉凶照 p1_p12 P1.2，月亮按盈亏；下同）
   合相情况 → 多颗星同宫=事务繁忙
 ```
 
@@ -236,20 +236,20 @@ SAV是辅助确认指标。展示与提及规则全 skill 统一为单点：仅�
 <!-- ANCHOR: A-HF-9d8e6e64 L2 -->
 ```
 1. P1身份=吉角色（Core-Driver / Yogakaraka / Faithful）
-2. P7尊贵度≥友方（Friend/Own/Moolatrikona/Exalted）
+2. P7尊贵度≥友方（Friend/Own/Moolatrikona/Exalted）——p1_p12 P7.2 判了[表强实弱]的入旺／根本三角星不算满足（照 P7 下游读法）
 3. P9 Shadbala≥120%
 4. 落在吉路（1/4/5/7/9/10宫）
-5. Vargottama或Dig Bala加成
+5. Vargottama或Dig Bala加成——Dig Bala加成＝本星落在自己的方位强宫（从 Lagna 起：Jupiter/Mercury 1、Sun/Mars 10、Saturn 7、Moon/Venus 4），不看分数
 ```
 
 #### 负面条件（满足任一即标注风险）
-<!-- ANCHOR: A-HF-ad7de947 L2 -->
+<!-- ANCHOR: A-HF-9029d8fc L2 -->
 ```
-1. P1身份=凶角色（Destroyer管8/12 或 Growth-Hacker管6）
+1. P1身份=凶角色（Destroyer管8/12 或 Growth-Hacker管6）——只管 3/11、不管 6 的 Growth-Hacker 不算
 2. P2受损（燃烧/落陷/败相）——⚠️ 落陷读 structured_data「落陷解除」表：「大运不计落陷」=是（独立解除式≥3，见 p1_p12 P7）则**不计落陷**；燃烧/败相仍计。其余档（单式、多重、有缓冲）仍计落陷，叙述注明"有解"或"有托底"
-3. 落在凶路（6/8/12宫）且无VRY补救
+3. 落在凶路（6/8/12宫）且无VRY补救——补救只认大运星本身是「结构格局预扫」里成立的那条 VRY 的宫主；凶宫里别的星成立 VRY 不算
 4. P9 Shadbala<100%
-5. 与凶星紧密合相（<5°）
+5. 与自然凶星（p1_p12 P1.2，月亮按盈亏）紧密合相（<5°）
 ```
 
 <!-- ANCHOR: A-HF-9898448e L2 -->
