@@ -181,6 +181,8 @@ def calculate_shadbala_fixed(year, month, day, hour, minute, lat, lon, tz_offset
     #   - Mercury is BENEFIC when alone/with benefics AND not aspected by malefics
     #   - Mercury is MALEFIC when conjunct OR aspected by malefics (Sun/Mars/Saturn/waning Moon)
     #   - Moon is malefic when Krishna paksha (tithi > 15)
+    # 这套水星转凶只用于本函数 Paksha Bala 算分（与 JHora 数值对齐）；解读层的自然吉凶照
+    # vedic-core p1_p12 P1.2（水星一律算吉、月亮按盈亏），两者不混用。
     cht_benefics, cht_malefics = charts.benefics_and_malefics(jd, place, exclude_rahu_ketu=True)
     mercury_is_malefic = 3 in cht_malefics
     

@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.0.4"
+ENGINE_VERSION = "v1.0.5"
 
 
 def ayanamsa_value(jd):
@@ -566,7 +566,7 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
       7.28               受落座主照射（落吉位时另注加强）
       7.3                逆行、落吉位（非 6/8/12 宫）、不燃烧
     "旺主"注 3 另读为"在落陷之座入旺的星"，按另读再算一遍记 alt，不择一。
-    缓冲项（旧 P7 六条里无出处的几条，只列不计）：本星在 Lagna 起角宫、受木金水月照、旺主在 Lagna 起三方宫、
+    缓冲项（旧 P7 六条里无出处的几条，只列不计）：本星在 Lagna 起角宫、受木金水与盈月照、旺主在 Lagna 起三方宫、
       落座主旺庙友且六力≥100%、与旺主同宫（出处待核）。
     档位：落陷 / 落陷有缓冲（无解除式、有缓冲）/ 落陷解除（≥1 式）/ 落陷解除·多重（≥2 式）；
       dasha_not_counted＝独立解除式≥3（house_framework 大运负面条件不计落陷）。"""
@@ -624,7 +624,10 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
         cushions = []
         if h in KENDRA:
             cushions.append(f'本星在 Lagna 起第 {h} 宫（角宫）')
-        helpers = [b for b in ('Jupiter', 'Venus', 'Mercury', 'Moon') if b != name and sees(b, name)]
+        # 自然吉星照 p1_p12 P1.2：月亮只算盈月（与 moon_phase.waxing 同式）
+        waxing = (planets['Moon']['longitude'] - planets['Sun']['longitude']) % 360 < 180
+        benefics = ('Jupiter', 'Venus', 'Mercury') + (('Moon',) if waxing else ())
+        helpers = [b for b in benefics if b != name and sees(b, name)]
         if helpers:
             cushions.append(f"受{'、'.join(helpers)}照射")
         if planets[exl]['house'] in (5, 9):

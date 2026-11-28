@@ -47,8 +47,9 @@ A 的某行星落在 B 的某星座 = 落入 B 的对应宫位（从 B 的 Lagna
 | Saturn | 额外 3rd、10th |
 | Rahu/Ketu | 保守取 7th（对宫）；5/9 式视相为流派分歧，**暂不启用，待案例校准** |
 
-- 凶星（Saturn/Mars/Rahu）视相 → 施压 / 限制 / 激化。
-- 吉星（Jupiter/Venus/Moon）视相 → 保护 / 扩张 / 滋养。
+- 自然吉凶（同 core p1_p12 P1.2 唯一名单）：吉 = Jupiter/Venus/Mercury/盈月；凶 = Saturn/Mars/Sun（温和）/Rahu/Ketu/亏月。月亮盈亏读视相方自盘 structured_data。
+- 凶星视相 → 施压 / 限制 / 激化（Sun 温和）。
+- 吉星视相 → 保护 / 扩张 / 滋养。
 - 吉凶判定叠加该星在自盘的复合尊贵度（落陷凶星视相 = 破坏性更纯；落陷星先读自盘 structured_data「落陷解除」档位，单式仍按落陷）。
 
 > Rashi Drishti（星座相视，Jaimini）：仅在 DK/UL 等 Jaimini 点位交互时作补充，
