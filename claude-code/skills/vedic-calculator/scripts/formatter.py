@@ -295,7 +295,8 @@ def format_structured_data(chart, transit_data, meta, user_info):
     nb = chart.get('neecha_bhanga') or {}
     if nb:
         lines.append("### 落陷解除（Neecha Bhanga · calc 逐式核，禁手推）")
-        lines.append("> 解除式按 Phaladeepika 7.26–30、7.3 计数；缓冲项无出处，只进叙述、不计数。"
+        lines.append("> 解除式按 Phaladeepika 7.26–30、7.3 计数；缓冲项不属落陷解除，只进叙述、不计数"
+                     "（其中「受吉星照」在宫位层有出处 BPHS 11.14–16、PD 15.1/15.5，护的是宫、不解除落陷）。"
                      "档位、大运不计落陷（独立式≥3）与结算顺序见 p1_p12 P7；下游一律读本表的档位。")
         lines.append("| 落陷星 | 落座主 | 旺主 | 解除式（证据） | 独立式 | 缓冲项 | 档位 | 大运不计落陷 | 旺主另读 |")
         lines.append("|------|------|------|------|------|------|------|------|------|")
@@ -397,6 +398,68 @@ def format_structured_data(chart, transit_data, meta, user_info):
         info = chart['house_lords'][h]
         lines.append(f"| {h} | {info['domain']} | {info['lord']} | {info.get('lord_house','?')} |")
     lines.append("")
+
+    # 吉凶框架 v2 预备数据（engine v1.1.0）：现行规则尚未引用
+    fnn = chart.get('functional_nature')
+    if fnn:
+        P7 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
+        hs = lambda xs: '、'.join(map(str, xs))
+        lines.append("### v2 预备数据（吉凶框架 v2 · 现行规则尚未引用，暂勿用于判档）")
+        lines.append("> ⚠️ 以下五张表是框架 v2 的数据层。现行 P1 主身份、大运五档、Raja 仍读上面的「功能身份」「结构格局预扫」；"
+                     "skill 文本切换前本节只供核对，❌ 不得据此判档或改写现行结论。")
+        lines.append("")
+        lines.append("#### 起点（BPHS 34 逐上升表）")
+        lines.append("| 行星 | 管的宫 | 起点 | 出处 | 宫义主次（PD 15.11） | 两星合作王格 | 备注 |")
+        lines.append("|------|--------|------|------|------|------|------|")
+        for name in P7:
+            v = fnn[name]
+            w = v['weight']
+            ws = f"{hs(w['full'])} 宫全显、{hs(w['half'])} 宫减半" if w['half'] else '—'
+            py = v['pair_yoga']
+            ps = (f"与 {py['with']}：{'成（' + '、'.join(py['relations']) + '）' if py['active'] else '无结合，不成'}") if py else '—'
+            lines.append(f"| {name} | {hs(v['lorded_houses'])} | {v['nature_cn']} | {v['source']} | {ws} | {ps} | {v['note'] or '—'} |")
+        lines.append("")
+        rb = chart.get('yoga_prescan', {}).get('raja_bphs')
+        if rb:
+            fmt = lambda r: f"{r['trikona']} 宫主×{r['kendra']} 宫主（{'+'.join(r['lords'])}，{'、'.join(r['relations'])}）"
+            lines.append("#### Raja 严格读法（BPHS 34.11–12、34.15）")
+            lines.append("> 三方主×角宫主有结合才成：互换、同宫且在角宫或三方宫、互视；兼管 6/8/12 的不成格。旧「Raja」行保留到切换。")
+            lines.append(f"- **成格**：{'；'.join(fmt(r) for r in rb['hits']) or '无'}")
+            lines.append(f"- **兼管凶宫、不成格**：{'；'.join(fmt(r) + '，' + r['reason'] for r in rb['excluded']) or '无'}")
+            lines.append("")
+        he = chart.get('house_evidence')
+        if he:
+            lines.append("#### 宫位证据（受损、救应各列各的，不抵消）")
+            lines.append("> 6/8/12 一律从该宫数（宫主与凶宫主同宫一条除外，照 UK 从上升数）。两边都有＝结果混合（PD 15.2），两面都写。")
+            lines.append("| 宫 | 宫主 | 宫主落该宫起 | 受损 | 救应 | 结果混合 |")
+            lines.append("|----|------|------|------|------|------|")
+            for h in range(1, 13):
+                e = he[h]
+                lines.append(f"| {h} | {e['lord']} | 第 {e['lord_from_bhava']} 宫 | {'；'.join(e['damage']) or '—'} | "
+                             f"{'；'.join(e['rescue']) or '—'} | {'是' if e['mixed'] else '—'} |")
+            lines.append("")
+        pd = chart.get('pd157')
+        if pd:
+            lines.append("#### 大运星成坏各宫（PD 15.7，位置从该宫数）")
+            lines.append("> 坏：该宫起 8 宫主；弱星（六力 <100%）落该宫起 6/8/12（OCR 待核）。"
+                         "成（六力 ≥100%）：凶星落该宫起 3/6/11；吉星落该宫起角宫或三方宫；该宫宫主的友星。")
+            lines.append("| 行星 | 六力 | 成就 | 损坏 | 既成又坏 |")
+            lines.append("|------|------|------|------|------|")
+            for name in P7:
+                v = pd[name]
+                sel = lambda eff: hs([h for h, x in v['houses'].items() if x['effect'] == eff]) or '—'
+                lines.append(f"| {name} | {v['strength_pct']}% | {sel('success')} | {sel('destroy')} | {sel('both')} |")
+            lines.append("")
+        de = chart.get('dasha_evidence')
+        if de:
+            lines.append("#### 大运证据表（七项固定）")
+            lines.append("> 每项照宫义落成某领域的「得」或「失」，同一领域两样都有就两样都写；不下总评、不打档位。节点起点读定位星。")
+            lines.append("| 星 | 起点 | 落宫 | 先天 | 强弱 | 受损 | 救应 | 结合 |")
+            lines.append("|----|------|------|------|------|------|------|------|")
+            for name, rows in de.items():
+                cells = ['；'.join(r['facts']) or '—' for r in rows]
+                lines.append(f"| {name} | " + ' | '.join(cells) + ' |')
+            lines.append("")
     
     # === 分盘 ===
     lines.append("## 分盘数据\n")

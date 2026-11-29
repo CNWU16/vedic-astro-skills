@@ -6,6 +6,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [Unreleased] - 2026-11-30
+
+### ⚠️ calculator engine v1.1.0：吉凶框架 v2 预备数据（只加不删，现行规则尚未引用）
+
+- 新增 `functional_nature`：BPHS 34 逐上升起点表（12 上升 × 7 曜，每格带出处；取用顺序 BPHS 点名 → BPHS 34 总则 → PVR 表 30），
+  `weight` 照 Phaladeepika 15.11 标一星管两宫时哪宫分量重（只定宫义主次，不定吉凶）；五个上升的两星合作王格单星照表判，两星同宫、互视或互换才标成立。
+- 新增 `house_evidence`（逐宫受损、救应分列不抵消，两边都有记「结果混合」，PD 15.2）、`pd157`（PD 15.7 大运星成就或损坏各宫）、
+  `dasha_evidence`（九星七项证据：起点、落宫、先天、强弱、受损、救应、结合）、`yoga_prescan.raja_bphs`（BPHS 34.11–12 严格读法，兼管 6/8/12 不成格）。
+- 旧字段 `functional.primary_role`、`yoga_prescan.raja`、`neecha_bhanga` 原样保留；`structured_data.md` 宫主表后加「v2 预备数据」五张表，标「暂勿用于判档」。
+- 落陷解除缓冲项「受吉星照」改注：宫位层有出处（BPHS 11.14–16、PD 15.1/15.5），护的是宫、不解除落陷；档位不变。
+- 新增 `vedic-calculator/tests/test_v2_prep.py`。24 盘基线只多五个新键与版本号。
+
 ## [Unreleased] - 2026-11-29
 
 ### 自然吉凶收成一处定义；月亮按盈亏；板块 1 第一印象与反差信号写死

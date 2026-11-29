@@ -404,6 +404,16 @@ chart = {
     'moon_phase': {'waxing': True, 'sun_moon_diff': 88.6},
     'mercury_nature': {'benefic': False, 'malefic_with': ['Sun'], 'text': '凶（与 Sun 同宫）'},  # p1_p12 P1.2，印成「7e. 水星吉凶」
     'lagna_contrast': {'signals': [...], 'text': '无'},  # 板块 1 反差信号，印在「特殊点位」表下
+
+    # 吉凶框架 v2 预备数据（v1.1.0 起；现行规则尚未引用，印在宫主表后的「v2 预备数据」节，暂勿用于判档）
+    'functional_nature': {'Jupiter': {'lorded_houses': [4, 7], 'nature': 'malefic', 'nature_cn': '凶',
+                                      'source': 'BPHS 34.31–32 点名', 'note': '',
+                                      'weight': {'full': [4], 'half': [7]},   # PD 15.11 宫义主次，不定吉凶
+                                      'pair_yoga': None}, ...},               # 两星合作王格：{with, active, relations}
+    'house_evidence': {4: {'lord': 'Jupiter', 'lord_from_bhava': 8, 'damage': [...], 'rescue': [...], 'mixed': True, ...}, ...},
+    'pd157': {'Jupiter': {'strength_pct': 132.6, 'houses': {9: {'effect': 'destroy', 'reasons': ['该宫起 8 宫主']}, ...}}, ...},
+    'dasha_evidence': {'Jupiter': [{'item': '起点', 'facts': [...]}, ...共七项], ...},   # 九星
+    # yoga_prescan 另加 'raja_bphs': {'active', 'hits', 'excluded'}；旧 'raja' 保留到产品切换
 }
 ```
 
@@ -426,6 +436,7 @@ chart = {
 | Compound Dignity | Panchadha Maitri（旺/入庙/陷直接确定） |
 | Graha Drishti | 吠陀行星相位（宫位照射：星→7th 等；西占 orb 相位表已废弃删除） |
 | 宫主表 | 12宫完整 |
+| v2 预备数据 | 起点表（BPHS 34）、Raja 严格读法、宫位证据、PD 15.7 大运成坏、大运证据表（v1.1.0 起；现行规则尚未引用） |
 | 分盘 | D9/D10/D4/D5 + Vargottama + 报时不确定区间边界审计 |
 | 校验 | 12项自动校验 |
 | 过运 | 慢行星过运 + Sade Sati + 双过运 |

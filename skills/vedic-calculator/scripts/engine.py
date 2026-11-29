@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.0.7"
+ENGINE_VERSION = "v1.1.0"
 
 
 def ayanamsa_value(jd):
@@ -606,8 +606,10 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
       7.28               受落座主照射（落吉位时另注加强）
       7.3                逆行、落吉位（非 6/8/12 宫）、不燃烧
     "旺主"注 3 另读为"在落陷之座入旺的星"，按另读再算一遍记 alt，不择一。
-    缓冲项（旧 P7 六条里无出处的几条，只列不计）：本星在 Lagna 起角宫、受木金水与盈月照、旺主在 Lagna 起三方宫、
+    缓冲项（旧 P7 六条里不属落陷解除的几条，只列不计）：本星在 Lagna 起角宫、受木金水与盈月照、旺主在 Lagna 起三方宫、
       落座主旺庙友且六力≥100%、与旺主同宫（出处待核）。
+      其中「受吉星照」在宫位层有出处（BPHS 11.14–16、PD 15.1/15.5，见 calc_house_evidence 的救应），护的是宫、
+      不解除落陷，落陷解除档位照旧不计它。
     档位：落陷 / 落陷有缓冲（无解除式、有缓冲）/ 落陷解除（≥1 式）/ 落陷解除·多重（≥2 式）；
       dasha_not_counted＝独立解除式≥3（house_framework 大运负面条件不计落陷）。"""
     EXALT = {'Sun': 'Aries', 'Moon': 'Taurus', 'Mars': 'Capricorn', 'Mercury': 'Virgo',
@@ -736,6 +738,325 @@ def calc_parivartana(house_lords, planets):
                     kind = 'Maha(吉宫互溶)'  # 余下必为吉宫对：三类完备，无 fallback
                 pairs.append({'houses': [x, y], 'lords': [lx, ly], 'type': kind})
     return pairs
+
+
+# ═══ 吉凶框架 v2 预备数据（v1.1.0，2026-11-29）═══
+# 只加不删：现行规则仍读 functional.primary_role、yoga_prescan.raja 与五档；下面五项是 v2 的数据层
+# （起点、宫位证据、PD 15.7 大运成坏、大运证据表、Raja 严格读法），skill 文本与产品切换前不被任何判档引用。
+# 原典：BPHS = Brihat Parashara Hora Shastra（Santhanam 英译，颂号照它）；PD = Phaladeepika；UK = Uttara Kalamrita。
+
+_B, _M, _N, _Y = 'benefic', 'malefic', 'neutral', 'yogakaraka'
+NATURE_CN = {_B: '吉', _M: '凶', _N: '中', _Y: '王格星'}
+# BPHS 34 各上升的标题颂（每个上升点名吉凶的颂段）
+BPHS34_VERSES = {'Aries': '19–22', 'Taurus': '23–24', 'Gemini': '25–26', 'Cancer': '27–28',
+                 'Leo': '29–30', 'Virgo': '31–32', 'Libra': '33–34', 'Scorpio': '35–36',
+                 'Sagittarius': '37–38', 'Capricorn': '39–40', 'Aquarius': '41–42', 'Pisces': '43–44'}
+# 起点表（12 上升 × 7 曜 = 84 格）。取用顺序：BPHS 逐上升点名（'名'，66 格）→ 没点名的照 BPHS 34 总则
+# （'34.x'，15 格）→ 总则两条相冲的照 PVR 表 30（'PVR'，3 格）→ 都没有判中（0 格）。值：(起点, 出处码, 备注)。
+# 34.6 照 Santhanam 读：8 宫主兼 3/7/11 凶、兼三方宫吉；34.7 日月不受 8 宫主之咎；34.13 同管角宫与三方宫为王格星。
+BPHS34_NATURE = {
+    'Aries':       {'Sun': (_B, '名', ''), 'Moon': (_N, '34.2', ''), 'Mars': (_B, '名', '原文：虽管 8 宫，仍助吉'),
+                    'Mercury': (_M, '名', ''), 'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '名', '')},
+    'Taurus':      {'Sun': (_B, '名', ''), 'Moon': (_M, '名', ''), 'Mars': (_N, '34.2/34.5', ''),
+                    'Mercury': (_B, '名', '原文：略吉'), 'Jupiter': (_M, '名', ''),
+                    'Venus': (_M, '名', 'PD 15.10 另说命主星兼管凶宫仍以命主论'), 'Saturn': (_Y, '名', '')},
+    'Gemini':      {'Sun': (_M, '名', ''), 'Moon': (_N, '34.5', ''), 'Mars': (_M, '名', ''),
+                    'Mercury': (_N, 'PVR', '总则相冲：命主星算吉，自然吉星管角宫失吉性'), 'Jupiter': (_M, '名', ''),
+                    'Venus': (_B, '名', ''), 'Saturn': (_B, '34.6', 'PVR 判中')},
+    'Cancer':      {'Sun': (_N, '34.5', ''), 'Moon': (_B, '名', ''), 'Mars': (_Y, '名', ''), 'Mercury': (_M, '名', ''),
+                    'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '34.6', 'PVR 判中')},
+    'Leo':         {'Sun': (_B, '名', ''), 'Moon': (_N, '34.5', ''), 'Mars': (_Y, '名+34.13', '原文点名为吉'),
+                    'Mercury': (_M, '名', ''), 'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '名', '')},
+    'Virgo':       {'Sun': (_N, '34.5', ''), 'Moon': (_M, '名', ''), 'Mars': (_M, '名', ''), 'Mercury': (_B, '名', ''),
+                    'Jupiter': (_M, '名', ''), 'Venus': (_B, '名', ''),
+                    'Saturn': (_N, 'PVR', '总则相冲：三方宫主算吉，6 宫主算凶')},
+    'Libra':       {'Sun': (_M, '名', ''), 'Moon': (_N, '34.2', ''), 'Mars': (_M, '名', ''), 'Mercury': (_B, '名', ''),
+                    'Jupiter': (_M, '名', ''), 'Venus': (_N, '名', 'PVR 判吉'), 'Saturn': (_Y, '名+34.13', '原文点名为吉')},
+    'Scorpio':     {'Sun': (_N, '34.2', ''), 'Moon': (_B, '名', ''), 'Mars': (_N, '名', ''), 'Mercury': (_M, '名', ''),
+                    'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '名', '')},
+    'Sagittarius': {'Sun': (_B, '名', ''), 'Moon': (_N, '34.7/34.5', ''), 'Mars': (_B, '名', ''),
+                    'Mercury': (_N, '34.2', ''), 'Jupiter': (_N, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '34.4', '')},
+    'Capricorn':   {'Sun': (_N, '名', ''), 'Moon': (_M, '名', ''), 'Mars': (_M, '名', ''), 'Mercury': (_B, '名', ''),
+                    'Jupiter': (_M, '名', ''), 'Venus': (_Y, '名', ''), 'Saturn': (_B, '34.3', '')},
+    'Aquarius':    {'Sun': (_N, '34.2', ''), 'Moon': (_M, '名', ''), 'Mars': (_M, '名', ''),
+                    'Mercury': (_N, '名', '原文：掺杂'), 'Jupiter': (_M, '名', ''), 'Venus': (_Y, '名', ''), 'Saturn': (_B, '名', '')},
+    'Pisces':      {'Sun': (_M, '名', ''), 'Moon': (_B, '名', ''), 'Mars': (_B, '名', ''), 'Mercury': (_M, '名', ''),
+                    'Jupiter': (_N, 'PVR', '总则相冲：命主星算吉，自然吉星管角宫失吉性'), 'Venus': (_M, '名', ''), 'Saturn': (_M, '名', '')},
+}
+# BPHS 点名「两星合作成王格」的五个上升：单星吉凶照上表，两星有结合时才写王格
+BPHS34_PAIR_YOGA = {'Virgo': ('Mercury', 'Venus'), 'Libra': ('Moon', 'Mercury'), 'Scorpio': ('Sun', 'Moon'),
+                    'Sagittarius': ('Sun', 'Mercury'), 'Pisces': ('Mars', 'Jupiter')}
+KENDRA_TRIKONA = {1, 4, 5, 7, 9, 10}
+
+
+def _nature_source(lagna_sign, code):
+    if code == 'PVR':
+        return 'PVR 表 30·BPHS 34 总则两条相冲'
+    if code.startswith('名'):
+        return f'BPHS 34.{BPHS34_VERSES[lagna_sign]} 点名' + ('＋34.13 总则' if code.endswith('34.13') else '')
+    return f"BPHS {code.replace('/', '、')} 总则"
+
+
+def _relations(a, b, planets, mutual_drishti):
+    """两星结合：同宫（同星座）、互视（双向 graha drishti）、互换（各落对方的座）。"""
+    rels = []
+    if planets[a]['sign_idx'] == planets[b]['sign_idx']:
+        rels.append(f"同宫（{planets[a]['house']} 宫）")
+    if sorted([a, b]) in mutual_drishti:
+        rels.append('互视')
+    if SIGN_LORDS[planets[a]['sign_idx']] == b and SIGN_LORDS[planets[b]['sign_idx']] == a:
+        rels.append('互换')
+    return rels
+
+
+def natural_benefics(planets, mercury_nature):
+    """自然吉星（p1_p12 P1.2）：木、金；月亮只算盈月；水星照 mercury_nature。其余（日火土罗计、亏月、凶水）为自然凶星。"""
+    waxing = (planets['Moon']['longitude'] - planets['Sun']['longitude']) % 360 < 180
+    return {'Jupiter', 'Venus'} | ({'Moon'} if waxing else set()) | ({'Mercury'} if mercury_nature['benefic'] else set())
+
+
+def calc_functional_nature(lagna_sign_idx, planets, mutual_drishti):
+    """起点（框架 v2）：BPHS 34 逐上升表，取代「根本三角定主身份」判吉凶（后者 84 格差 28 格、相反 2 格）。
+    返回 {planet: {lorded_houses, nature, nature_cn, source, note, weight, pair_yoga}}：
+      weight     PD 15.11：一星管两宫时根本三角那宫的事全显（full）、另一宫减半（half）。只定宫义主次，不定吉凶。
+      pair_yoga  五个上升的两星合作王格：{with, active, relations}；两星同宫、互视或互换才 active，单星吉凶仍照本表。
+    Rahu/Ketu 不管宫、不产出（节点起点读定位星，P7.4.1）。"""
+    lagna = SIGNS[lagna_sign_idx]
+    pair = BPHS34_PAIR_YOGA.get(lagna, ())
+    ruled = {}
+    for h in range(1, 13):
+        ruled.setdefault(SIGN_LORDS[(lagna_sign_idx + h - 1) % 12], []).append(h)
+    out = {}
+    for name, houses in ruled.items():
+        nature, code, note = BPHS34_NATURE[lagna][name]
+        mt = get_house(SIGNS.index(MOOLATRIKONA_SIGN[name]), lagna_sign_idx)
+        full = [mt] if (len(houses) > 1 and mt in houses) else list(houses)
+        py = None
+        if name in pair:
+            mate = pair[1] if name == pair[0] else pair[0]
+            rels = _relations(name, mate, planets, mutual_drishti)
+            py = {'with': mate, 'active': bool(rels), 'relations': rels}
+        out[name] = {'lorded_houses': list(houses), 'nature': nature, 'nature_cn': NATURE_CN[nature],
+                     'source': _nature_source(lagna, code), 'note': note,
+                     'weight': {'full': full, 'half': [h for h in houses if h not in full]},
+                     'pair_yoga': py}
+    return out
+
+
+def calc_house_evidence(planets, house_lords, graha_drishti, benefics):
+    """宫位证据（框架 v2：受损收 E2 前三条＋PD 15.5 同颂一条，救应收 E1 两条）。逐宫只列事实，不打分、不抵消。
+      damage  宫主落该宫起 6/8/12（PD 15.3/15.5、BPHS 11.14–16；K1 从该宫数）
+              宫主受凶星同宫或照、且无吉星同宫或照（UK 宫位总则、PD 15.3；吉凶星都有时凶星照样列在 malefics_on_lord，
+              吉星进 rescue，不抵消）
+              宫主与上升起 6/8/12 宫主同宫（UK 宫位总则；原文未说从该宫数）
+              该宫坐着从该宫起的 6/8/12 宫主（PD 15.5）
+      rescue  宫或宫主受吉星同宫或照（BPHS 11.14–16、PD 15.1/15.5、UK）；宫主坐守或照本宫（PD 15.1）
+      mixed   damage 与 rescue 都有：结果混合（PD 15.2），两面都写。
+    宫主本身单列为「坐守或照本宫」，不计入该宫的吉星、凶星；吉凶星照 p1_p12 P1.2（natural_benefics）。"""
+    ALL9 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
+    names = [n for n in ALL9 if n in planets]
+    def on_house(h, skip):
+        return [n for n in names if n != skip and (planets[n]['house'] == h
+                                                   or h in graha_drishti.get(n, {}).get('aspected_houses', []))]
+    def on_planet(p):
+        return [n for n in names if n != p and (planets[n]['house'] == planets[p]['house']
+                                                or p in graha_drishti.get(n, {}).get('aspected_planets', []))]
+    lagna_dus_lords = {house_lords[d]['lord'] for d in (6, 8, 12)}
+    out = {}
+    for h in range(1, 13):
+        lord = house_lords[h]['lord']
+        lh = planets[lord]['house']
+        lord_from = ((lh - h) % 12) + 1
+        oh, ol = on_house(h, lord), on_planet(lord)
+        ben_h, mal_h = [n for n in oh if n in benefics], [n for n in oh if n not in benefics]
+        ben_l, mal_l = [n for n in ol if n in benefics], [n for n in ol if n not in benefics]
+        own = lh == h or h in graha_drishti.get(lord, {}).get('aspected_houses', [])
+        dus_mates = sorted(n for n in lagna_dus_lords - {lord} if planets[n]['house'] == lh)
+        dus_in = sorted({house_lords[((h - 1 + d - 1) % 12) + 1]['lord'] for d in (6, 8, 12)}
+                        & {n for n in names if planets[n]['house'] == h} - {lord})
+        damage, rescue = [], []
+        if lord_from in (6, 8, 12):
+            damage.append(f'宫主 {lord} 落该宫起第 {lord_from} 宫（PD 15.3/15.5、BPHS 11.14–16）')
+        if mal_l and not ben_l:
+            damage.append(f"宫主 {lord} 受凶星 {'、'.join(mal_l)} 同宫或照，无吉星同宫或照（UK、PD 15.3）")
+        if dus_mates:
+            damage.append(f"宫主 {lord} 与上升起 6/8/12 宫主 {'、'.join(dus_mates)} 同宫（UK）")
+        if dus_in:
+            damage.append(f"宫内坐着该宫起 6/8/12 宫主 {'、'.join(dus_in)}（PD 15.5）")
+        if ben_h:
+            rescue.append(f"宫受吉星 {'、'.join(ben_h)} 同宫或照（BPHS 11.14–16、PD 15.1）")
+        if ben_l:
+            rescue.append(f"宫主 {lord} 受吉星 {'、'.join(ben_l)} 同宫或照（PD 15.5、UK）")
+        if own:
+            rescue.append(f"宫主 {lord} {'坐守' if lh == h else '照'}本宫（PD 15.1）")
+        out[h] = {'lord': lord, 'lord_house': lh, 'lord_from_bhava': lord_from,
+                  'benefics_on_house': ben_h, 'malefics_on_house': mal_h,
+                  'benefics_on_lord': ben_l, 'malefics_on_lord': mal_l,
+                  'lord_with_dusthana_lords': dus_mates, 'dusthana_lords_in_house': dus_in,
+                  'lord_on_own_house': own, 'damage': damage, 'rescue': rescue,
+                  'mixed': bool(damage) and bool(rescue)}
+    return out
+
+
+def calc_pd157(planets, house_lords, shadbala, benefics, natural_rel):
+    """PD 15.7：看某一宫时，大运星是成就还是损坏这一宫。七曜 × 12 宫，位置一律从该宫数。
+      坏  从该宫起的 8 宫主；从该宫起落 6/8/12 的弱星（六力 <100%；第三处 OCR 作 7，按 6/8/12 读，OCR 待核）
+      成  都要有力（六力 ≥100%）：从该宫起落 3/6/11 的凶星；从该宫起落角宫或三方宫的吉星；该宫宫主的友星（自然友，以宫主视之）
+    第 22 德雷卡纳主未算；Rahu/Ketu 不产出（节点读定位星，P7.4.1）。
+    返回 {planet: {'strength_pct', 'houses': {h: {'effect': 'success'|'destroy'|'both', 'reasons': [...]}}}}，无成无坏的宫不列。"""
+    out = {}
+    for p in ('Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'):
+        pct = shadbala[p]['strength_pct']
+        strong = pct >= 100
+        ph = planets[p]['house']
+        res = {}
+        for h in range(1, 13):
+            pos = ((ph - h) % 12) + 1
+            lord_h = house_lords[h]['lord']
+            bad, good = [], []
+            if house_lords[((h - 1 + 7) % 12) + 1]['lord'] == p:
+                bad.append('该宫起 8 宫主')
+            if not strong and pos in (6, 8, 12):
+                bad.append(f'弱星落该宫起第 {pos} 宫')
+            if strong:
+                if p not in benefics and pos in (3, 6, 11):
+                    good.append(f'有力凶星落该宫起第 {pos} 宫')
+                if p in benefics and pos in KENDRA_TRIKONA:
+                    good.append(f'有力吉星落该宫起第 {pos} 宫')
+                if p != lord_h and p in natural_rel[lord_h]['friend']:
+                    good.append(f'有力，宫主 {lord_h} 的友星')
+            if bad or good:
+                res[h] = {'effect': 'both' if (bad and good) else ('destroy' if bad else 'success'),
+                          'reasons': good + bad}
+        out[p] = {'strength_pct': pct, 'houses': res}
+    return out
+
+
+def calc_raja_bphs(planets, house_lords, mutual_drishti):
+    """Raja 严格读法（BPHS 34.11–12、34.15；口径 K3/K4）：三方宫主（1/5/9）×角宫主（1/4/7/10），两星不同，有结合才成——
+    互换、同宫且所在宫为角宫或三方宫、互视；「三方主落角宫或反之」一句歧义，先不算。兼管 6/8/12 的不成格，列入 excluded。
+    旧 yoga_prescan.raja（任何宫合相、兼凶宫只打折）保留到产品切换。返回 {active, hits, excluded}。"""
+    owns = {}
+    for h in range(1, 13):
+        owns.setdefault(house_lords[h]['lord'], set()).add(h)
+    hits, excluded = [], []
+    for t in (1, 5, 9):
+        for k in (1, 4, 7, 10):
+            a, b = house_lords[t]['lord'], house_lords[k]['lord']
+            if t == k or a == b:
+                continue
+            rels = [r for r in _relations(a, b, planets, mutual_drishti)
+                    if not r.startswith('同宫') or planets[a]['house'] in KENDRA_TRIKONA]
+            if not rels:
+                continue
+            row = {'trikona': t, 'kendra': k, 'lords': [a, b], 'relations': rels}
+            bad = sorted((owns[a] | owns[b]) & {6, 8, 12})
+            if bad:
+                excluded.append({**row, 'reason': f"兼管 {'、'.join(map(str, bad))} 宫（BPHS 34.15）"})
+            else:
+                hits.append(row)
+    return {'active': bool(hits), 'hits': hits, 'excluded': excluded}
+
+
+def calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, benefics, mercury_nature,
+                        dignity, shadbala, vargottama, digbala, combustion, neecha_bhanga,
+                        graha_drishti, mutual_drishti, raja_bphs):
+    """大运证据表（框架 v2 第四节，取代五档）：每颗星七项——起点、落宫、先天、强弱、受损、救应、结合。
+    只汇总上面各项已算出的事实，不下总评、不打 🟢🔴；模型照宫义把每项落成某领域的「得」或「失」，两面都写。
+    节点起点读定位星（P7.4.1）；星战 engine 未算。返回 {planet: [{'item', 'facts': [...]}, ...]}（固定七项、顺序固定）。"""
+    ALL9 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
+    moon_h = planets['Moon']['house']
+    out = {}
+    for p in ALL9:
+        if p not in planets:
+            continue
+        pl = planets[p]
+        ph = pl['house']
+        mates = [n for n in ALL9 if n != p and n in planets and planets[n]['house'] == ph]
+        seen_by = [n for n in ALL9 if n != p and p in graha_drishti.get(n, {}).get('aspected_planets', [])]
+        touch = list(dict.fromkeys(mates + seen_by))
+        fn = functional_nature.get(p)
+        # 1 起点
+        if fn:
+            w = fn['weight']
+            f1 = [f"管 {'、'.join(map(str, fn['lorded_houses']))} 宫，{fn['nature_cn']}（{fn['source']}）"]
+            if w['half']:
+                f1.append(f"根本三角在 {w['full'][0]} 宫：{w['full'][0]} 宫的事全显，"
+                          f"{'、'.join(map(str, w['half']))} 宫减半（PD 15.11）")
+            if fn['note']:
+                f1.append(fn['note'])
+            py = fn['pair_yoga']
+            if py:
+                f1.append(f"与 {py['with']} 合作王格：{'成（' + '、'.join(py['relations']) + '）' if py['active'] else '两星无结合，不成'}")
+        else:
+            disp = SIGN_LORDS[pl['sign_idx']]
+            dn = functional_nature[disp]
+            f1 = [f"不管宫，起点读定位星 {disp}（P7.4.1）：管 {'、'.join(map(str, dn['lorded_houses']))} 宫，"
+                  f"{dn['nature_cn']}（{dn['source']}）"]
+        # 2 落宫
+        f2 = [f"上升起第 {ph} 宫，月亮起第 {((ph - moon_h) % 12) + 1} 宫"]
+        if p in pd157:
+            hs = pd157[p]['houses']
+            for eff, cn in (('success', '成就'), ('destroy', '损坏'), ('both', '既成又坏')):
+                sel = [str(h) for h, v in hs.items() if v['effect'] == eff]
+                if sel:
+                    f2.append(f"{cn} {'、'.join(sel)} 宫（PD 15.7）")
+        # 3 先天
+        if p == 'Mercury':
+            f3 = [f"自然{'吉' if p in benefics else '凶'}星：{mercury_nature['text']}"]
+        elif p == 'Moon':
+            f3 = [f"自然{'吉' if p in benefics else '凶'}星（{'盈' if p in benefics else '亏'}月）"]
+        else:
+            f3 = [f"自然{'吉' if p in benefics else '凶'}星"]
+        # 4 强弱
+        f4 = []
+        d = dignity.get(p)
+        if d:
+            f4.append(f"尊贵 {d.get('compound')}")
+        if p in shadbala:
+            f4.append(f"六力 {shadbala[p]['strength_pct']}%")
+        if vargottama.get(p):
+            f4.append('Vargottama（PD 9.20 同入庙；遇燃烧或落陷读成混合，PD 20.22）')
+        if pl.get('retrograde') and p not in ('Rahu', 'Ketu'):
+            f4.append('逆行')
+        if digbala.get(p):
+            f4.append('方位得力')
+        if p in neecha_bhanga:
+            f4.append(f"落陷解除档：{neecha_bhanga[p]['tier']}")
+        # 5 受损 / 6 救应
+        mal, ben = [n for n in touch if n not in benefics], [n for n in touch if n in benefics]
+        f5 = []
+        if p in combustion:
+            f5.append('燃烧')
+        if (d or {}).get('basic') == 'debilitated':
+            f5.append('落陷')
+        if mal:
+            f5.append(f"凶星 {'、'.join(mal)} 同宫或照")
+        f6 = [f"吉星 {'、'.join(ben)} 同宫或照（护所管、所落之宫，星本身的损仍在）"] if ben else []
+        for h in (fn['lorded_houses'] if fn else []):   # 宫主本身受凶星、吉星已在上面按星列过，这里不重复
+            ev = house_evidence[h]
+            dm = [x for x in ev['damage'] if not x.startswith(f'宫主 {p} 受')]
+            rs = [x for x in ev['rescue'] if not x.startswith(f'宫主 {p} 受')]
+            if dm:
+                f5.append(f"所管 {h} 宫：{'；'.join(dm)}")
+            if rs:
+                f6.append(f"所管 {h} 宫：{'；'.join(rs)}")
+        # 7 结合
+        f7 = [f"同宫 {'、'.join(mates)}"] if mates else []
+        mut = [q for pair in mutual_drishti if p in pair and pair != ['Ketu', 'Rahu'] for q in pair if q != p]
+        if mut:
+            f7.append(f"互视 {'、'.join(mut)}")
+        exch = [q for q in ALL9[:7] if q != p and p in ALL9[:7] and SIGN_LORDS[pl['sign_idx']] == q
+                and SIGN_LORDS[planets[q]['sign_idx']] == p]
+        if exch:
+            f7.append(f"互换 {'、'.join(exch)}")
+        for r in raja_bphs['hits']:
+            if p in r['lords']:
+                f7.append(f"Raja：{r['trikona']} 宫主×{r['kendra']} 宫主（{'、'.join(r['relations'])}，BPHS 34.11–12）")
+        out[p] = [{'item': '起点', 'facts': f1}, {'item': '落宫', 'facts': f2}, {'item': '先天', 'facts': f3},
+                  {'item': '强弱', 'facts': f4}, {'item': '受损', 'facts': f5}, {'item': '救应', 'facts': f6},
+                  {'item': '结合', 'facts': f7}]
+    return out
 
 def calc_vimsottari_dasha(moon_lon, birth_year, birth_month, birth_day, birth_hour, birth_minute):
     """Deprecated approximate entry point; Vimsottari must come from PyJHora.
@@ -1133,6 +1454,8 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     mutual_drishti = calc_mutual_drishti(graha_drishti)   # 互视对（双向，格局"互视"唯一口径，单向不算）
     parivartana = calc_parivartana(house_lords, planets)  # 互溶对（两宫主互换落座，格局"互溶"唯一口径）
     yoga_prescan = calc_yoga_prescan(lagna['sign_idx'], planets, house_lords, graha_drishti, mutual_drishti, parivartana)  # 全11格局结构预扫（禁自推/越宫）
+    yoga_prescan['raja_bphs'] = calc_raja_bphs(planets, house_lords, mutual_drishti)  # v2 预备：Raja 严格读法（旧 raja 保留）
+    functional_nature = calc_functional_nature(lagna['sign_idx'], planets, mutual_drishti)  # v2 预备：BPHS 34 起点表
 
     # 11. Vimsottari Dasha MD/AD/PD (PyJHora — no fallback)
     dashas = _dasha_pyjhora(year, month, day, hour, minute, lat, lon, _tz_offset,
@@ -1157,6 +1480,13 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     special_points = calc_special_points(lagna, planets)
     mercury_nature = calc_mercury_nature(planets)  # 水星自然吉凶（p1_p12 P1.2，禁手推）
     lagna_contrast = calc_lagna_contrast(lagna, planets, dignity_data, varga_internal, special_points, NATURAL_REL)  # 板块1 反差信号（禁手推）
+    # v2 预备数据（现行规则尚未引用）：宫位证据、PD 15.7 大运成坏、大运证据表
+    _benefics = natural_benefics(planets, mercury_nature)
+    house_evidence = calc_house_evidence(planets, house_lords, graha_drishti, _benefics)
+    pd157 = calc_pd157(planets, house_lords, shadbala_data, _benefics, NATURAL_REL)
+    dasha_evidence = calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, _benefics, mercury_nature,
+                                         dignity_data, shadbala_data, vargottama, digbala, combustion, neecha_bhanga,
+                                         graha_drishti, mutual_drishti, yoga_prescan['raja_bphs'])
     
     # 16. 过运：engine 不再给（旧 calc_transits 把本机墙上时间当 UT，且 skill 内无消费者）；
     #     过运一律走 transit.py。
@@ -1216,6 +1546,10 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         'karakas': karakas,
         'graha_drishti': graha_drishti,
         'functional': functional,
+        'functional_nature': functional_nature,
+        'house_evidence': house_evidence,
+        'pd157': pd157,
+        'dasha_evidence': dasha_evidence,
         'yoga_prescan': yoga_prescan,
         'neecha_bhanga': neecha_bhanga,
         'mutual_drishti': mutual_drishti,
