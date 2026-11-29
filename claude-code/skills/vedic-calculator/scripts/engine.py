@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.0"
+ENGINE_VERSION = "v1.2.1"
 
 
 def ayanamsa_value(jd):
@@ -713,6 +713,7 @@ def calc_parivartana(house_lords, planets):
 # ═══ 吉凶框架 v2（v1.1.0 下沉数据层，v1.2.0 起 skill 切到本节，2026-11-30）═══
 # 起点、宫位证据、PD 15.7 大运成坏、大运证据表、Raja 严格读法、小运星距大运星。skill 的 P1、Raja、大运都读这里；
 # v1.2.0 撤旧字段 functional（根本三角定主身份）与 yoga_prescan.raja（宽松读法），没有兼容层。
+# v1.2.1 起点表自审：巨蟹上升土星照原颂点名判中；双子月、巨蟹日、狮子月、处女日出处改记点名。
 # 原典：BPHS = Brihat Parashara Hora Shastra（Santhanam 英译，颂号照它）；PD = Phaladeepika；UK = Uttara Kalamrita。
 
 _B, _M, _N, _Y = 'benefic', 'malefic', 'neutral', 'yogakaraka'
@@ -721,8 +722,10 @@ NATURE_CN = {_B: '吉', _M: '凶', _N: '中', _Y: '王格星'}
 BPHS34_VERSES = {'Aries': '19–22', 'Taurus': '23–24', 'Gemini': '25–26', 'Cancer': '27–28',
                  'Leo': '29–30', 'Virgo': '31–32', 'Libra': '33–34', 'Scorpio': '35–36',
                  'Sagittarius': '37–38', 'Capricorn': '39–40', 'Aquarius': '41–42', 'Pisces': '43–44'}
-# 起点表（12 上升 × 7 曜 = 84 格）。取用顺序：BPHS 逐上升点名（'名'，66 格）→ 没点名的照 BPHS 34 总则
-# （'34.x'，15 格）→ 总则两条相冲的照 PVR 表 30（'PVR'，3 格）→ 都没有判中（0 格）。值：(起点, 出处码, 备注)。
+# 起点表（12 上升 × 7 曜 = 84 格）。取用顺序：BPHS 逐上升点名（'名'，71 格）→ 没点名的照 BPHS 34 总则
+# （'34.x'，10 格）→ 总则两条相冲的照 PVR 表 30（'PVR'，3 格）→ 都没有判中（0 格）。值：(起点, 出处码, 备注)。
+# 11-30 自审：双子月、巨蟹日、狮子月、处女日原颂点名「杀星／看结合」，改记点名；巨蟹土星原颂点名「杀星、看结合给果」，
+#   点名优先于 34.6，凶 → 中。
 # 34.6 照 Santhanam 读：8 宫主兼 3/7/11 凶、兼三方宫吉；34.7 日月不受 8 宫主之咎；34.13 同管角宫与三方宫为王格星。
 BPHS34_NATURE = {
     'Aries':       {'Sun': (_B, '名', ''), 'Moon': (_N, '34.2', ''), 'Mars': (_B, '名', '原文：虽管 8 宫，仍助吉'),
@@ -730,14 +733,14 @@ BPHS34_NATURE = {
     'Taurus':      {'Sun': (_B, '名', ''), 'Moon': (_M, '名', ''), 'Mars': (_N, '34.2/34.5', ''),
                     'Mercury': (_B, '名', '原文：略吉'), 'Jupiter': (_M, '名', ''),
                     'Venus': (_M, '名', 'PD 15.10 另说命主星兼管凶宫仍以命主论'), 'Saturn': (_Y, '名', '')},
-    'Gemini':      {'Sun': (_M, '名', ''), 'Moon': (_N, '34.5', ''), 'Mars': (_M, '名', ''),
+    'Gemini':      {'Sun': (_M, '名', ''), 'Moon': (_N, '名', '原文：首要杀星，看结合'), 'Mars': (_M, '名', ''),
                     'Mercury': (_N, 'PVR', '总则相冲：命主星算吉，自然吉星管角宫失吉性'), 'Jupiter': (_M, '名', ''),
                     'Venus': (_B, '名', ''), 'Saturn': (_B, '34.6', 'PVR 判中')},
-    'Cancer':      {'Sun': (_N, '34.5', ''), 'Moon': (_B, '名', ''), 'Mars': (_Y, '名', ''), 'Mercury': (_M, '名', ''),
-                    'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '34.6', 'PVR 判中')},
-    'Leo':         {'Sun': (_B, '名', ''), 'Moon': (_N, '34.5', ''), 'Mars': (_Y, '名+34.13', '原文点名为吉'),
+    'Cancer':      {'Sun': (_N, '名', '原文：杀星，看结合给果'), 'Moon': (_B, '名', ''), 'Mars': (_Y, '名', ''), 'Mercury': (_M, '名', ''),
+                    'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_N, '名', '原文：杀星，看结合给果；34.6 让位点名')},
+    'Leo':         {'Sun': (_B, '名', ''), 'Moon': (_N, '名', '原文：杀星，看结合给果'), 'Mars': (_Y, '名+34.13', '原文点名为吉'),
                     'Mercury': (_M, '名', ''), 'Jupiter': (_B, '名', ''), 'Venus': (_M, '名', ''), 'Saturn': (_M, '名', '')},
-    'Virgo':       {'Sun': (_N, '34.5', ''), 'Moon': (_M, '名', ''), 'Mars': (_M, '名', ''), 'Mercury': (_B, '名', ''),
+    'Virgo':       {'Sun': (_N, '名', '原文：看结合'), 'Moon': (_M, '名', ''), 'Mars': (_M, '名', ''), 'Mercury': (_B, '名', ''),
                     'Jupiter': (_M, '名', ''), 'Venus': (_B, '名', ''),
                     'Saturn': (_N, 'PVR', '总则相冲：三方宫主算吉，6 宫主算凶')},
     'Libra':       {'Sun': (_M, '名', ''), 'Moon': (_N, '34.2', ''), 'Mars': (_M, '名', ''), 'Mercury': (_B, '名', ''),

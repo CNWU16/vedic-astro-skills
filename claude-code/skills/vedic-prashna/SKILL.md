@@ -68,7 +68,7 @@ SAV 工具迁入提问盘。
 - Chara Karaka、DK、UL、AL；
 - SAV／BAV、Shadbala、Bhava Bala；
 - 完整 D9、D10、D4、D5 等本命分盘；
-- engine 的 functional P1 身份、natal yoga prescan（宫表的吉凶标签是 `P-I.3` 注的 Ayer 功能吉凶，从被占据／照射的星座起算，不是 P1）；
+- 本命 P1 起点（engine `functional_nature`）、natal yoga prescan（宫表的吉凶标签是 `P-I.3` 注的 Ayer 功能吉凶，从被占据／照射的星座起算，不是 P1）；
 - 120年 Vimshottari、Chara Dasha；
 - transit、Sade Sati、double transit；
 - Tajika orb／applying／separating；

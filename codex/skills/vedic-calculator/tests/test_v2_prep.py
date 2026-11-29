@@ -34,10 +34,10 @@ def test_bphs34_table():
     codes = [c for v in t.values() for _, c, _ in v.values()]
     n_name = sum(c.startswith("名") for c in codes)
     n_pvr = codes.count("PVR")
-    assert (n_name, len(codes) - n_name - n_pvr, n_pvr) == (66, 15, 3), (n_name, n_pvr)
+    assert (n_name, len(codes) - n_name - n_pvr, n_pvr) == (71, 10, 3), (n_name, n_pvr)
     expect = {  # 与 MT 定主判法相反的两格、34.6、34.13、PVR、点名「中」
         ("Cancer", "Jupiter"): "benefic", ("Libra", "Mercury"): "benefic",
-        ("Gemini", "Saturn"): "benefic", ("Cancer", "Saturn"): "malefic",
+        ("Gemini", "Saturn"): "benefic", ("Cancer", "Saturn"): "neutral",
         ("Leo", "Mars"): "yogakaraka", ("Libra", "Saturn"): "yogakaraka", ("Taurus", "Saturn"): "yogakaraka",
         ("Virgo", "Saturn"): "neutral", ("Gemini", "Mercury"): "neutral", ("Pisces", "Jupiter"): "neutral",
         ("Taurus", "Venus"): "malefic", ("Libra", "Venus"): "neutral", ("Sagittarius", "Jupiter"): "neutral",

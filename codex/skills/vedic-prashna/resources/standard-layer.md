@@ -126,7 +126,7 @@
 
 Ayer 在 I.3 注中主张按 functional character 取吉凶，并给出 Rule 1（本宫主对本宫
 恒吉）、Rule 2 及两个例子；没写到的情况，回落他在同注引用的 Bhattotpala 自然吉凶。
-标准层按此执行，不另引入 Laghu Parashari 全表，也不复用 engine 的 functional P1。
+标准层按此执行，不另引入 Laghu Parashari 全表，也不复用本命 P1 起点（engine `functional_nature`）。
 
 | 顺序 | 条件（从被占据／照射的星座 S 起数宫） | 标签 | 出处 |
 |---:|---|---|---|
@@ -213,7 +213,7 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
 - Chara Karaka、DK、UL、AL；
 - SAV／BAV、Shadbala、Bhava Bala；
 - 完整 D9、D10、D4、D5 或其他本命分盘；
-- natal yoga prescan、engine functional P1 身份（宫表的 Ayer 吉凶标签是 `P-I.3`
+- natal yoga prescan、本命 P1 起点 `functional_nature`（宫表的 Ayer 吉凶标签是 `P-I.3`
   注规则，按被占据／照射的星座起算，不是 P1）；
 - 120 年 Vimshottari、Chara Dasha；
 - transit、Sade Sati、double transit；
