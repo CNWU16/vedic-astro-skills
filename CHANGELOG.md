@@ -8,6 +8,22 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### ⚠️ 吉凶框架 v2 正式切换；calculator engine v1.2.0（撤旧字段，没有兼容层）
+
+- P1 改为「P1 起点」：每颗星的吉凶起点读 `structured_data`「吉凶框架·起点」表（BPHS 34 逐上升，calc 判，禁手推），
+  根本三角只定宫义主次（Phaladeepika 15.11）。撤五个职务名（Core-Driver、Faithful、Trader、Growth-Hacker、Destroyer）
+  和两个旧纹理标签；P1.3 纹理改为「自然吉星而起点为凶」「自然凶星而起点为吉或王格星」，只作提示。
+- 大运：撤正面期到危机期五档和大运×小运四格，改读 house_framework「大运：两面并陈」七项证据表（起点、落宫、先天、强弱、受损、救应、结合），
+  得失各落到领域，不下总评。小运加读小运星距大运星（BPHS 52–60：1/3/4/5/7/9/10/11 得，6/8/12 失，2 不记）。节点大运照证据表节点行，起点读定位星。
+- Raja 改严格读法（BPHS 34.11–12，兼管 3/6/8/11 不成，书中点名的例子优先）；yogas、P12、结构格局预扫同改。
+- 冲突仲裁第 1 条改为强弱只定幅度、两面都放大；第 3 条改为好事照写、受损写成阻力和代价。PAC 合成（P1×P2×P5×P7 加冲突仲裁）不变，只换 P1 的输入。
+- 宫义表（house_framework「12宫速查」）不变，证据表经它把各项落到领域。
+- QA：v1.2.0 以前的旧报告照新口径解读，不沿用职务名和档位。love、career、synastry 只改指针到新证据表，方法不动；合盘 P1 角色改称 P1 起点。
+- 时间校准：只换术语和纹理（第 3、4 步与示例改读起点），第 5 步四层不动。24 盘基线上纹理提示 34/168 项变化。
+- engine v1.2.0：撤 `functional`（根本三角定主身份）和 `yoga_prescan.raja`（宽松读法），不留兼容层；新增 `ad_from_md`（小运星距大运星 9×9）；
+  `dasha_evidence` 受损项不记「大运不计落陷」的落陷。`structured_data.md` 撤「功能身份」表，「v2 预备数据」节改名「吉凶框架（BPHS 34）」并加小运表。
+- 测试：`test_v2_prep.py` 改为断言旧字段已撤并测小运表；24 盘基线 110 处变化，全部是上述字段增删、版本号，以及 6 颗星受损项去掉已解除的落陷。
+
 ### 复查订正：Vargottama 照原典、撤一条无出处判法、验前事纹理改读起点表；engine v1.1.1
 
 - core Step 2：Vargottama 改照 Phaladeepika 9.20／20.22——Vargottama 同入庙之效，吉星凶星一样；燃烧或落陷的 Vargottama 读成「结果混合」，

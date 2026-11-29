@@ -326,22 +326,6 @@ def format_structured_data(chart, transit_data, meta, user_info):
             lines.append(f"| {name}{tag} | {i['from_house']}宫 | {ah}宫 | {ap} |")
     lines.append("")
 
-    # 功能身份（P1 主身份，B3：一星多宫主由 Moolatrikona 宫定主）
-    fn = chart.get('functional', {})
-    if fn:
-        lines.append("### 功能身份（P1 主身份·一星多宫主由 Moolatrikona 宫定主）")
-        lines.append("> ⚠️ calc 已按 MT 宫定主身份（禁手推）；is_dual=身兼吉宫(1/5/9)+凶宫(6/8/12) → 正负面按**主身份计一次、不双计**，叙述注明兼管。")
-        lines.append("| 行星 | 管的宫 | MT宫 | 主身份 | Yogakaraka | 身兼吉凶 |")
-        lines.append("|------|--------|------|--------|-----------|---------|")
-        for name in ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']:
-            if name in fn:
-                v = fn[name]
-                lh = '/'.join(str(x) for x in v['lorded_houses'])
-                yk = '是' if v['is_yogakaraka'] else '—'
-                dl = '是' if v['is_dual_benefic_malefic'] else '—'
-                lines.append(f"| {name} | {lh} | {v['moolatrikona_house']} | {v['primary_role']} | {yk} | {dl} |")
-        lines.append("")
-
     # 结构格局预扫（全格局：VRY/关系类/落宫/Mahapurusha，calc 核验，禁自推结构/越宫）
     yp = chart.get('yoga_prescan', {})
     if yp:
@@ -361,7 +345,8 @@ def format_structured_data(chart, transit_data, meta, user_info):
         yrow('dharma_karma', 'Dharma-Karma', f"9主{dk[0]}/10主{dk[1]} 互动")
         dh = yp.get('dhana', {}).get('lords', ['', ''])
         yrow('dhana', 'Dhana', f"2主{dh[0]}/11主{dh[1]} 互动")
-        yrow('raja', 'Raja', f"命中 {len(yp.get('raja', {}).get('hits', []))} 组三角×角宫主互动")
+        rbs = yp.get('raja_bphs', {})
+        lines.append(f"| Raja | {'成立' if rbs.get('active') else '不成立'} | 严格读法成格 {len(rbs.get('hits', []))} 组，见「吉凶框架·Raja 严格读法」 |")
         yrow('chandra_mangala', 'Chandra-Mangala', 'Moon-Mars 合相/互视')
         yrow('guru_chandala', 'Guru-Chandala', 'Jup-Rahu 合相')
         yrow('gajakesari', 'Gajakesari', 'Jup/Moon 互为角宫')
@@ -399,14 +384,14 @@ def format_structured_data(chart, transit_data, meta, user_info):
         lines.append(f"| {h} | {info['domain']} | {info['lord']} | {info.get('lord_house','?')} |")
     lines.append("")
 
-    # 吉凶框架 v2 预备数据（engine v1.1.0）：暂勿用于判档，目前只有验前事纹理检查读起点表
+    # 吉凶框架（BPHS 34 起点·宫位证据·大运证据，engine v1.2.0 起 skill 的 P1、Raja、大运都读本节）
     fnn = chart.get('functional_nature')
     if fnn:
         P7 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
         hs = lambda xs: '、'.join(map(str, xs))
-        lines.append("### v2 预备数据（吉凶框架 v2 · 暂勿用于判档）")
-        lines.append("> ⚠️ 以下五张表是框架 v2 的数据层。现行 P1 主身份、大运五档、Raja 仍读上面的「功能身份」「结构格局预扫」；"
-                     "目前只有验前事纹理检查读「起点」表，其余在 skill 文本切换前只供核对，❌ 不得据此判档或改写现行结论。")
+        lines.append("### 吉凶框架（BPHS 34）")
+        lines.append("> ⚠️ calc 已算好，❌ 禁手推。P1 起点、Raja、大运与小运都读本节；起点不是结论，后面必须接合成（synthesis.md）。"
+                     "受损、救应各列各的，不抵消；强弱只定两面的幅度。")
         lines.append("")
         lines.append("#### 起点（BPHS 34 逐上升表）")
         lines.append("| 行星 | 管的宫 | 起点 | 出处 | 宫义主次（PD 15.11） | 两星合作王格 | 备注 |")
@@ -423,7 +408,7 @@ def format_structured_data(chart, transit_data, meta, user_info):
         if rb:
             fmt = lambda r: f"{r['trikona']} 宫主×{r['kendra']} 宫主（{'+'.join(r['lords'])}，{'、'.join(r['relations'])}）"
             lines.append("#### Raja 严格读法（BPHS 34.11–12、34.15）")
-            lines.append("> 三方主×角宫主有结合才成：互换、同宫且在角宫或三方宫、互视；兼管 3/6/8/11 的不成格（BPHS 34.3–4 的凶宫）。旧「Raja」行保留到切换。")
+            lines.append("> 三方主×角宫主有结合才成：互换、同宫且在角宫或三方宫、互视；兼管 3/6/8/11 的不成格（BPHS 34.3–4 的凶宫）；BPHS 点名的例子优先。")
             lines.append(f"- **成格**：{'；'.join(fmt(r) for r in rb['hits']) or '无'}")
             lines.append(f"- **兼管凶宫、不成格**：{'；'.join(fmt(r) + '，' + r['reason'] for r in rb['excluded']) or '无'}")
             lines.append("")
@@ -459,6 +444,18 @@ def format_structured_data(chart, transit_data, meta, user_info):
             for name, rows in de.items():
                 cells = ['；'.join(r['facts']) or '—' for r in rows]
                 lines.append(f"| {name} | " + ' | '.join(cells) + ' |')
+            lines.append("")
+        am = chart.get('ad_from_md')
+        if am:
+            order = [n for n in ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'] if n in am]
+            lines.append("#### 小运星距大运星（BPHS 52–60）")
+            lines.append("> 行＝大运星，列＝小运星，格＝小运星落大运星起第几宫（按星座数）。角宫、三方宫、3、11 记「得」，"
+                         "6、8、12 记「失」，2 宫各章说法不一、不记；只是小运证据的一条，不下档。")
+            lines.append("| 大运＼小运 | " + ' | '.join(order) + ' |')
+            lines.append("|" + "------|" * (len(order) + 1))
+            for m in order:
+                cells = ['—' if a == m else f"{am[m][a]['pos']}{am[m][a]['effect'] or ''}" for a in order]
+                lines.append(f"| {m} | " + ' | '.join(cells) + ' |')
             lines.append("")
     
     # === 分盘 ===

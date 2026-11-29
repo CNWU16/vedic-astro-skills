@@ -231,15 +231,15 @@ description: "Analyze relationship patterns, emotional needs, partnership capaci
 ### ❗ Dasha时间节点硬约束
 
 感情时间窗口的判断必须引用vedic-core/resources/house_framework.md的Dasha硬约束：
-- 对每个大运/小运执行正面条件/负面条件判定
+- 对每个大运/小运照 house_framework「大运：两面并陈」读证据表，得失各落到领域（不下总评、不定档）
 - 禁止美化凶宫主大运为"灵魂功课"
 - 时间节点必须带括号标注推导依据：
-  ✅ "2028-2031年是感情窗口期（Venus=L2+L9, 入庙, 正面3/负面0→正面期）"
+  ✅ "2028-2031年感情上有进展（Venus=L2+L9, 起点吉, 入庙）；代价是[领域]的[失]（[证据项]）"
   ❌ "2028-2031年是感情窗口期"（无推导依据）
 - 时间窗纪律（见 house_framework「时间窗纪律」节，一并执行）：凡"桃花期/窗口期"等
   事件性措辞至少落 MD×AD 阶段窗（引速查表AD行/时间轴分行）；一旦点名月份/季度内先后/
   任何窄于完整AD的窗口，必须引 calculator 原生PD，PD不可用时明确降级、❌禁用AD冒充月级
-  精度；大运级信号只写"背景趋势期"；回顾过去感情 Dasha 必须双向列正负面表现
+  精度；大运级信号只写"背景趋势期"；回顾过去感情 Dasha 必须双向、得失两面都写
 
 ---
 
@@ -304,5 +304,5 @@ description: "Analyze relationship patterns, emotional needs, partnership capaci
 4. **性别差异:** 女盘关注金星+木星，男盘关注金星，不可混用
 5. **现代视角:** 考虑网恋、社交媒体、异地等现代恋爱形态(Rahu/3/11宫)
 6. **语言自适应:** 使用与用户输入相同的语言输出报告
-7. **Dasha硬约束:** 时间窗口判断必须引用house_framework.md的正负面规则，禁止凭感觉判断
+7. **Dasha硬约束:** 时间窗口判断必须引用house_framework「大运：两面并陈」的证据表，禁止凭感觉判断
 8. **反确认偏误:** 感情分析只基于DK/UL/PK+5宫/7宫+Venus+D9，禁止基于用户感情经历

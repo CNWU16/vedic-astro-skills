@@ -1,7 +1,7 @@
 # 六维矩阵判定词典 (interpretation-rubric)
 
 > 合盘最终结论规则。六维矩阵，**不给单一匹配度总分**，不用好坏二分。
-> 体系：KN Rao / Parashari。证据语言一律宫主(P1角色) + Karaka + 复合尊贵度 + SAV(极端值) + Dasha。
+> 体系：KN Rao / Parashari。证据语言一律宫主(P1起点) + Karaka + 复合尊贵度 + SAV(极端值) + Dasha。
 > 输入：Layer 0(资格) + Layer 1(月宿) + Layer 2(方向叠盘) + Layer 3(时机) 的结论。
 
 ---

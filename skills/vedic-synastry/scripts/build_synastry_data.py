@@ -233,7 +233,7 @@ class Chart:
         return DIGNITY_CN.get(v, v)
 
     def role_of(self, planet):
-        """该行星在本盘掌管哪些宫（P1 角色判定的原料）。"""
+        """该行星在本盘掌管哪些宫（P1 起点的原料）。"""
         houses = [h for h, info in self.house_lords.items() if info['lord'] == planet]
         return houses
 

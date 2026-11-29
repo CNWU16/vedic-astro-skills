@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.1.1"
+ENGINE_VERSION = "v1.2.0"
 
 
 def ayanamsa_value(jd):
@@ -438,46 +438,16 @@ def calc_house_lords(lagna_sign_idx):
         lords[house] = {'sign': SIGNS[sign_idx], 'lord': lord, 'domain': HOUSE_DOMAINS[house]}
     return lords
 
-# 每颗星的 Moolatrikona 星座（Parashari 固定）——用于一星多宫主时定主身份，禁模型手推
+# 每颗星的 Moolatrikona 星座（Parashari 固定）——只用来定宫义主次（PD 15.11），不定吉凶（吉凶读 BPHS34_NATURE）
 MOOLATRIKONA_SIGN = {'Sun': 'Leo', 'Moon': 'Taurus', 'Mars': 'Aries', 'Mercury': 'Virgo',
                      'Jupiter': 'Sagittarius', 'Venus': 'Libra', 'Saturn': 'Aquarius'}
-
-def _role_of_house(h):
-    if h == 1: return 'Core-Driver'
-    if h in (5, 9): return 'Faithful'
-    if h in (8, 12): return 'Destroyer'
-    if h in (2, 4, 7, 10): return 'Trader'
-    return 'Growth-Hacker'  # 3/6/11
-
-def calc_functional(lagna_sign_idx, planets):
-    """P1 功能身份（B3：一星多宫主时以 Moolatrikona 宫定主身份，禁模型手推/双计）。
-    返回 {planet: {lorded_houses, moolatrikona_house, primary_role, is_yogakaraka, is_dual_benefic_malefic}}。
-    Rahu/Ketu 无宫可管，不产出。"""
-    lords = calc_house_lords(lagna_sign_idx)
-    ruled = {}
-    for h in range(1, 13):
-        ruled.setdefault(lords[h]['lord'], []).append(h)
-    TRIKONA, KENDRA_NO1, DUS = {1, 5, 9}, {4, 7, 10}, {6, 8, 12}
-    result = {}
-    for name, houses in ruled.items():
-        hs = set(houses)
-        mt_sign = MOOLATRIKONA_SIGN.get(name)
-        mt_house = get_house(SIGNS.index(mt_sign), lagna_sign_idx) if mt_sign else None
-        is_yk = bool(hs & {5, 9}) and bool(hs & KENDRA_NO1)  # 同掌三角(5/9)+角宫(4/7/10)=Yogakaraka
-        base = mt_house if (mt_house in hs) else min(houses)
-        result[name] = {'lorded_houses': sorted(houses),
-                        'moolatrikona_house': mt_house,
-                        'primary_role': 'Yogakaraka' if is_yk else _role_of_house(base),
-                        'is_yogakaraka': is_yk,
-                        'is_dual_benefic_malefic': bool(hs & TRIKONA) and bool(hs & DUS)}
-    return result
 
 def calc_yoga_prescan(lagna_sign_idx, planets, house_lords, graha_drishti, mutual_drishti, parivartana):
     """结构格局预扫（机械可判的格局结构条件由 calc 核验，规则读字段禁自推/先验/越宫）。
     ⚠️ 只判"结构骨架成立=T/F + 参与星"；强度评估/污染修正/解除后语义/吉凶程度一律留模型。
-    含 VRY / Dharma-Karma / Dhana / Raja / Chandra-Mangala / Guru-Chandala /
-       Gajakesari / Adhi / Kemadruma / Shakata / Pancha-Mahapurusha。"""
-    DUS, KENDRA, TRIKONA = {6, 8, 12}, {1, 4, 7, 10}, {1, 5, 9}
+    含 VRY / Dharma-Karma / Dhana / Chandra-Mangala / Guru-Chandala /
+       Gajakesari / Adhi / Kemadruma / Shakata / Pancha-Mahapurusha；Raja 另由 calc_raja_bphs 写进 raja_bphs。"""
+    DUS, KENDRA = {6, 8, 12}, {1, 4, 7, 10}
     MALEFIC_NAT = {'Saturn', 'Mars', 'Sun', 'Rahu', 'Ketu'}
     EXALT = {'Sun': 'Aries', 'Moon': 'Taurus', 'Mars': 'Capricorn', 'Mercury': 'Virgo',
              'Jupiter': 'Cancer', 'Venus': 'Pisces', 'Saturn': 'Libra'}
@@ -523,8 +493,7 @@ def calc_yoga_prescan(lagna_sign_idx, planets, house_lords, graha_drishti, mutua
     # A 类：宫主互动型（互动=合相/互视/互溶）
     res['dharma_karma'] = {'active': interact(9, 10), 'lords': [lord(9), lord(10)]}
     res['dhana'] = {'active': interact(2, 11), 'lords': [lord(2), lord(11)]}
-    raja = [[t, k, lord(t), lord(k)] for t in TRIKONA for k in KENDRA if t != k and interact(t, k)]
-    res['raja'] = {'active': len(raja) > 0, 'hits': raja}
+    # Raja 见 calc_raja_bphs（BPHS 34.11–12 严格读法，写进 res['raja_bphs']）；旧的「任意宫合相、兼凶宫只打折」读法 v1.2.0 撤
     res['chandra_mangala'] = {'active': conj('Moon', 'Mars') or mutual('Moon', 'Mars')}
     res['guru_chandala'] = {'active': conj('Jupiter', 'Rahu')}
     # B 类：落宫/相对位置型
@@ -611,7 +580,7 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
       其中「受吉星照」在宫位层有出处（BPHS 11.14–16、PD 15.1/15.5，见 calc_house_evidence 的救应），护的是宫、
       不解除落陷，落陷解除档位照旧不计它。
     档位：落陷 / 落陷有缓冲（无解除式、有缓冲）/ 落陷解除（≥1 式）/ 落陷解除·多重（≥2 式）；
-      dasha_not_counted＝独立解除式≥3（house_framework 大运负面条件不计落陷）。"""
+      dasha_not_counted＝独立解除式≥3（大运证据表「受损」一项不计落陷）。"""
     EXALT = {'Sun': 'Aries', 'Moon': 'Taurus', 'Mars': 'Capricorn', 'Mercury': 'Virgo',
              'Jupiter': 'Cancer', 'Venus': 'Pisces', 'Saturn': 'Libra'}
     KENDRA, DUS = (1, 4, 7, 10), (6, 8, 12)
@@ -741,9 +710,9 @@ def calc_parivartana(house_lords, planets):
     return pairs
 
 
-# ═══ 吉凶框架 v2 预备数据（v1.1.0，2026-11-29）═══
-# 只加不删：现行规则仍读 functional.primary_role、yoga_prescan.raja 与五档；下面五项是 v2 的数据层
-# （起点、宫位证据、PD 15.7 大运成坏、大运证据表、Raja 严格读法），skill 文本与产品切换前不被任何判档引用。
+# ═══ 吉凶框架 v2（v1.1.0 下沉数据层，v1.2.0 起 skill 切到本节，2026-11-30）═══
+# 起点、宫位证据、PD 15.7 大运成坏、大运证据表、Raja 严格读法、小运星距大运星。skill 的 P1、Raja、大运都读这里；
+# v1.2.0 撤旧字段 functional（根本三角定主身份）与 yoga_prescan.raja（宽松读法），没有兼容层。
 # 原典：BPHS = Brihat Parashara Hora Shastra（Santhanam 英译，颂号照它）；PD = Phaladeepika；UK = Uttara Kalamrita。
 
 _B, _M, _N, _Y = 'benefic', 'malefic', 'neutral', 'yogakaraka'
@@ -953,7 +922,7 @@ def calc_raja_bphs(planets, house_lords, mutual_drishti):
     互换、同宫且所在宫为角宫或三方宫、互视；「三方主落角宫或反之」一句歧义，先不算。兼管凶宫（3/6/8/11，见 BPHS34_EVIL_HOUSES）
     的不成格，列入 excluded。
     点名优先于 34.15：BPHS 点名的两星合作王格不排除（hits 带 note）；白羊上升火星管 8 不算兼管凶宫（BPHS34_EVIL_EXEMPT）。
-    旧 yoga_prescan.raja（任何宫合相、兼凶宫只打折）保留到产品切换。返回 {active, hits, excluded}。"""
+    返回 {active, hits, excluded}。"""
     lagna = house_lords[1]['sign']
     pair = set(BPHS34_PAIR_YOGA.get(lagna, ()))
     owns = {}
@@ -1051,8 +1020,9 @@ def calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, benef
         f5 = []
         if p in combustion:
             f5.append('燃烧')
-        if (d or {}).get('basic') == 'debilitated':
-            f5.append('落陷')
+        if (d or {}).get('basic') == 'debilitated':   # 独立解除式≥3 的落陷大运不计（p1_p12 P7「大运不计落陷」）
+            if not neecha_bhanga.get(p, {}).get('dasha_not_counted'):
+                f5.append('落陷')
         if mal:
             f5.append(f"凶星 {'、'.join(mal)} 同宫或照")
         f6 = [f"吉星 {'、'.join(ben)} 同宫或照（护所管、所落之宫，星本身的损仍在）"] if ben else []
@@ -1215,6 +1185,28 @@ def calc_divisional_boundary_audit(year, month, day, hour, minute, lat, lon,
 
 
 # === 主计算函数 ===
+
+# BPHS 52–60（各大运的小运章）：小运星落大运星起角宫、三方宫、3、11 偏得，落 6、8、12 偏失（各章多点 8、12，部分加 6）；
+# 2 宫各章说法不一，不记。只记位置，不下档；小运星本身的强弱、结合另看大运证据表。
+AD_GAIN = {1, 3, 4, 5, 7, 9, 10, 11}
+AD_LOSS = {6, 8, 12}
+
+
+def calc_ad_from_md(planets):
+    """小运星距大运星（BPHS 52–60）：{大运星: {小运星: {'pos': 第几宫, 'effect': '得'|'失'|None}}}，按星座数；本星小运不列。"""
+    ALL9 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
+    names = [n for n in ALL9 if n in planets]
+    out = {}
+    for m in names:
+        row = {}
+        for a in names:
+            if a == m:
+                continue
+            pos = ((planets[a]['sign_idx'] - planets[m]['sign_idx']) % 12) + 1
+            row[a] = {'pos': pos, 'effect': '得' if pos in AD_GAIN else ('失' if pos in AD_LOSS else None)}
+        out[m] = row
+    return out
+
 
 def calculate_full_chart(year, month, day, hour, minute, lat, lon,
                          tz_str="Asia/Kolkata", uncertainty_minutes=1, second=0, as_of=None,
@@ -1465,7 +1457,6 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     
     # 9. Graha drishti（吠陀宫位照射）——西占 orb 相位表已废弃删除：不属 KN Rao 体系、无判定消费方
     graha_drishti = calc_graha_drishti(planets)  # P10 Parashari graha drishti（宫位照射，禁手推）
-    functional = calc_functional(lagna['sign_idx'], planets)      # B3 P1主身份（一星多宫主MT定主，禁手推）
 
     # 10. House lords
     house_lords = calc_house_lords(lagna['sign_idx'])
@@ -1477,8 +1468,8 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     mutual_drishti = calc_mutual_drishti(graha_drishti)   # 互视对（双向，格局"互视"唯一口径，单向不算）
     parivartana = calc_parivartana(house_lords, planets)  # 互溶对（两宫主互换落座，格局"互溶"唯一口径）
     yoga_prescan = calc_yoga_prescan(lagna['sign_idx'], planets, house_lords, graha_drishti, mutual_drishti, parivartana)  # 全11格局结构预扫（禁自推/越宫）
-    yoga_prescan['raja_bphs'] = calc_raja_bphs(planets, house_lords, mutual_drishti)  # v2 预备：Raja 严格读法（旧 raja 保留）
-    functional_nature = calc_functional_nature(lagna['sign_idx'], planets, mutual_drishti)  # v2 预备：BPHS 34 起点表
+    yoga_prescan['raja_bphs'] = calc_raja_bphs(planets, house_lords, mutual_drishti)  # 框架 v2：Raja 严格读法
+    functional_nature = calc_functional_nature(lagna['sign_idx'], planets, mutual_drishti)  # 框架 v2：BPHS 34 起点表
 
     # 11. Vimsottari Dasha MD/AD/PD (PyJHora — no fallback)
     dashas = _dasha_pyjhora(year, month, day, hour, minute, lat, lon, _tz_offset,
@@ -1503,13 +1494,14 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     special_points = calc_special_points(lagna, planets)
     mercury_nature = calc_mercury_nature(planets)  # 水星自然吉凶（p1_p12 P1.2，禁手推）
     lagna_contrast = calc_lagna_contrast(lagna, planets, dignity_data, varga_internal, special_points, NATURAL_REL)  # 板块1 反差信号（禁手推）
-    # v2 预备数据（现行规则尚未引用）：宫位证据、PD 15.7 大运成坏、大运证据表
+    # 吉凶框架 v2：宫位证据、PD 15.7 大运成坏、大运证据表、小运星距大运星
     _benefics = natural_benefics(planets, mercury_nature)
     house_evidence = calc_house_evidence(planets, house_lords, graha_drishti, _benefics)
     pd157 = calc_pd157(planets, house_lords, shadbala_data, _benefics, NATURAL_REL)
     dasha_evidence = calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, _benefics, mercury_nature,
                                          dignity_data, shadbala_data, vargottama, digbala, combustion, neecha_bhanga,
                                          graha_drishti, mutual_drishti, yoga_prescan['raja_bphs'])
+    ad_from_md = calc_ad_from_md(planets)
     
     # 16. 过运：engine 不再给（旧 calc_transits 把本机墙上时间当 UT，且 skill 内无消费者）；
     #     过运一律走 transit.py。
@@ -1568,11 +1560,11 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         'combustion': combustion,
         'karakas': karakas,
         'graha_drishti': graha_drishti,
-        'functional': functional,
         'functional_nature': functional_nature,
         'house_evidence': house_evidence,
         'pd157': pd157,
         'dasha_evidence': dasha_evidence,
+        'ad_from_md': ad_from_md,
         'yoga_prescan': yoga_prescan,
         'neecha_bhanga': neecha_bhanga,
         'mutual_drishti': mutual_drishti,

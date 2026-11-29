@@ -188,7 +188,7 @@ description: "Rectify an uncertain Vedic/Jyotish birth time from five or more ma
 
 ## Step 3: 三层分析
 
-### 3a. 初步匹配（用现有数据 + P1角色分析）
+### 3a. 初步匹配（用现有数据 + P1起点）
 
 **3a.0 原值角色（先分案，再匹配）**
 
@@ -212,13 +212,10 @@ description: "Rectify an uncertain Vedic/Jyotish birth time from five or more ma
 ```
 1. 查Dasha时间线 → 该日期在哪个大运(Mahadasha)/小运(Antardasha)
 2. 查event_house_map → 该事件对应哪个宫位
-3. 判断大运主星的P1角色（按宫主表）：
-   Core-Driver(掌1宫) / Yogakaraka(同掌三角+角宫)
-   Faithful(掌5/9) / Trader(掌2/4/7/10)
-   Growth-Hacker(掌3/6/11) / Destroyer(掌8/12)
-4. 纹理检查：
-   吉星担GH/Destroyer → 事件可能"看着好实际不好"（如Jupiter管6宫的Dasha出疾病）
-   凶星担CD/Yogakaraka → 事件可能"过程苦但结果真"（如Saturn管1+10的Dasha出事业突破）
+3. 查大运主星管哪几宫、起点（读 structured_data「吉凶框架·起点」表，calc 判，❌ 禁手推）
+4. 纹理检查（同验前事 SOP 的 P1.3）：
+   自然吉星而起点为凶 → 事件可能"看着好实际不好"（如天秤上升 Jupiter 管 3、6 的大运出纠纷或劳损）
+   自然凶星而起点为吉或王格星 → 事件可能"过程苦但结果真"（如金牛上升 Saturn 管 9、10 的大运出事业突破）
 5. 判断匹配度（下面 4 层是**必须看过的清单**，不是数层数的计数器；看全后由你综合定 ✅✅/✅/⚠️/❌，并写一句理由）：
    Layer 1 宫主直查：大运/小运主星 = 事件宫位的宫主？
    Layer 2 落宫直查：大运/小运主星落在事件宫位？
@@ -261,10 +258,10 @@ description: "Rectify an uncertain Vedic/Jyotish birth time from five or more ma
 
 输出匹配结果表：
 ```markdown
-| # | 事件 | 日期 | 大运/小运 | 对应宫位 | 主星角色 | 匹配 | 说明 |
+| # | 事件 | 日期 | 大运/小运 | 对应宫位 | 主星起点 | 匹配 | 说明 |
 |---|------|------|----------|---------|---------|------|------|
-| 1 | 结婚 | 2015.03 | Venus/Ju | 7宫 | Trader(L7) | ✅✅ | Venus=L7 |
-| 2 | 创业 | 2018.09 | Venus/Sa | 10宫（辅 7、3） | Trader(L7) | ✅ | Venus 是 L7，对上辅助宫（7 宫贸易）；只用核心宫时不成立，判读时写明 |
+| 1 | 结婚 | 2015.03 | Venus/Ju | 7宫 | L7，起点[吉/中/凶] | ✅✅ | Venus=L7 |
+| 2 | 创业 | 2018.09 | Venus/Sa | 10宫（辅 7、3） | L7，起点[吉/中/凶] | ✅ | Venus 是 L7，对上辅助宫（7 宫贸易）；只用核心宫时不成立，判读时写明 |
 | ...
 ```
 
@@ -519,8 +516,8 @@ python scripts/time_scan.py \
 
 ⚠️ 对比时注意：
   纹理差异可能解释匹配差异——
-    如Lagna A的L7=Jupiter(Faithful)，Lagna B的L7=Saturn(Trader)
-    用户婚姻延迟 → Lagna B的Saturn(Trader+凶星)更合理
+    如Lagna A的L7=Jupiter（自然吉星），Lagna B的L7=Saturn（自然凶星）
+    用户婚姻延迟 → Lagna B的Saturn(L7+自然凶星，过程慢)更合理
   燃烧/陷落的行星在其Dasha期间事件可能弱化或走反常路径——
     如果某事件在Lagna A的匹配是❌但相关星陷落 → 可能是反常表达，不直接否定
   ⚠️ 纹理可以调整匹配强弱，但要写明依据；❌ 不得把一条明确的 ❌（整段看全仍无关）用"纹理可解释"改成 ✅。

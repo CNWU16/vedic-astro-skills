@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""engine v1.1.0 吉凶框架 v2 预备数据回归：起点表、宫义主次、Raja 严格读法、宫位证据、PD 15.7、大运证据表。
+"""吉凶框架 v2 回归（engine v1.1.0 起）：起点表、宫义主次、Raja 严格读法、宫位证据、PD 15.7、大运证据表、小运星距大运星、structured_data 一节。
 
 期望值来自原典（BPHS 34 逐上升点名与总则、PD 15.5/15.7/15.11）的逐格读法，Raja 用手搭的假盘，不拿被测代码自己比自己。
 跑法：python tests/test_v2_prep.py
@@ -13,6 +13,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 with contextlib.redirect_stdout(io.StringIO()):
     import engine
+    import formatter
 
 P7 = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]
 
@@ -93,9 +94,9 @@ def test_named_examples_precede_34_15():
     assert fn["Venus"]["pair_yoga"]["active"]
 
 
-def test_chart_fields_and_old_fields_kept():
+def test_chart_fields_old_fields_removed():
     c = _chart(1990, 8, 15, 10, 30, 39.9042, 116.4074, "Asia/Shanghai")    # 基线盘：处女上升
-    assert c["functional"]["Jupiter"]["primary_role"] and "raja" in c["yoga_prescan"]   # 旧字段不删
+    assert "functional" not in c and "raja" not in c["yoga_prescan"]          # v1.2.0 撤旧字段，没有兼容层
     assert c["functional_nature"]["Jupiter"]["nature"] == "malefic"
     he = c["house_evidence"][4]                                             # 木管 4、落 11＝从 4 起第 8
     assert he["lord_from_bhava"] == 8 and he["damage"] and he["rescue"] and he["mixed"]
@@ -109,8 +110,30 @@ def test_chart_fields_and_old_fields_kept():
     assert "定位星 Saturn" in de["Rahu"][0]["facts"][0]
 
 
+def test_ad_from_md():
+    """BPHS 52–60：小运星落大运星起角宫、三方宫、3、11 记得，6、8、12 记失，2 宫不记。"""
+    pl = {"Jupiter": {"sign_idx": 0}, "Saturn": {"sign_idx": 7}, "Venus": {"sign_idx": 2},
+          "Mars": {"sign_idx": 1}, "Moon": {"sign_idx": 9}}
+    am = engine.calc_ad_from_md(pl)
+    assert am["Jupiter"]["Saturn"] == {"pos": 8, "effect": "失"}
+    assert am["Jupiter"]["Venus"] == {"pos": 3, "effect": "得"}
+    assert am["Jupiter"]["Mars"] == {"pos": 2, "effect": None}
+    assert am["Jupiter"]["Moon"] == {"pos": 10, "effect": "得"}
+    assert am["Saturn"]["Jupiter"] == {"pos": 6, "effect": "失"}
+    assert "Jupiter" not in am["Jupiter"]
+
+
+def test_structured_data_section():
+    c = _chart(1990, 8, 15, 10, 30, 39.9042, 116.4074, "Asia/Shanghai")
+    meta = {"dob": "1990-08-15", "time": "10:30", "place": "Beijing", "lat": 39.9042, "lon": 116.4074}
+    md = formatter.format_structured_data(c, None, meta, {})
+    assert "### 吉凶框架（BPHS 34）" in md and "#### 小运星距大运星（BPHS 52–60）" in md
+    assert "### 功能身份" not in md and "v2 预备数据" not in md and "暂勿用于判档" not in md
+    assert "严格读法成格" in md                                               # 结构格局预扫的 Raja 行读严格读法
+
+
 TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs, test_named_examples_precede_34_15,
-         test_chart_fields_and_old_fields_kept]
+         test_chart_fields_old_fields_removed, test_ad_from_md, test_structured_data_section]
 
 if __name__ == "__main__":
     failed = 0
@@ -121,5 +144,5 @@ if __name__ == "__main__":
         except AssertionError as e:
             failed += 1
             print(f"[FAIL] {t.__name__}: {e}")
-    print("[GREEN] v2 预备数据回归全绿。" if not failed else f"[RED] {failed} 项失败")
+    print("[GREEN] 吉凶框架 v2 回归全绿。" if not failed else f"[RED] {failed} 项失败")
     sys.exit(1 if failed else 0)
