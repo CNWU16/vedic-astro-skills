@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.1.0"
+ENGINE_VERSION = "v1.1.1"
 
 
 def ayanamsa_value(jd):
@@ -668,7 +668,8 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
             cushions.append(f'本星在 Lagna 起第 {h} 宫（角宫）')
         # 自然吉星照 p1_p12 P1.2：月亮只算盈月（与 moon_phase.waxing 同式），水星只算未与凶星同宫
         waxing = (planets['Moon']['longitude'] - planets['Sun']['longitude']) % 360 < 180
-        benefics = ('Jupiter', 'Venus') + (('Mercury',) if calc_mercury_nature(planets)['benefic'] else ())             + (('Moon',) if waxing else ())
+        benefics = (('Jupiter', 'Venus') + (('Mercury',) if calc_mercury_nature(planets)['benefic'] else ())
+                    + (('Moon',) if waxing else ()))
         helpers = [b for b in benefics if b != name and sees(b, name)]
         if helpers:
             cushions.append(f"受{'、'.join(helpers)}照射")
@@ -783,9 +784,16 @@ BPHS34_NATURE = {
     'Pisces':      {'Sun': (_M, '名', ''), 'Moon': (_B, '名', ''), 'Mars': (_B, '名', ''), 'Mercury': (_M, '名', ''),
                     'Jupiter': (_N, 'PVR', '总则相冲：命主星算吉，自然吉星管角宫失吉性'), 'Venus': (_M, '名', ''), 'Saturn': (_M, '名', '')},
 }
-# BPHS 点名「两星合作成王格」的五个上升：单星吉凶照上表，两星有结合时才写王格
+# BPHS 点名「两星合作成王格」的五个上升：单星吉凶照上表，两星有结合时才写王格。结合照 34.11–12
+# （互换、同宫且在角宫或三方宫、互视）；处女上升原颂点名「金水同宫成格」，同宫不限宫。
 BPHS34_PAIR_YOGA = {'Virgo': ('Mercury', 'Venus'), 'Libra': ('Moon', 'Mercury'), 'Scorpio': ('Sun', 'Moon'),
                     'Sagittarius': ('Sun', 'Mercury'), 'Pisces': ('Mars', 'Jupiter')}
+BPHS34_PAIR_ANY_CONJ = {'Virgo'}
+# 34.15「兼管凶宫不成格」的凶宫照 BPHS 34.3–4 自己的分法：3/6/11 宫主凶、8 宫主不吉；2/12 宫主看结合，不算（K4，11-30 订正）。
+# 书中点名的三个例子只与这一读法全对得上：白羊、双子上升木土单纯同宫不成，天秤上升月水成（水兼管 12）。
+BPHS34_EVIL_HOUSES = {3, 6, 8, 11}
+# 点名例外（点名优先于总则）：白羊上升火星「虽管 8 宫，仍助吉」
+BPHS34_EVIL_EXEMPT = {('Aries', 'Mars'): {8}}
 KENDRA_TRIKONA = {1, 4, 5, 7, 9, 10}
 
 
@@ -809,6 +817,12 @@ def _relations(a, b, planets, mutual_drishti):
     return rels
 
 
+def _raja_relations(a, b, planets, mutual_drishti):
+    """34.11–12 的结合：互换、互视、同宫且所在宫为角宫或三方宫。"""
+    return [r for r in _relations(a, b, planets, mutual_drishti)
+            if not r.startswith('同宫') or planets[a]['house'] in KENDRA_TRIKONA]
+
+
 def natural_benefics(planets, mercury_nature):
     """自然吉星（p1_p12 P1.2）：木、金；月亮只算盈月；水星照 mercury_nature。其余（日火土罗计、亏月、凶水）为自然凶星。"""
     waxing = (planets['Moon']['longitude'] - planets['Sun']['longitude']) % 360 < 180
@@ -819,7 +833,8 @@ def calc_functional_nature(lagna_sign_idx, planets, mutual_drishti):
     """起点（框架 v2）：BPHS 34 逐上升表，取代「根本三角定主身份」判吉凶（后者 84 格差 28 格、相反 2 格）。
     返回 {planet: {lorded_houses, nature, nature_cn, source, note, weight, pair_yoga}}：
       weight     PD 15.11：一星管两宫时根本三角那宫的事全显（full）、另一宫减半（half）。只定宫义主次，不定吉凶。
-      pair_yoga  五个上升的两星合作王格：{with, active, relations}；两星同宫、互视或互换才 active，单星吉凶仍照本表。
+      pair_yoga  五个上升的两星合作王格：{with, active, relations}；两星有 34.11–12 的结合才 active
+                 （处女上升同宫不限宫），单星吉凶仍照本表。
     Rahu/Ketu 不管宫、不产出（节点起点读定位星，P7.4.1）。"""
     lagna = SIGNS[lagna_sign_idx]
     pair = BPHS34_PAIR_YOGA.get(lagna, ())
@@ -834,7 +849,8 @@ def calc_functional_nature(lagna_sign_idx, planets, mutual_drishti):
         py = None
         if name in pair:
             mate = pair[1] if name == pair[0] else pair[0]
-            rels = _relations(name, mate, planets, mutual_drishti)
+            rel_fn = _relations if lagna in BPHS34_PAIR_ANY_CONJ else _raja_relations
+            rels = rel_fn(name, mate, planets, mutual_drishti)
             py = {'with': mate, 'active': bool(rels), 'relations': rels}
         out[name] = {'lorded_houses': list(houses), 'nature': nature, 'nature_cn': NATURE_CN[nature],
                      'source': _nature_source(lagna, code), 'note': note,
@@ -934,8 +950,12 @@ def calc_pd157(planets, house_lords, shadbala, benefics, natural_rel):
 
 def calc_raja_bphs(planets, house_lords, mutual_drishti):
     """Raja 严格读法（BPHS 34.11–12、34.15；口径 K3/K4）：三方宫主（1/5/9）×角宫主（1/4/7/10），两星不同，有结合才成——
-    互换、同宫且所在宫为角宫或三方宫、互视；「三方主落角宫或反之」一句歧义，先不算。兼管 6/8/12 的不成格，列入 excluded。
+    互换、同宫且所在宫为角宫或三方宫、互视；「三方主落角宫或反之」一句歧义，先不算。兼管凶宫（3/6/8/11，见 BPHS34_EVIL_HOUSES）
+    的不成格，列入 excluded。
+    点名优先于 34.15：BPHS 点名的两星合作王格不排除（hits 带 note）；白羊上升火星管 8 不算兼管凶宫（BPHS34_EVIL_EXEMPT）。
     旧 yoga_prescan.raja（任何宫合相、兼凶宫只打折）保留到产品切换。返回 {active, hits, excluded}。"""
+    lagna = house_lords[1]['sign']
+    pair = set(BPHS34_PAIR_YOGA.get(lagna, ()))
     owns = {}
     for h in range(1, 13):
         owns.setdefault(house_lords[h]['lord'], set()).add(h)
@@ -945,12 +965,15 @@ def calc_raja_bphs(planets, house_lords, mutual_drishti):
             a, b = house_lords[t]['lord'], house_lords[k]['lord']
             if t == k or a == b:
                 continue
-            rels = [r for r in _relations(a, b, planets, mutual_drishti)
-                    if not r.startswith('同宫') or planets[a]['house'] in KENDRA_TRIKONA]
+            rels = _raja_relations(a, b, planets, mutual_drishti)
             if not rels:
                 continue
             row = {'trikona': t, 'kendra': k, 'lords': [a, b], 'relations': rels}
-            bad = sorted((owns[a] | owns[b]) & {6, 8, 12})
+            if {a, b} == pair:
+                hits.append({**row, 'note': 'BPHS 34 点名两星合作王格，点名优先于 34.15'})
+                continue
+            bad = sorted(((owns[a] - BPHS34_EVIL_EXEMPT.get((lagna, a), set()))
+                          | (owns[b] - BPHS34_EVIL_EXEMPT.get((lagna, b), set()))) & BPHS34_EVIL_HOUSES)
             if bad:
                 excluded.append({**row, 'reason': f"兼管 {'、'.join(map(str, bad))} 宫（BPHS 34.15）"})
             else:

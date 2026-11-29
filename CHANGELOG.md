@@ -8,6 +8,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### 复查订正：Vargottama 照原典、撤一条无出处判法、验前事纹理改读起点表；engine v1.1.1
+
+- core Step 2：Vargottama 改照 Phaladeepika 9.20／20.22——Vargottama 同入庙之效，吉星凶星一样；燃烧或落陷的 Vargottama 读成「结果混合」，
+  两面都写、不进强档。撤掉「凶星 Vargottama＝硬化结石」「落陷 Vargottama＝结构性违约」两句警告。
+- 撤「金星、土星燃烧解除后有强爆发／延迟补偿」（`p1_p12.md`、reader `validation_rules.md`）：四部原典查无出处。
+- 验前事纹理检查（reader、rectifier 验前事 SOP 的 P1.3）：自然吉凶照 P1.2，功能吉凶改读 `structured_data`「v2 预备数据·起点」表（BPHS 34），
+  不再按职务推。core P1、大运五档、Raja 仍读旧表；时间校准本批不动。
+- engine v1.1.1：两星合作王格的结合照 BPHS 34.11–12（同宫限角宫或三方宫；处女上升原颂点名金水同宫，不限宫）；Raja 严格读法里
+  BPHS 点名的两星合作王格与白羊上升火星（原文「虽管 8 宫，仍助吉」）按点名优先，不被 34.15 排除；34.15 的「凶宫」改照 BPHS 34.3–4
+  取 3/6/8/11（2/12 宫主看结合，不算），书中点名的三个例子只与这一读法全对得上。六力注释订正。
+
 ### ⚠️ calculator engine v1.1.0：吉凶框架 v2 预备数据（只加不删，现行规则尚未引用）
 
 - 新增 `functional_nature`：BPHS 34 逐上升起点表（12 上升 × 7 曜，每格带出处；取用顺序 BPHS 点名 → BPHS 34 总则 → PVR 表 30），

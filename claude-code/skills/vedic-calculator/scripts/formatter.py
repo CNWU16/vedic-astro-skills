@@ -399,14 +399,14 @@ def format_structured_data(chart, transit_data, meta, user_info):
         lines.append(f"| {h} | {info['domain']} | {info['lord']} | {info.get('lord_house','?')} |")
     lines.append("")
 
-    # 吉凶框架 v2 预备数据（engine v1.1.0）：现行规则尚未引用
+    # 吉凶框架 v2 预备数据（engine v1.1.0）：暂勿用于判档，目前只有验前事纹理检查读起点表
     fnn = chart.get('functional_nature')
     if fnn:
         P7 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
         hs = lambda xs: '、'.join(map(str, xs))
-        lines.append("### v2 预备数据（吉凶框架 v2 · 现行规则尚未引用，暂勿用于判档）")
+        lines.append("### v2 预备数据（吉凶框架 v2 · 暂勿用于判档）")
         lines.append("> ⚠️ 以下五张表是框架 v2 的数据层。现行 P1 主身份、大运五档、Raja 仍读上面的「功能身份」「结构格局预扫」；"
-                     "skill 文本切换前本节只供核对，❌ 不得据此判档或改写现行结论。")
+                     "目前只有验前事纹理检查读「起点」表，其余在 skill 文本切换前只供核对，❌ 不得据此判档或改写现行结论。")
         lines.append("")
         lines.append("#### 起点（BPHS 34 逐上升表）")
         lines.append("| 行星 | 管的宫 | 起点 | 出处 | 宫义主次（PD 15.11） | 两星合作王格 | 备注 |")
@@ -423,7 +423,7 @@ def format_structured_data(chart, transit_data, meta, user_info):
         if rb:
             fmt = lambda r: f"{r['trikona']} 宫主×{r['kendra']} 宫主（{'+'.join(r['lords'])}，{'、'.join(r['relations'])}）"
             lines.append("#### Raja 严格读法（BPHS 34.11–12、34.15）")
-            lines.append("> 三方主×角宫主有结合才成：互换、同宫且在角宫或三方宫、互视；兼管 6/8/12 的不成格。旧「Raja」行保留到切换。")
+            lines.append("> 三方主×角宫主有结合才成：互换、同宫且在角宫或三方宫、互视；兼管 3/6/8/11 的不成格（BPHS 34.3–4 的凶宫）。旧「Raja」行保留到切换。")
             lines.append(f"- **成格**：{'；'.join(fmt(r) for r in rb['hits']) or '无'}")
             lines.append(f"- **兼管凶宫、不成格**：{'；'.join(fmt(r) + '，' + r['reason'] for r in rb['excluded']) or '无'}")
             lines.append("")

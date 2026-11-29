@@ -541,15 +541,13 @@ STEP 0: 身份继承矩阵（D1的P1身份 × D9强弱）
   D1 命主星(Core-Driver)/盟友(Faithful) 等其余身份 + D9强/弱 = 按忠诚者线判定（保护/承诺升级或大幅打折）
   D9中(友方/中性) = 第三档：维持D1判定，不升不降；本档与"D1弱+D9强"唯一裁决
     见 p1_p12「身份继承矩阵补充档」，❌禁止硬塞进强/弱二分
-  ⚠️ Vargottama消歧：STEP0"D9强"里的 Vargottama 仅指吉性Vargottama；落陷/凶星 Vargottama 按 STEP1 三分类判（落陷Vargottama=结构性违约，归D9弱，不进强档）
+  ⚠️ Vargottama消歧：STEP0"D9强"里的 Vargottama 只指未燃烧、未落陷的 Vargottama（同入庙，PD 9.20）；燃烧或落陷的 Vargottama 按 STEP1 读成结果混合（PD 20.22），不进强档，归第三档"D9中"、维持 D1 判定，叙述两面都写
   → 每颗星必须标注属于哪个象限（含第三档"D9中"；D9 只6档 旺/庙/陷/友/敌/中，三档已全覆盖）
 
 STEP 1: 内核品质
-  Vargottama三分类（判定查表：读 structured_data 的 vargottama 字段(True/False)+D9尊贵度；
-    落陷V=vargottama且D9尊贵=陷、吉/凶V按行星自然吉凶——❌禁自推"是否Vargottama"）：
-    吉星Vargottama = 最高稳态，0损耗兑现
-    凶星Vargottama = "硬化结石"，凶性稳固、不易转化（警告）
-    落陷Vargottama = "结构性违约"，D1、D9 都落陷，所主之事承载很弱（严重警告）
+  Vargottama（判定查表：读 structured_data 的 vargottama 字段(True/False)、D9尊贵度与燃烧标注——❌禁自推"是否Vargottama"）：
+    Vargottama = 同入庙之效（PD 9.20），吉星、凶星一样；凶星的凶性怎么用看功能吉凶，不另作警告
+    燃烧或落陷的 Vargottama = 结果混合（PD 20.22）：得力的一面和受损的一面都写，❌ 不读成"违约""严重警告"
   入旺/入庙 = 100%兑现
   落陷(非Vargottama) = 违约，检查Pushkara补丁
     （Pushkara定义见p1_p12.md P7；数据直接读structured_data的
@@ -889,7 +887,7 @@ Step 1-2完成后，输出以下消息并等待用户确认：
 
 第3层 品质（D9是否支持兑现）
   -> 参与Yoga的行星在D9的状态如何？（引用Step 2）
-  -> Vargottama = 按Step 2三分类取值（吉星V=100%兑现；凶星V=警告；落陷V=结构性违约）
+  -> Vargottama = 按Step 2取值（同入庙＝兑现；燃烧或落陷＝结果混合，两面都写）
   -> D9入旺 = 超额兑现
   -> D9落陷 = 承诺大幅打折（铁律3）
 

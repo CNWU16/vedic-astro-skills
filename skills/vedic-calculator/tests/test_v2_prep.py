@@ -64,9 +64,33 @@ def test_raja_bphs():
     assert [(x["trikona"], x["kendra"]) for x in r["hits"]] == [(5, 4)] and r["active"], r
     r = engine.calc_raja_bphs(_fake(0, {**base, "Sun": 3, "Moon": 3}), engine.calc_house_lords(0), [])
     assert not r["hits"] and not r["excluded"], r                         # 同宫在 3 宫：不在角宫或三方宫，不算
+    r = engine.calc_raja_bphs(_fake(0, {**base, "Saturn": 5, "Sun": 10, "Moon": 4}), engine.calc_house_lords(0), [])
+    ex = [x for x in r["excluded"] if set(x["lords"]) == {"Sun", "Saturn"}]
+    assert ex and "互换" in ex[0]["relations"] and "11" in ex[0]["reason"], r     # 土兼管 11：34.15 不成
     r = engine.calc_raja_bphs(_fake(0, {**base, "Mars": 9, "Jupiter": 1, "Sun": 3, "Moon": 4}),
                               engine.calc_house_lords(0), [])
-    assert not r["hits"] and r["excluded"] and "互换" in r["excluded"][0]["relations"], r  # 火管 8、木管 12：34.15
+    assert any(set(x["lords"]) == {"Mars", "Jupiter"} for x in r["hits"]), r      # 木兼管 12 不算凶宫；火管 8 照点名豁免
+
+
+def test_named_examples_precede_34_15():
+    """BPHS 34 各上升点名的例子：点名优先于 34.15 总则。"""
+    rest = {"Sun": 3, "Moon": 3, "Mars": 3, "Mercury": 3, "Jupiter": 3, "Venus": 3, "Saturn": 3}
+    # 天秤上升：月（10）＋水（9、12）点名合作成 Raja；同宫在 10 宫，水兼管 12 也不排除
+    r = engine.calc_raja_bphs(_fake(6, {**rest, "Moon": 10, "Mercury": 10}), engine.calc_house_lords(6), [])
+    hit = [x for x in r["hits"] if set(x["lords"]) == {"Moon", "Mercury"}]
+    assert hit and "点名" in hit[0]["note"], r
+    # 白羊上升：火「虽管 8 宫，仍助吉」——火（1、8）与日（5）同宫在 5 宫成格
+    r = engine.calc_raja_bphs(_fake(0, {**rest, "Mars": 5, "Sun": 5}), engine.calc_house_lords(0), [])
+    assert any(set(x["lords"]) == {"Mars", "Sun"} for x in r["hits"]), r
+    # 白羊、双子上升：木土单纯同宫不成（34.19–22、34.25–26）
+    for lg in (0, 2):
+        r = engine.calc_raja_bphs(_fake(lg, {**rest, "Jupiter": 10, "Saturn": 10}), engine.calc_house_lords(lg), [])
+        assert not any(set(x["lords"]) == {"Jupiter", "Saturn"} for x in r["hits"]), (lg, r)
+    # 两星合作王格的结合：天秤月水同宫在 11 宫不算；处女金水同宫不限宫（原颂点名同宫）
+    fn = engine.calc_functional_nature(6, _fake(6, {**rest, "Moon": 11, "Mercury": 11}), [])
+    assert not fn["Moon"]["pair_yoga"]["active"]
+    fn = engine.calc_functional_nature(5, _fake(5, {**rest, "Mercury": 12, "Venus": 12}), [])
+    assert fn["Venus"]["pair_yoga"]["active"]
 
 
 def test_chart_fields_and_old_fields_kept():
@@ -85,7 +109,7 @@ def test_chart_fields_and_old_fields_kept():
     assert "定位星 Saturn" in de["Rahu"][0]["facts"][0]
 
 
-TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs,
+TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs, test_named_examples_precede_34_15,
          test_chart_fields_and_old_fields_kept]
 
 if __name__ == "__main__":
