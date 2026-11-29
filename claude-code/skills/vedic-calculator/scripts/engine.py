@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.0.6"
+ENGINE_VERSION = "v1.0.7"
 
 
 def ayanamsa_value(jd):
@@ -561,6 +561,18 @@ def calc_yoga_prescan(lagna_sign_idx, planets, house_lords, graha_drishti, mutua
 # 四条：AL 落上升起 6/8/12 宫；上升与月亮一奇一偶（元素不同且不属火风、土水两组）；命主星与月亮所在星座主星
 # 任一方视对方为天生敌（BPHS 自然友敌表）；命主星 D1 入旺／MT／本座而 D9 落陷／敌座。
 # 文字与产品 worker/validators/backfill._lagna_contrast 逐字一致，产品可直接换读。
+def calc_mercury_nature(planets):
+    """水星自然吉凶（p1_p12 P1.2，BPHS 3.11 krūrayuto budhaḥ）：和自然凶星同星座即转凶，
+    同宫另有吉星也一样、不数多少；只受照不算（六力 Paksha Bala 照 JHora 连受照，只用于算分）。"""
+    ms = planets['Mercury']['sign_idx']
+    waxing = (planets['Moon']['longitude'] - planets['Sun']['longitude']) % 360 < 180
+    mates = [n for n in ('Sun', 'Moon', 'Mars', 'Saturn', 'Rahu', 'Ketu')
+             if planets[n]['sign_idx'] == ms and (n != 'Moon' or not waxing)]
+    names = ['亏月' if n == 'Moon' else n for n in mates]
+    return {'benefic': not mates, 'malefic_with': mates,
+            'text': f"凶（与 {'、'.join(names)} 同宫）" if mates else '吉（未与凶星同宫）'}
+
+
 _ELEMENT_CN = ('火', '土', '风', '水')  # sign_idx % 4
 _D1_STRONG = {'exalted': '入旺', 'moolatrikona': '入 MT', 'own_sign': '本座'}
 _D9_WEAK = {'debilitated': '落陷', 'enemy': '落敌座'}
@@ -652,9 +664,9 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
         cushions = []
         if h in KENDRA:
             cushions.append(f'本星在 Lagna 起第 {h} 宫（角宫）')
-        # 自然吉星照 p1_p12 P1.2：月亮只算盈月（与 moon_phase.waxing 同式）
+        # 自然吉星照 p1_p12 P1.2：月亮只算盈月（与 moon_phase.waxing 同式），水星只算未与凶星同宫
         waxing = (planets['Moon']['longitude'] - planets['Sun']['longitude']) % 360 < 180
-        benefics = ('Jupiter', 'Venus', 'Mercury') + (('Moon',) if waxing else ())
+        benefics = ('Jupiter', 'Venus') + (('Mercury',) if calc_mercury_nature(planets)['benefic'] else ())             + (('Moon',) if waxing else ())
         helpers = [b for b in benefics if b != name and sees(b, name)]
         if helpers:
             cushions.append(f"受{'、'.join(helpers)}照射")
@@ -1143,6 +1155,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     
     # 15. Special Points (AL, UL)
     special_points = calc_special_points(lagna, planets)
+    mercury_nature = calc_mercury_nature(planets)  # 水星自然吉凶（p1_p12 P1.2，禁手推）
     lagna_contrast = calc_lagna_contrast(lagna, planets, dignity_data, varga_internal, special_points, NATURAL_REL)  # 板块1 反差信号（禁手推）
     
     # 16. 过运：engine 不再给（旧 calc_transits 把本机墙上时间当 UT，且 skill 内无消费者）；
@@ -1198,6 +1211,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         'd9_dignity': d9_dignity,
         'varga_internal': varga_internal,
         'lagna_contrast': lagna_contrast,
+        'mercury_nature': mercury_nature,
         'combustion': combustion,
         'karakas': karakas,
         'graha_drishti': graha_drishti,

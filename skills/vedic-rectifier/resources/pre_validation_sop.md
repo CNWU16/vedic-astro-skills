@@ -249,7 +249,7 @@ P1 角色判定（按宫主表判断每颗行星的"职务"）：
   Destroyer = 掌管8/12宫 → 清理/终结
 
 P1.3 纹理检查（识别"看着好实际不好"或"看着差实际出成果"）：
-  自然吉凶（同 core p1_p12 P1.2 唯一名单）：吉 = Jupiter/Venus/Mercury/盈月；凶 = Saturn/Mars/Sun（温和）/Rahu/Ketu/亏月。
+  自然吉凶（同 core p1_p12 P1.2 唯一名单）：吉 = Jupiter/Venus/盈月/未与凶星同宫的 Mercury；凶 = Saturn/Mars/Sun（温和）/Rahu/Ketu/亏月/与凶星同宫的 Mercury。
   自然吉星担任GH或Destroyer
     → "欺骗性风险"：该星相关信号慎用，容易误判方向
   自然凶星担任Core-Driver或Yogakaraka

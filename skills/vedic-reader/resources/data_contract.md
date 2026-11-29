@@ -324,6 +324,7 @@ Pushkara Bhaga（精确滋养度）: [星名列表 / 无]
  7b. Lagna敏感度     [✅/❌] [Sandhi/Gandanta标注]
  7c. 盈月/亏月       [盈月/亏月] [距Sun X°]
  7d. 分盘边界稳定性  [✅/⚠️/未审计] [D1/D9/D10/D4/D5逐项结果+审计范围]
+ 7e. 水星吉凶        [吉（未与凶星同宫）/ 凶（与 X 同宫）]（calc 判，禁手推；读盘路径照 p1_p12 P1.2 自判）
  8. Nakshatra↔度数   [✅/❌]
  9. Chara Karaka排序 [✅/❌]
  10. Dasha层级与连续性 [✅/❌] [calc: MD=9/AD=81/PD=729；三层`[start,end)`连续]

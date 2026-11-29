@@ -651,6 +651,8 @@ def format_structured_data(chart, transit_data, meta, user_info):
     lines.append(f" 7. Ayanamsa一致     {aya_ok} True Chitra {ay:.4f}°" if isinstance(ay, (int, float))
                  else f" 7. Ayanamsa一致     {aya_ok} True Chitra")
     lines.append(f" 7c. 盈月/亏月       {phase_str}")
+    if chart.get('mercury_nature'):
+        lines.append(f" 7e. 水星吉凶        {chart['mercury_nature']['text']}（p1_p12 P1.2 · calc 判，禁手推）")
     lines.append(f" 8. Nakshatra↔度数   {nak_ok}")
     lines.append(f" 9. Chara Karaka排序 {karaka_ok}")
     lines.append(f"10. Vimsottari层级   {dasha_ok} MD={md_count}/AD={ad_count}/PD={pd_count} 连续={dasha_continuous}")

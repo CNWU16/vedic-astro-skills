@@ -12,7 +12,8 @@ All notable changes to this project will be documented in this file.
 
 - `p1_p12.md` 新增 P1.2「自然吉凶名单」（全 skill 唯一口径，出处 BPHS 3.11）：吉 = 木金水与盈月，凶 = 土火日（温和）罗计与亏月。
   P1.3 两条、P7 落陷解除缓冲项、P7.4、P10 改为引用；reader、rectifier 验前事 SOP、synastry 视相各放同一句引用，lint 逐字守。
-  水星解读层一律算吉（简化）；calculator 六力的 Paksha Bala 仍按 JHora 转凶，只用于算分。
+  水星照 BPHS 原文：和任一颗自然凶星（含 Sun、亏月）同星座即算凶，同宫另有吉星也一样；只受照不算（同日改，取代最初的「一律算吉」）。
+  calculator 六力的 Paksha Bala 照 JHora 连受照也转凶，只用于算分。
 - calculator engine v1.0.5：落陷解除缓冲项「受木金水与盈月照」，亏月不再算吉星照（24 盘基线只有版本号变化）。
 - 大运正负面条件写死四处读法：表强实弱的入旺星不算尊贵度达标；Dig Bala 加成＝落在方位强宫；只管 3/11 的 Growth-Hacker 不算凶角色；
   VRY 补救只认大运星本身是成立 VRY 的宫主。节点定位星正负同时成立只记负面。五大贤者「受凶星相位」只管本节。
@@ -20,6 +21,8 @@ All notable changes to this project will be documented in this file.
   反差信号只认四条（AL 6/8/12、上升与月亮一奇一偶、主星天生相敌、命主星 D1 强 D9 弱），去掉「等」。
 - calculator engine v1.0.6：四条反差信号下沉为 `lagna_contrast`，`structured_data.md`「特殊点位」表下印「反差信号」一行（无信号写「无」）；
   板块 1 与 Step 0 改为照读、禁手推（读盘路径没有这一行时按四条自判并注明）。24 盘基线只多这个键。
+- calculator engine v1.0.7：新增 `mercury_nature`，`structured_data.md` 自检区印「7e. 水星吉凶」（吉／凶及与谁同宫）；
+  落陷解除缓冲项的吉星照只在水星未转凶时算水星。Adhi 仍按原典定义列水星，水星与凶星同宫即「所落宫混有凶星」，按弱成立读。
 
 ## [Unreleased] - 2026-11-14
 

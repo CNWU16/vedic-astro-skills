@@ -402,6 +402,8 @@ chart = {
     'special_points': {'AL': {'sign':'Virgo','house':3}, 'UL': {'sign':'Pisces','house':9}},
     'combustion': {},
     'moon_phase': {'waxing': True, 'sun_moon_diff': 88.6},
+    'mercury_nature': {'benefic': False, 'malefic_with': ['Sun'], 'text': '凶（与 Sun 同宫）'},  # p1_p12 P1.2，印成「7e. 水星吉凶」
+    'lagna_contrast': {'signals': [...], 'text': '无'},  # 板块 1 反差信号，印在「特殊点位」表下
 }
 ```
 
