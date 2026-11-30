@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### reader 上升临界校验（Pro 独有判法盘点带出的共有文件）
+
+- validation_rules：Sandhi／Gandanta 合成一条"上升临界"，只作时间提示（出生时间差几分钟就可能换上升，下游结论以时间核对为准）；撤"身份模糊""业力结节""灵魂搅拌区"（BPHS 92 的 Gandanta 是出生凶相、要禳解，不作性格读法）。
+
 ### 格局盘点（yogas.md 逐句对原典）；calculator engine v1.2.3
 
 - Kemadruma 照 PD VI.5：月起 2、12 宫没有太阳以外的行星才成立（交点不算）；解除照原文三条——月在角宫、月有星同宫、月起角宫有星（撤无出处的"受木照"）。Shakata 照 PD VI.14：月落木起 6/8/12 宫（原漏 12），唯一解除是月在角宫（撤"木在角宫""木入旺庙"两条）。
