@@ -8,6 +8,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### 格局盘点（yogas.md 逐句对原典）；calculator engine v1.2.3
+
+- Kemadruma 照 PD VI.5：月起 2、12 宫没有太阳以外的行星才成立（交点不算）；解除照原文三条——月在角宫、月有星同宫、月起角宫有星（撤无出处的"受木照"）。Shakata 照 PD VI.14：月落木起 6/8/12 宫（原漏 12），唯一解除是月在角宫（撤"木在角宫""木入旺庙"两条）。
+  24 盘：Kemadruma 结构成立 8→14、未解除 1→3；Shakata 成立 2、未解除 0→2。engine 只动这两项，其余字段不变（v1.2.3 基线）。
+- 释义照原典：VRY（PD VI.63/65/69，撤"从别人的损失中获益""代价是必须经历逆境"）、Gajakesari（PD VI.16、BPHS 36.3–4、Raman 三源一致的聪明、有名望，"情感稳定"两源相反不写）、Kemadruma（PD VI.7 困顿不得志，撤"孤独感"）、Chandra-Mangala（Raman 主财、情绪起伏，撤"适合创业"）、五大贤者（PD VI.2–4 特质，含 Sasa 负面；职业方向交 career）、Dharma-Karma（UK 地位与财富，撤"使命感"）、Shakata（PD VI.17）。
+- Guru Chandala：度数改指 P3 唯一口径（原 <15° 与 12° 冲突）；手头来源只有名称，释义改按 P3 吉凶混杂与两星宫义读。Dhana 撤"2/11 宫主与 1/5/9 宫主"分支（无出处，engine 从未计算）。赛道财富路径照 12宫速查宫义。
+- 补出处与执行口径标注：互视关联（BPHS 34.11–12）、Adhi（BPHS Chandradhi、36.37；只取月起、分级为 07-03 裁决）、五大贤者只取上升起（PD VI.4 月起也算，执行口径）。盘点表 36 条：指针 4、有出处 12、执行口径 6、无出处 11、矛盾 8。
+
 ### 撤自造百分比与倍数、撤车路代称、SAV 照 BPHS 72 统一（skill 文本，engine 不变）
 
 - 本命落宫（p1_p12 P5）：撤 6/8/12 宫 50%／30%／20% 效率与 6>8>12 排序。原典没有这个排序（PD 15.3/15.5 凶宫一样对待；

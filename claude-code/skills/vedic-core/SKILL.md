@@ -333,10 +333,10 @@ C级信号（简要审计即可）：
    - VRY（6/8/12宫主落入其他凶宫；判定见p1_p12.md P5唯一定义）
    - Gajakesari（Jupiter+Moon互为角宫）
    - Chandra-Mangala（Moon+Mars合相/互视）
-   - Kemadruma（Moon前后无星）→ 检查解除条件
+   - Kemadruma（Moon前后两宫无太阳以外的行星，交点不算）→ 检查解除条件
    - Pancha Mahapurusha（5星在角宫+入旺/入庙）
    - Guru Chandala（Jupiter+Rahu合相）
-   - Shakata（Jupiter和Moon互为6/8宫关系）
+   - Shakata（Moon落Jupiter起6/8/12宫）
    - 落陷解除（Neecha Bhanga）→ 读 structured_data「落陷解除」表（calc 逐式核），❌ 禁手推；读法与档位见 resources/p1_p12.md P7
    - （以上为重点提示，非封闭集：完整格局集以 yogas.md「主要格局扫描清单」为准，
      含 Adhi Yoga——判据勿与 Gajakesari 混同——等未列项，一并扫描）

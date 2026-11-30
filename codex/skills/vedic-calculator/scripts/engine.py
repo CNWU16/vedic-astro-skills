@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.2"
+ENGINE_VERSION = "v1.2.3"
 
 
 def ayanamsa_value(jd):
@@ -474,8 +474,6 @@ def calc_yoga_prescan(lagna_sign_idx, planets, house_lords, graha_drishti, mutua
         return ha is not None and ha == h_of(b)
     def mutual(a, b):
         return sorted([a, b]) in mutual_drishti
-    def aspects(a, b):  # a 照 b（graha drishti 单向）
-        return b in graha_drishti.get(a, {}).get('aspected_planets', [])
     def pariv(hx, hy):
         return any(sorted(pv['houses']) == sorted([hx, hy]) for pv in parivartana)
     def interact(hx, hy):  # 两宫主"互动"= 合相/互视/互溶
@@ -505,17 +503,25 @@ def calc_yoga_prescan(lagna_sign_idx, planets, house_lords, graha_drishti, mutua
     res['adhi'] = {'active': len(adhi_b) > 0, 'benefics': adhi_b, 'from_moon_678': adhi_h,
                    'malefic_contam': any(any(o in MALEFIC_NAT for o in occ(h)) for h in adhi_h),
                    'rule': '吉星(Jup/Ven/Mer)落从Moon起6/7/8宫（无凶混杂更纯）'}
+    # Kemadruma（PD VI.5）：月起 2、12 宫都没有太阳以外的行星；交点不在古典七曜内，不算。
+    #   解除照 PD VI.5 所引三条：月在上升起角宫、月有行星同宫、月起角宫有行星（"行星"同上）。
+    #   v1.2.3 前把日、罗、计也算作有星（少判），解除多一条无出处的"受木照"、缺"月起角宫有星"。
+    KEMA_POOL = ('Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn')
     if mh:
         h_next, h_prev = nth_from(mh, 2), nth_from(mh, 12)
-        kbase = (len(occ(h_next, ('Moon',))) == 0 and len(occ(h_prev, ('Moon',))) == 0)
-        cancel = (mh in KENDRA) or (len(occ(mh, ('Moon',))) > 0) or aspects('Jupiter', 'Moon')
+        kbase = (not [n for n in occ(h_next) if n in KEMA_POOL]) and (not [n for n in occ(h_prev) if n in KEMA_POOL])
+        kendra_from_moon = [nth_from(mh, n) for n in (1, 4, 7, 10)]
+        cancel = ((mh in KENDRA) or bool([n for n in occ(mh) if n in KEMA_POOL])
+                  or any(h_of(n) in kendra_from_moon for n in KEMA_POOL))
         res['kemadruma'] = {'active': kbase, 'cancelled': cancel,
-                            'rule': 'Moon 2/12宫(从Moon)无星；解除:Moon在Kendra/有合相/受Jup照'}
+                            'rule': 'Moon起2/12宫无日以外行星(交点不算)；解除:Moon在Kendra/Moon有星同宫/Moon起角宫有星（PD VI.5）'}
     else:
         res['kemadruma'] = {'active': False, 'cancelled': False}
-    res['shakata'] = {'active': (rel(mh, jh) in {6, 8}) if (mh and jh) else False,
-                      'cancelled': (jh in KENDRA) or (mh in KENDRA) or exalt_or_own('Jupiter'),
-                      'rule': 'Jup/Moon 互为6/8宫；解除:Jup或Moon在Kendra/Jup入旺庙'}
+    # Shakata（PD VI.14）：月落木起 6/8/12 宫；唯一解除：月在上升起角宫。
+    #   v1.2.3 前漏了 12，另有两条无出处的解除（木在角宫、木入旺庙）。
+    res['shakata'] = {'active': (rel(jh, mh) in {6, 8, 12}) if (mh and jh) else False,
+                      'cancelled': mh in KENDRA,
+                      'rule': 'Moon落Jup起6/8/12宫；解除:Moon在Kendra（PD VI.14）'}
     # C 类：Pancha Mahapurusha（在Kendra且入旺/入庙）
     maha = {}
     for gname, star in [('Ruchaka', 'Mars'), ('Bhadra', 'Mercury'), ('Hamsa', 'Jupiter'),

@@ -617,7 +617,7 @@ time_risk=LOW：有效精度<=±5分钟，或±15分钟+Lagna安全
 #### 4.2 快速Yoga扫描（验前事+core复用，只查3种）
 
 ```
-  → Dharma-Karma Yoga：L9和L10是否合相/互视/互溶 → 事业有使命感
+  → Dharma-Karma Yoga：L9和L10是否合相/互视/互溶 → 地位与财富（UK）
   → Raja Yoga：角宫主(1/4/7/10)和三角宫主(1/5/9)是否合相 → 权力/地位
   → Dhana Yoga：L2和L11是否有互动 → 财富积累
   → 检测到 → 标注
