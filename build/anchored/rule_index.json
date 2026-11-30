@@ -1,13 +1,13 @@
 {
- "source_commit": "e45ce42caaf8",
- "generated_at": "2026-11-30T19:45:30Z",
+ "source_commit": "dc97a26a0004",
+ "generated_at": "2026-11-30T20:10:02Z",
  "repo": "vedic-astrology-skills",
  "anchor_count": 304,
  "section_count": 124,
  "file_hashes": {
-  "SKILL.md": "c88160e1cedf",
-  "resources/p1_p12.md": "a82c0f07e572",
-  "resources/yogas.md": "a9699c03892c",
+  "SKILL.md": "2fc51ae853bc",
+  "resources/p1_p12.md": "d954e8e61902",
+  "resources/yogas.md": "6080abd49277",
   "resources/house_framework.md": "18ee691a4bc4",
   "resources/qa_rules.md": "08715956ad82",
   "resources/synthesis.md": "f939d473c599"
@@ -340,7 +340,7 @@
    "file": "SKILL.md",
    "level": "L2",
    "title": "⚠️ 必须在行星逐星审计之前完成！",
-   "text": "```\n⚠️ 必须在行星逐星审计之前完成！\n\n1. 读取 resources/yogas.md 中的所有格局条件\n2. 逐条检查当前盘是否满足：\n   - Dharma-Karma Yoga（9宫主+10宫主互动）\n   - Dhana Yoga（2宫主×11宫主互动，或 2/11宫主×1/5/9宫主互动；完整定义见yogas.md）\n   - Raja Yoga（三角宫主+角宫主合相/互视/互溶）\n   - VRY（6/8/12宫主落入其他凶宫；判定见p1_p12.md P5唯一定义）\n   - Gajakesari（Jupiter+Moon互为角宫）\n   - Chandra-Mangala（Moon+Mars合相/互视）\n   - Kemadruma（Moon前后无星）→ 检查解除条件\n   - Pancha Mahapurusha（5星在角宫+入旺/入庙）\n   - Guru Chandala（Jupiter+Rahu合相）\n   - Shakata（Jupiter和Moon互为6/8宫关系）\n   - 落陷解除（Neecha Bhanga）→ 读 structured_data「落陷解除」表（calc 逐式核），❌ 禁手推；读法与档位见 resources/p1_p12.md P7\n   - （以上为重点提示，非封闭集：完整格局集以 yogas.md「主要格局扫描清单」为准，\n     含 Adhi Yoga——判据勿与 Gajakesari 混同——等未列项，一并扫描）\n\n3. 输出格局预扫描结果（嵌入p2a_planets.md开头）：\n   已确认格局：[列表]\n   待验证格局：[列表]（参与星状态待审计后确认）\n   落陷星解除档：[列表，照抄「落陷解除」表的档位与大运不计落陷列]\n\n4. 后续行星审计中，遇到参与格局的行星时，\n   在【标注】中标注其参与的格局\n```"
+   "text": "```\n⚠️ 必须在行星逐星审计之前完成！\n\n1. 读取 resources/yogas.md 中的所有格局条件\n2. 逐条检查当前盘是否满足：\n   - Dharma-Karma Yoga（9宫主+10宫主互动）\n   - Dhana Yoga（2宫主×11宫主互动，或 2/11宫主×1/5/9宫主互动；完整定义见yogas.md）\n   - Raja Yoga（三角宫主+角宫主合相/互视/互溶）\n   - VRY（6/8/12宫主落入其他凶宫；判定见p1_p12.md P5唯一定义）\n   - Gajakesari（Jupiter+Moon互为角宫）\n   - Chandra-Mangala（Moon+Mars合相/互视）\n   - Kemadruma（Moon前后两宫无太阳以外的行星，交点不算）→ 检查解除条件\n   - Pancha Mahapurusha（5星在角宫+入旺/入庙）\n   - Guru Chandala（Jupiter+Rahu合相）\n   - Shakata（Moon落Jupiter起6/8/12宫）\n   - 落陷解除（Neecha Bhanga）→ 读 structured_data「落陷解除」表（calc 逐式核），❌ 禁手推；读法与档位见 resources/p1_p12.md P7\n   - （以上为重点提示，非封闭集：完整格局集以 yogas.md「主要格局扫描清单」为准，\n     含 Adhi Yoga——判据勿与 Gajakesari 混同——等未列项，一并扫描）\n\n3. 输出格局预扫描结果（嵌入p2a_planets.md开头）：\n   已确认格局：[列表]\n   待验证格局：[列表]（参与星状态待审计后确认）\n   落陷星解除档：[列表，照抄「落陷解除」表的档位与大运不计落陷列]\n\n4. 后续行星审计中，遇到参与格局的行星时，\n   在【标注】中标注其参与的格局\n```"
   },
   {
    "id": "A-SK-d61a57c2",
@@ -1348,7 +1348,7 @@
    "file": "resources/p1_p12.md",
    "level": "L2",
    "title": "主要格局：",
-   "text": "```\n主要格局：\n  Dharma-Karma Yoga (9-10宫主互动:合相/互视/互溶)\n    → 事业有使命感，社会认可度高\n  \n  Dhana Yoga (2宫主×11宫主互动，或 2/11宫主×1/5/9宫主互动:合相/互视/互溶；完整定义见yogas.md)\n    → 财富积累能力强\n  \n  Raja Yoga (三方宫主×角宫主；读「吉凶框架·Raja 严格读法」：互换、同宫在角宫或三方宫、互视；兼管 3/6/8/11 不成，BPHS 34.11–15) = 王者格局\n    → 权力/地位/影响力\n  \n  Viparita Raja Yoga (6/8/12宫主落入其他凶宫；判定见P5唯一定义) = 逆境王\n    → 在困难中崛起\n\n条件修正（分档以 yogas.md「评估参与星状态」为准；落陷星按 P7「下游读法」读档位）：\n  参与星强（六力≥150%，档位见 P9）→ 增益全额兑现\n  参与星中（六力100–149%）→ 能实现，看参与星大运时机\n  参与星弱（六力<100%，或落陷解除·多重）→ 低实现但有潜力，待参与星 Dasha 激活\n  参与星受损（燃烧，或落陷档为落陷／有缓冲／单式）→ 有格局但打折扣（受损照写，不给倍数）\n```"
+   "text": "```\n主要格局：\n  Dharma-Karma Yoga (9-10宫主互动:合相/互视/互溶)\n    → 地位与财富（UK，见 yogas.md）\n  \n  Dhana Yoga (2宫主×11宫主互动，或 2/11宫主×1/5/9宫主互动:合相/互视/互溶；完整定义见yogas.md)\n    → 财富积累能力强\n  \n  Raja Yoga (三方宫主×角宫主；读「吉凶框架·Raja 严格读法」：互换、同宫在角宫或三方宫、互视；兼管 3/6/8/11 不成，BPHS 34.11–15) = 王者格局\n    → 权力/地位/影响力\n  \n  Viparita Raja Yoga (6/8/12宫主落入其他凶宫；判定见P5唯一定义) = 逆境王\n    → 在困难中崛起\n\n条件修正（分档以 yogas.md「评估参与星状态」为准；落陷星按 P7「下游读法」读档位）：\n  参与星强（六力≥150%，档位见 P9）→ 增益全额兑现\n  参与星中（六力100–149%）→ 能实现，看参与星大运时机\n  参与星弱（六力<100%，或落陷解除·多重）→ 低实现但有潜力，待参与星 Dasha 激活\n  参与星受损（燃烧，或落陷档为落陷／有缓冲／单式）→ 有格局但打折扣（受损照写，不给倍数）\n```"
   },
   {
    "id": "A-P12-65bc50fb",
@@ -1383,7 +1383,7 @@
    "file": "resources/yogas.md",
    "level": "L2",
    "title": "用途：core在十大板块第10项\"格局评估\"时参考",
-   "text": "> 用途：core在十大板块第10项\"格局评估\"时参考\n> 原则：说潜力和突破口，不定命\n> ⚠️ **格局\"互视 / 互溶\"一律读 structured_data「格局关系类 · 互视 / 互溶」段判定**（calc 已算好、❌禁手推、❌禁先验）：\n>   · **互视 = 双向 mutual**（A照B 且 B照A，calc 已判、单向照射已排除）——读「互视对」表；**宫主互视只取行星对，节点 Rahu/Ketu 不掌宫、不参与格局**。❌禁自己从 Graha Drishti 表判双向、❌禁用西占 orb 相位（原「主要相位关系」表已废弃删除）。单向照射（只一方照）= 弱信号，不成格局（如 Dharma-Karma 只有 9L 单向照 10L → 不成立）。\n>   · **互溶 = parivartana**（两宫主互换落座，calc 已判、含 Maha/Khala/Dainya 分类）——读「互溶对」表，❌禁自推互换。\n> ⚠️ **合相 = 同 rashi 同宫**（看落宫/同星座；度数只调强弱，唯一口径见 p1_p12「合相度数」）——❌不是西占跨座 orb 角（合相同宫太简单、未下沉，看落宫号即可）。"
+   "text": "> 用途：core在十大板块第10项\"格局评估\"时参考\n> 原则：说潜力和突破口，不定命\n> ⚠️ **格局\"互视 / 互溶\"一律读 structured_data「格局关系类 · 互视 / 互溶」段判定**（calc 已算好、❌禁手推、❌禁先验）：\n>   · **互视 = 双向 mutual**（A照B 且 B照A，calc 已判、单向照射已排除）——读「互视对」表；**宫主互视只取行星对，节点 Rahu/Ketu 不掌宫、不参与格局**。❌禁自己从 Graha Drishti 表判双向、❌禁用西占 orb 相位（原「主要相位关系」表已废弃删除）。单向照射（只一方照）= 弱信号，不成格局（如 Dharma-Karma 只有 9L 单向照 10L → 不成立；关联只认互换、同宫、互视，BPHS 34.11–12）。\n>   · **互溶 = parivartana**（两宫主互换落座，calc 已判、含 Maha/Khala/Dainya 分类）——读「互溶对」表，❌禁自推互换。\n> ⚠️ **合相 = 同 rashi 同宫**（看落宫/同星座；度数只调强弱，唯一口径见 p1_p12「合相度数」）——❌不是西占跨座 orb 角（合相同宫太简单、未下沉，看落宫号即可）。"
   },
   {
    "id": "A-YG-83e33c19",
@@ -1407,11 +1407,11 @@
    "text": "### Dharma-Karma Yoga（使命格局）"
   },
   {
-   "id": "A-YG-a5d313ee",
+   "id": "A-YG-3c493530",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：9宫主和10宫主互动（合相/互视/互溶）",
-   "text": "```\n条件：9宫主和10宫主互动（合相/互视/互溶）\n含义：事业有使命感，社会认可度高\n评估：\n  参与星强 → \"你的事业天然带有意义感，容易获得社会尊重\"\n  参与星弱 → \"有这个潜力但需要特定Dasha时期才能激活\"\n```"
+   "title": "条件：9宫主和10宫主互动（合相/互视/互溶）（UK，P.S. Sastri 英译 Raja 诸条：9、10 宫主合相、互换或互视）",
+   "text": "```\n条件：9宫主和10宫主互动（合相/互视/互溶）（UK，P.S. Sastri 英译 Raja 诸条：9、10 宫主合相、互换或互视）\n含义：地位与财富（UK：得地位、得财富；参与星要强）\n评估：\n  参与星强 → \"你的事业天然带有意义感，容易获得社会尊重\"\n  参与星弱 → \"有这个潜力但需要特定Dasha时期才能激活\"\n```"
   },
   {
    "id": "A-YG-2703c00c",
@@ -1421,11 +1421,11 @@
    "text": "### Dhana Yoga（财富格局）"
   },
   {
-   "id": "A-YG-d4e168f9",
+   "id": "A-YG-861cec58",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：2宫主和11宫主互动（合相/互视/互溶）",
-   "text": "```\n条件：2宫主和11宫主互动（合相/互视/互溶）\n      或 2/11宫主和1/5/9宫主互动（合相/互视/互溶）\n含义：财富积累能力强\n评估：\n  看参与星的Shadbala和尊贵度（主判据）\n  2宫和11宫的SAV 仅极端值(>32/<20)时作资源佐证，❌不与 Shadbala/尊贵度并列为判据\n```"
+   "title": "条件：2宫主和11宫主互动（合相/互视/互溶）（Raman HTJH：2、11 宫主互换，或同在角宫且受水木照，颇富；合相、互视照 BPHS 34.11–12 ",
+   "text": "```\n条件：2宫主和11宫主互动（合相/互视/互溶）（Raman HTJH：2、11 宫主互换，或同在角宫且受水木照，颇富；合相、互视照 BPHS 34.11–12 关联通例一并算）\n含义：财富积累能力强\n评估：\n  看参与星的Shadbala和尊贵度（主判据）\n  2宫和11宫的SAV 仅极端值(>32/<20)时作资源佐证，❌不与 Shadbala/尊贵度并列为判据\n```"
   },
   {
    "id": "A-YG-55d3555a",
@@ -1449,11 +1449,11 @@
    "text": "### Viparita Raja Yoga（逆境王格局）"
   },
   {
-   "id": "A-YG-6529eda4",
+   "id": "A-YG-1970858c",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：6/8/12宫主落入其他凶宫(6/8/12)——唯一判定定义见 p1_p12.md P5（落宫式；两凶宫主互溶=最强特例）。**结构成立读 structu",
-   "text": "```\n条件：6/8/12宫主落入其他凶宫(6/8/12)——唯一判定定义见 p1_p12.md P5（落宫式；两凶宫主互溶=最强特例）。**结构成立读 structured_data「结构格局预扫·VRY」表 active 字段，禁自推**\n含义：在困难中崛起，从别人的损失中获益\n评估：\n  存在 → \"你有一种特殊能力：越是困难的环境，你越能找到出路\"\n  注意：不要过度美化，VRY的代价是必须经历逆境\n```"
+   "title": "条件：6/8/12宫主落入其他凶宫(6/8/12)——唯一判定定义见 p1_p12.md P5（落宫式；两凶宫主互溶时照 UK IV.22：不与其他宫主关联则吉",
+   "text": "```\n条件：6/8/12宫主落入其他凶宫(6/8/12)——唯一判定定义见 p1_p12.md P5（落宫式；两凶宫主互溶时照 UK IV.22：不与其他宫主关联则吉，见 P5 孤立性判定）。**结构成立读 structured_data「结构格局预扫·VRY」表 active 字段，禁自推**\n含义：凶宫的事反成助力（PD VI.63/65/69：6 宫主 Harsha 快乐、富足、胜敌、交显贵；8 宫主 Sarala 长寿、坚毅、富足、成事、有名；\n      12 宫主 Vimala 少花多存、待人好、自主、有体面的职业、以品行得名）\n评估：\n  存在 → \"对手、阻碍这一类事，你往往压得过去，反而成事\"\n  注意：不要过度美化——强弱照参与星状态与宫位证据写，不是逢凶必吉\n```"
   },
   {
    "id": "A-YG-6a24fe97",
@@ -1463,11 +1463,11 @@
    "text": "### Gajakesari Yoga（象王格局）"
   },
   {
-   "id": "A-YG-5d057ea5",
+   "id": "A-YG-b2161bea",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：Jupiter和Moon互为角宫（相距1/4/7/10宫）",
-   "text": "```\n条件：Jupiter和Moon互为角宫（相距1/4/7/10宫）\n含义：智慧+情感稳定，学习能力强\n评估：\n  Jupiter和Moon的Shadbala决定实现程度\n```"
+   "title": "条件：Jupiter和Moon互为角宫（相距1/4/7/10宫）（PD VI.14 Kesari；BPHS 36.3–4 另要吉星合照、木星不落陷不燃烧不在敌座",
+   "text": "```\n条件：Jupiter和Moon互为角宫（相距1/4/7/10宫）（PD VI.14 Kesari；BPHS 36.3–4 另要吉星合照、木星不落陷不燃烧不在敌座——这几项在评估里降级）\n含义：聪明、有名望（PD VI.16、BPHS 36.3–4、Raman HTJH 三源一致；BPHS 另有富足、得上位者赏识，Raman 另有思路清楚、记性好）\n评估：\n  Jupiter和Moon的Shadbala决定实现程度\n```"
   },
   {
    "id": "A-YG-b0def53f",
@@ -1481,7 +1481,7 @@
    "file": "resources/yogas.md",
    "level": "L2",
    "title": "条件：自然吉星（Jupiter/Venus/Mercury，原典定义）落在从Moon起第6/7/8宫，且所落宫无凶星混杂",
-   "text": "```\n条件：自然吉星（Jupiter/Venus/Mercury，原典定义）落在从Moon起第6/7/8宫，且所落宫无凶星混杂\n  （水星与凶星同宫即下面\"所落宫混有凶星\"，按弱成立读，不另判）\n  ⚠️ 判据与Gajakesari（Jupiter/Moon互为角宫）不同，禁止混同；\n     \"Moon旁边有吉星\"不构成本格局\n含义：领导力/权威/辅佐得力，地位与庇护有支撑\n评估：\n  6/7/8三宫均有吉星且无凶星 → 完整成立，效力最强\n  仅1-2宫有吉星 → 部分成立，效力递减\n  所落宫混有凶星 → 减损，标注\"弱成立\"\n  参与吉星燃烧/落陷/弱Shadbala → 按P12条件修正打折\n```"
+   "text": "```\n条件：自然吉星（Jupiter/Venus/Mercury，原典定义）落在从Moon起第6/7/8宫，且所落宫无凶星混杂\n  （BPHS Chandradhi 月起 6/7/8；无凶星照 BPHS 36.37 Lagnadhi 同条；PD VI.42 上升起也算，本 skill 只取月起，执行口径）\n  （水星与凶星同宫即下面\"所落宫混有凶星\"，按弱成立读，不另判）\n  ⚠️ 判据与Gajakesari（Jupiter/Moon互为角宫）不同，禁止混同；\n     \"Moon旁边有吉星\"不构成本格局\n含义：领导力/权威/辅佐得力，地位与庇护有支撑（PD VI.42：统帅、大臣、统治者，有名、富足、长寿）\n评估（分级：创始人 07-03 裁决，执行口径）：\n  6/7/8三宫均有吉星且无凶星 → 完整成立，效力最强\n  仅1-2宫有吉星 → 部分成立，效力递减\n  所落宫混有凶星 → 减损，标注\"弱成立\"\n  参与吉星燃烧/落陷/弱Shadbala → 按P12条件修正打折\n```"
   },
   {
    "id": "A-YG-6558db47",
@@ -1491,11 +1491,11 @@
    "text": "### Chandra-Mangala Yoga（月火格局）"
   },
   {
-   "id": "A-YG-af114c29",
+   "id": "A-YG-e1a1d4d3",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：Moon和Mars合相或互视",
-   "text": "```\n条件：Moon和Mars合相或互视\n含义：行动力+直觉力结合，适合创业\n评估：\n  吉利组合但有情绪波动的副作用\n```"
+   "title": "条件：Moon和Mars合相或互视（Raman HTJH）",
+   "text": "```\n条件：Moon和Mars合相或互视（Raman HTJH）\n含义：主财（Raman HTJH：对财务状况影响大；两星尊贵、落 2/9/10/11 宫为佳，结果随两星所管宫；Varahamihira 说经不正当途径得财）\n评估：\n  两星落陷且未解除 → 不作吉论（Raman）\n  心性一面：情绪强、起伏（Raman HTJH 月火相连）\n```"
   },
   {
    "id": "A-YG-0eb63160",
@@ -1505,11 +1505,11 @@
    "text": "### Kemadruma Yoga（月亮孤独格局）"
   },
   {
-   "id": "A-YG-4cc9d8d0",
+   "id": "A-YG-b9f80c79",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：Moon前后两宫(从Moon算2宫和12宫)均无行星",
-   "text": "```\n条件：Moon前后两宫(从Moon算2宫和12宫)均无行星\n含义：情绪孤立/心理孤独感，内心缺乏安全感\n评估：\n  成立 → \"你的内心容易感到孤独，需要主动建立情感支持系统\"\n  \n  解除条件（任一满足即解除）：\n    - Moon在Kendra(1/4/7/10宫)\n    - Moon有行星合相\n    - Moon受Jupiter相位\n    \n  解除 → \"Kemadruma被缓解，孤独感减弱但底色仍在\"\n```"
+   "title": "条件：从Moon起2宫和12宫都没有太阳以外的行星（PD VI.5；Rahu/Ketu 不在古典七曜内，不算）",
+   "text": "```\n条件：从Moon起2宫和12宫都没有太阳以外的行星（PD VI.5；Rahu/Ketu 不在古典七曜内，不算）\n含义：困顿、不得志（PD VI.7：默默无闻、困苦、清贫、为人役使）——措辞照产品语气规则，不吓人\n评估：\n  成立 → \"容易怀才不遇、境况偏清苦，得靠自己一步步挣出来\"\n\n  解除条件（PD VI.5 所引，任一满足即解除；\"行星\"同上，不含太阳与交点）：\n    - Moon在Kendra(1/4/7/10宫，从上升起)\n    - Moon有行星同宫\n    - 从Moon起的角宫有行星\n\n  解除 → 不作 Kemadruma 论\n```"
   },
   {
    "id": "A-YG-bdc25787",
@@ -1519,11 +1519,11 @@
    "text": "### Pancha Mahapurusha Yoga（五大贤者格局）"
   },
   {
-   "id": "A-YG-e7f0858f",
+   "id": "A-YG-4f9a5945",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙",
-   "text": "```\n条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙\n  → 5颗星各形成一个独立格局：\n\n  火星贤者格局 Ruchaka Yoga (Mars in Kendra + 入旺Capricorn/入庙Aries或Scorpio)\n    → 勇武、领导力、体魄强健、军事/执法/工程才能\n\n  水星贤者格局 Bhadra Yoga (Mercury in Kendra + 入旺Virgo/入庙Gemini)\n    → 智慧、商业才能、沟通/写作/教育天赋\n\n  木星贤者格局 Hamsa Yoga (Jupiter in Kendra + 入旺Cancer/入庙Sagittarius或Pisces)\n    → 学识、精神智慧、道德感、教育/学术/法律\n\n  金星贤者格局 Malavya Yoga (Venus in Kendra + 入旺Pisces/入庙Taurus或Libra)\n    → 艺术鉴赏、人际魅力、奢华享受、美学/设计/外交\n\n  土星贤者格局 Shasha Yoga (Saturn in Kendra + 入旺Libra/入庙Capricorn或Aquarius)\n    → 权威、纪律、管理才能、政治/行政/建筑\n\n评估：\n  参与星燃烧/战争 → 格局打折；逆行只记得力（p1_p12 P2，PD 4.4–5）\n  参与星受凶星相位 → 效力减弱（只管本节五大贤者；凶星照 p1_p12 P1.2，亏月算，与凶星同宫的水星也算；相位读 Graha Drishti 表）\n  成立 → \"你有[格局名]，在[领域]有先天的高起点\"\n```"
+   "title": "条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙（PD VI.1；PD VI.4 ",
+   "text": "```\n条件：Mars/Mercury/Jupiter/Venus/Saturn 落在Kendra(1/4/7/10) 且 入旺或入庙（PD VI.1；PD VI.4 说从月亮起也成立，本 skill 只取上升起，执行口径）\n  → 5颗星各形成一个独立格局：\n\n  火星贤者格局 Ruchaka Yoga (Mars in Kendra + 入旺Capricorn/入庙Aries或Scorpio)\n    → 勇武、胜敌、敢作敢为而得财、可领军、有名；性情偏傲（PD VI.2）\n\n  水星贤者格局 Bhadra Yoga (Mercury in Kendra + 入旺Virgo/入庙Gemini)\n    → 长寿、聪明、洁净、得学者称赞、很富、善于当众陈说（PD VI.2）\n\n  木星贤者格局 Hamsa Yoga (Jupiter in Kendra + 入旺Cancer/入庙Sagittarius或Pisces)\n    → 得善人称颂、身形端好、饮食丰美、为人正直（PD VI.3）\n\n  金星贤者格局 Malavya Yoga (Venus in Kendra + 入旺Pisces/入庙Taurus或Libra)\n    → 体格强、坚毅、富足、有妻有子有福分、车乘享受、有名有学（PD VI.3）\n\n  土星贤者格局 Shasha Yoga (Saturn in Kendra + 入旺Libra/入庙Capricorn或Aquarius)\n    → 受众人称、有仆从、体强、为一方首领；但心术偏、易有私情、夺人财（PD VI.4）\n\n  职业方向不在这里定，交 career（D10、10 宫）\n\n评估（执行口径）：\n  参与星燃烧/战争 → 格局打折；逆行只记得力（p1_p12 P2，PD 4.4–5）\n  参与星受凶星相位 → 效力减弱（只管本节五大贤者；凶星照 p1_p12 P1.2，亏月算，与凶星同宫的水星也算；相位读 Graha Drishti 表）\n  成立 → \"你有[格局名]，在[领域]有先天的高起点\"\n```"
   },
   {
    "id": "A-YG-3f09036d",
@@ -1533,11 +1533,11 @@
    "text": "### Guru Chandala Yoga（木罗污染格局）"
   },
   {
-   "id": "A-YG-0c548117",
+   "id": "A-YG-c4c12240",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：Jupiter和Rahu合相（同宫，距离<15°效力更强）",
-   "text": "```\n条件：Jupiter和Rahu合相（同宫，距离<15°效力更强）\n含义：Jupiter的智慧/道德判断被Rahu放大扭曲\n  → 过度自信、判断失误、非正统手段获取成功\n评估：\n  Jupiter强+Rahu弱 → 污染较轻，\"偶尔判断失准但大方向不偏\"\n  Jupiter弱+Rahu强 → 污染严重，\"容易被欲望和捷径诱惑\"\n  Jupiter入旺/入庙 → 抵抗力强，Guru Chandala被压制\n  成立 → \"你的直觉和判断力有时会被'贪心'或'走捷径'的念头干扰，\n          重大决策建议多听第三方意见\"\n\n  ⚠️ 不要过度恐吓——很多成功人士盘里有Guru Chandala，\n     它也代表非传统路径的成功（创业/创新/跨界）\n```"
+   "title": "条件：Jupiter和Rahu同宫（名称见 UK 英译 P.S. Sastri 注；度数只调强弱，唯一口径见 p1_p12「合相度数」）",
+   "text": "```\n条件：Jupiter和Rahu同宫（名称见 UK 英译 P.S. Sastri 注；度数只调强弱，唯一口径见 p1_p12「合相度数」）\n含义：手头来源只有名称、没有释义——照 p1_p12 P3「吉凶混杂」（木吉、罗凶）与两星所管宫读，不另立释义\n评估：\n  两星强弱定两面幅度（同 P3、P7 下游读法）\n  ⚠️ 不要过度恐吓\n```"
   },
   {
    "id": "A-YG-cf1a052f",
@@ -1547,11 +1547,11 @@
    "text": "### Shakata Yoga（月木车轮格局）"
   },
   {
-   "id": "A-YG-19856549",
+   "id": "A-YG-255510c8",
    "file": "resources/yogas.md",
    "level": "L2",
-   "title": "条件：Jupiter和Moon互为6宫或8宫关系（从Moon数Jupiter在6/8宫，或反之）",
-   "text": "```\n条件：Jupiter和Moon互为6宫或8宫关系（从Moon数Jupiter在6/8宫，或反之）\n含义：情绪稳定性和智慧之间的周期性脱节\n  → 好运不持久，反复起落（像车轮一样转动）\n评估：\n  解除条件（任一满足即解除）：\n    - Jupiter在Kendra(1/4/7/10宫，从Lagna算)\n    - Moon在Kendra(从Lagna算)\n    - Jupiter入旺/入庙\n\n  成立且未解除 → \"你的运势容易出现周期性波动，好的时候特别好，\n                  但不容易守住成果。建议在顺境时多储备\"\n  成立但已解除 → \"Shakata被化解，波动底色仍在但影响可控\"\n```"
+   "title": "条件：Moon落在从Jupiter起第6、8、12宫（PD VI.14）",
+   "text": "```\n条件：Moon落在从Jupiter起第6、8、12宫（PD VI.14）\n含义：时失时得、起落反复，多忧（PD VI.17：常失运又复得，平庸，多忧）\n评估：\n  解除条件（PD VI.14，只此一条）：Moon在Kendra(1/4/7/10宫，从Lagna算)\n\n  成立且未解除 → \"运势容易得而复失、失而复得，顺境时多留余地\"\n  成立但已解除 → 不作 Shakata 论\n```"
   },
   {
    "id": "A-YG-70ca0a54",
@@ -1579,7 +1579,7 @@
    "file": "resources/yogas.md",
    "level": "L2",
    "title": "Step 1: 扫描上述格局是否存在",
-   "text": "```\nStep 1: 扫描上述格局是否存在\nStep 2: 评估参与星状态\n\n  格局存在 + 参与星强(六力≥150%，档位见 p1_p12 P9) = 高实现概率\n  → \"这个格局在你盘中是活跃的，已经或即将体现在生活中\"\n\n  格局存在 + 参与星中(六力100–149%) = 能实现，看参与星大运时机（BPHS 27.32–33 达到需求值算强；Santhanam 注：凭这份力对命主有利）\n  → \"这个格局在你盘里成立，到参与星的大运会落到实处\"\n\n  格局存在 + 参与星弱(六力<100%，或落陷解除·多重) = 低实现但有潜力\n  → \"这个格局存在但需要适当的时机（通常是参与星的Dasha）才能激活\"\n\n  格局存在 + 参与星受损(燃烧/落陷) = 有格局但打折扣（受损照写，不给倍数）\n  （落陷按 structured_data「落陷解除」档位读：落陷／有缓冲／单式算受损，多重归上一档\"弱\"，见 p1_p12 P7「下游读法」；\n   P7.2 判了表强实弱的入旺／根本三角星按实际受损项与六力分档，不按入旺抬高）\n  → \"有这个倾向但实现起来会遇到阻力\"\n\n  格局不存在 = 看功能性等价物\n  → 没有正式的Raja Yoga，但如果10宫主很强（落宫吉+Shadbala高+接通事业Yoga通道），\n     事业方面依然有很好的基础；SAV>32 仅作强度加注，❌不单独顶替/成立准格局\n\nStep 3: 标注突破口\n  → 什么时期最可能兑现？（参与星的Dasha时期）\n  → 什么领域最可能突破？（参与宫位对应的领域）\n```"
+   "text": "```\nStep 1: 扫描上述格局是否存在\nStep 2: 评估参与星状态\n\n  格局存在 + 参与星强(六力≥150%，档位见 p1_p12 P9) = 高实现概率\n  → \"这个格局在你盘中是活跃的，已经或即将体现在生活中\"\n\n  格局存在 + 参与星中(六力100–149%) = 能实现，看参与星大运时机（BPHS 27.32–33 达到需求值算强；Santhanam 注：凭这份力对命主有利）\n  → \"这个格局在你盘里成立，到参与星的大运会落到实处\"\n\n  格局存在 + 参与星弱(六力<100%，或落陷解除·多重) = 低实现但有潜力\n  → \"这个格局存在但需要适当的时机（通常是参与星的Dasha）才能激活\"\n\n  格局存在 + 参与星受损(燃烧/落陷) = 有格局但打折扣（受损照写，不给倍数）\n  （落陷按 structured_data「落陷解除」档位读：落陷／有缓冲／单式算受损，多重归上一档\"弱\"，见 p1_p12 P7「下游读法」；\n   P7.2 判了表强实弱的入旺／根本三角星按实际受损项与六力分档，不按入旺抬高）\n  → \"有这个倾向但实现起来会遇到阻力\"\n\n  格局不存在 = 看功能性等价物\n  → 没有正式的Raja Yoga，但如果10宫主很强（落角宫、三方宫+Shadbala高+接通事业Yoga通道；执行口径），\n     事业方面依然有很好的基础；SAV>32 仅作强度加注，❌不单独顶替/成立准格局\n\nStep 3: 标注突破口\n  → 什么时期最可能兑现？（参与星的Dasha时期）\n  → 什么领域最可能突破？（参与宫位对应的领域）\n```"
   },
   {
    "id": "A-YG-3b7b6edf",
@@ -1593,7 +1593,7 @@
    "file": "resources/yogas.md",
    "level": "L2",
    "title": "基于Step 1-3的结果，按四维框架输出：",
-   "text": "```\n基于Step 1-3的结果，按四维框架输出：\n\na) 加持赛道 — 格局命中的领域\n   多个Raja Yoga → 管理/权力赛道有先天加持\n   Dhana Yoga强 → 财富积累赛道有加持\n   AK/AmK力量强 → 事业/灵魂使命赛道有加持\n   Gajakesari → 教育/学术赛道有加持\n\nb) 经营赛道 — 格局缺失但可后天发展的领域\n   无正式格局但功能性等价物存在（10宫主强=落宫吉+Shadbala高+Yoga通道；SAV>32 仅强度加注、不单独成立）\n   → 说\"需要后天经营，关键在[具体宫位/行星]\"\n\nc) 财富路径 — 钱从哪条路来\n   Dhana Yoga + 2宫主强 → 工资/产品型收入（2宫SAV>32 时作强度佐证，不单独定路径）\n   11宫主强 + 11宫格局 → 人脉/流量型收入（11宫SAV>32 时作强度佐证，不单独定路径）\n   8宫强 + VRY → 他人资源/投资/佣金型\n   D4交叉 → 不动产/实物资产潜力\n\nd) 兑现窗口 — 格局在哪个大运激活\n   参与星的Dasha时期 = 格局兑现窗口\n   → \"你的[格局名]在[行星]大运（[年份]-[年份]）最可能兑现\"\n\n禁止表达：\n  ❌ \"你的层次是高/中/低\"\n  ❌ \"你命中注定会...\"\n  ❌ \"你的命很差/很好\"\n\n正确表达：\n  ✅ \"你在[领域]赛道有[格局名]加持，\n     在[Dasha]时期最可能兑现\"\n  ✅ \"财富主要通过[路径]积累，\n     [时期]是关键积累期\"\n  ✅ \"[领域]没有格局加持，\n     但[宫位/行星]状况不错，后天经营有空间\"\n```"
+   "text": "```\n基于Step 1-3的结果，按四维框架输出：\n\na) 加持赛道 — 格局命中的领域\n   多个Raja Yoga → 管理/权力赛道有先天加持\n   Dhana Yoga强 → 财富积累赛道有加持\n   AK/AmK力量强 → 事业/灵魂使命赛道有加持\n   Gajakesari → 教育/学术赛道有加持\n\nb) 经营赛道 — 格局缺失但可后天发展的领域\n   无正式格局但功能性等价物存在（10宫主强=落角宫、三方宫+Shadbala高+Yoga通道；SAV>32 仅强度加注、不单独成立）\n   → 说\"需要后天经营，关键在[具体宫位/行星]\"\n\nc) 财富路径 — 钱从哪条路来\n   （路径照 house_framework「12宫速查」宫义）\n   Dhana Yoga + 2宫主强 → 积蓄、家财（2宫SAV>32 时作强度佐证，不单独定路径）\n   11宫主强 + 11宫格局 → 收入进项、社交带来的进项（11宫SAV>32 时作强度佐证，不单独定路径）\n   8宫强 + VRY → 遗产、受赠、不劳而获之财\n   D4交叉 → 不动产/实物资产潜力\n\nd) 兑现窗口 — 格局在哪个大运激活\n   参与星的Dasha时期 = 格局兑现窗口\n   → \"你的[格局名]在[行星]大运（[年份]-[年份]）最可能兑现\"\n\n禁止表达：\n  ❌ \"你的层次是高/中/低\"\n  ❌ \"你命中注定会...\"\n  ❌ \"你的命很差/很好\"\n\n正确表达：\n  ✅ \"你在[领域]赛道有[格局名]加持，\n     在[Dasha]时期最可能兑现\"\n  ✅ \"财富主要通过[路径]积累，\n     [时期]是关键积累期\"\n  ✅ \"[领域]没有格局加持，\n     但[宫位/行星]状况不错，后天经营有空间\"\n```"
   },
   {
    "id": "A-HF-23e4f92b",
@@ -2280,7 +2280,7 @@
    "anchor": "A-SK-8b26d551",
    "file": "SKILL.md",
    "title": "Step 1前置：格局预扫描（必须先做）",
-   "section_hash": "0d3c67ef47c3",
+   "section_hash": "8c5efd68c1a1",
    "n_lines": 33
   },
   {
@@ -2672,7 +2672,7 @@
    "anchor": "A-P12-39df91c0",
    "file": "resources/p1_p12.md",
    "title": "P12 格局Yogas [重要权重]",
-   "section_hash": "c2ea92633084",
+   "section_hash": "20b5b5df874f",
    "n_lines": 25
   },
   {
@@ -2700,15 +2700,15 @@
    "anchor": "A-YG-ed82e30a",
    "file": "resources/yogas.md",
    "title": "Dharma-Karma Yoga（使命格局）",
-   "section_hash": "a80aea8d1527",
+   "section_hash": "51978be5f65b",
    "n_lines": 9
   },
   {
    "anchor": "A-YG-2703c00c",
    "file": "resources/yogas.md",
    "title": "Dhana Yoga（财富格局）",
-   "section_hash": "211e85fa372c",
-   "n_lines": 10
+   "section_hash": "3bb0528e813f",
+   "n_lines": 9
   },
   {
    "anchor": "A-YG-55d3555a",
@@ -2721,57 +2721,57 @@
    "anchor": "A-YG-97b7f1a2",
    "file": "resources/yogas.md",
    "title": "Viparita Raja Yoga（逆境王格局）",
-   "section_hash": "e2d858ff8243",
-   "n_lines": 9
+   "section_hash": "611c4c81376f",
+   "n_lines": 10
   },
   {
    "anchor": "A-YG-6a24fe97",
    "file": "resources/yogas.md",
    "title": "Gajakesari Yoga（象王格局）",
-   "section_hash": "cbc3bb7602be",
+   "section_hash": "8e05f2c9cb7b",
    "n_lines": 8
   },
   {
    "anchor": "A-YG-b0def53f",
    "file": "resources/yogas.md",
    "title": "Adhi Yoga（辅弼格局）",
-   "section_hash": "cab241943e29",
-   "n_lines": 14
+   "section_hash": "40c73905819f",
+   "n_lines": 15
   },
   {
    "anchor": "A-YG-6558db47",
    "file": "resources/yogas.md",
    "title": "Chandra-Mangala Yoga（月火格局）",
-   "section_hash": "95c40890e57c",
-   "n_lines": 8
+   "section_hash": "678f75dee72b",
+   "n_lines": 9
   },
   {
    "anchor": "A-YG-0eb63160",
    "file": "resources/yogas.md",
    "title": "Kemadruma Yoga（月亮孤独格局）",
-   "section_hash": "a119cd0b37d9",
+   "section_hash": "19e8c880e22b",
    "n_lines": 15
   },
   {
    "anchor": "A-YG-bdc25787",
    "file": "resources/yogas.md",
    "title": "Pancha Mahapurusha Yoga（五大贤者格局）",
-   "section_hash": "0a1ec5402a74",
-   "n_lines": 26
+   "section_hash": "382096f73862",
+   "n_lines": 28
   },
   {
    "anchor": "A-YG-3f09036d",
    "file": "resources/yogas.md",
    "title": "Guru Chandala Yoga（木罗污染格局）",
-   "section_hash": "adf78d4358df",
-   "n_lines": 16
+   "section_hash": "806f3a3eb458",
+   "n_lines": 9
   },
   {
    "anchor": "A-YG-cf1a052f",
    "file": "resources/yogas.md",
    "title": "Shakata Yoga（月木车轮格局）",
-   "section_hash": "00db5eb7331a",
-   "n_lines": 16
+   "section_hash": "db82110736d6",
+   "n_lines": 11
   },
   {
    "anchor": "A-YG-70ca0a54",
@@ -2784,15 +2784,15 @@
    "anchor": "A-YG-2e04b7f3",
    "file": "resources/yogas.md",
    "title": "评估框架",
-   "section_hash": "1c831bebbc64",
+   "section_hash": "0e3190b067a2",
    "n_lines": 31
   },
   {
    "anchor": "A-YG-3b7b6edf",
    "file": "resources/yogas.md",
    "title": "赛道优势合成",
-   "section_hash": "d62f0ad92804",
-   "n_lines": 39
+   "section_hash": "69ecee5166b4",
+   "n_lines": 40
   },
   {
    "anchor": "A-HF-9e5a10db",
