@@ -250,7 +250,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.1"
+ENGINE_VERSION = "v1.2.2"
 
 
 def ayanamsa_value(jd):
@@ -714,6 +714,7 @@ def calc_parivartana(house_lords, planets):
 # 起点、宫位证据、PD 15.7 大运成坏、大运证据表、Raja 严格读法、小运星距大运星。skill 的 P1、Raja、大运都读这里；
 # v1.2.0 撤旧字段 functional（根本三角定主身份）与 yoga_prescan.raja（宽松读法），没有兼容层。
 # v1.2.1 起点表自审：巨蟹上升土星照原颂点名判中；双子月、巨蟹日、狮子月、处女日出处改记点名。
+# v1.2.2 宫位证据照 PD 15.10：命主星不算凶宫主（宫内坐凶宫主、宫主伴凶宫主两条），坐哪宫记一条救应。
 # 原典：BPHS = Brihat Parashara Hora Shastra（Santhanam 英译，颂号照它）；PD = Phaladeepika；UK = Uttara Kalamrita。
 
 _B, _M, _N, _Y = 'benefic', 'malefic', 'neutral', 'yogakaraka'
@@ -838,7 +839,9 @@ def calc_house_evidence(planets, house_lords, graha_drishti, benefics):
               吉星进 rescue，不抵消）
               宫主与上升起 6/8/12 宫主同宫（UK 宫位总则；原文未说从该宫数）
               该宫坐着从该宫起的 6/8/12 宫主（PD 15.5）
-      rescue  宫或宫主受吉星同宫或照（BPHS 11.14–16、PD 15.1/15.5、UK）；宫主坐守或照本宫（PD 15.1）
+      rescue  宫或宫主受吉星同宫或照（BPHS 11.14–16、PD 15.1/15.5、UK）；宫主坐守或照本宫（PD 15.1）；
+              命主星坐此宫（PD 15.10：命主星不论吉凶，扶它所坐之宫）
+      PD 15.10 又说命主星兼管凶宫时以命主论：上面两条「凶宫主」都不算命主星（同颂；命主星落 6/8/12 时 1 宫的受损照列）。
       mixed   damage 与 rescue 都有：结果混合（PD 15.2），两面都写。
     宫主本身单列为「坐守或照本宫」，不计入该宫的吉星、凶星；吉凶星照 p1_p12 P1.2（natural_benefics）。"""
     ALL9 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
@@ -849,7 +852,8 @@ def calc_house_evidence(planets, house_lords, graha_drishti, benefics):
     def on_planet(p):
         return [n for n in names if n != p and (planets[n]['house'] == planets[p]['house']
                                                 or p in graha_drishti.get(n, {}).get('aspected_planets', []))]
-    lagna_dus_lords = {house_lords[d]['lord'] for d in (6, 8, 12)}
+    lagna_lord = house_lords[1]['lord']
+    lagna_dus_lords = {house_lords[d]['lord'] for d in (6, 8, 12)} - {lagna_lord}   # PD 15.10
     out = {}
     for h in range(1, 13):
         lord = house_lords[h]['lord']
@@ -861,7 +865,8 @@ def calc_house_evidence(planets, house_lords, graha_drishti, benefics):
         own = lh == h or h in graha_drishti.get(lord, {}).get('aspected_houses', [])
         dus_mates = sorted(n for n in lagna_dus_lords - {lord} if planets[n]['house'] == lh)
         dus_in = sorted({house_lords[((h - 1 + d - 1) % 12) + 1]['lord'] for d in (6, 8, 12)}
-                        & {n for n in names if planets[n]['house'] == h} - {lord})
+                        & {n for n in names if planets[n]['house'] == h} - {lord, lagna_lord})   # PD 15.10
+        ll_in = lagna_lord != lord and planets[lagna_lord]['house'] == h
         damage, rescue = [], []
         if lord_from in (6, 8, 12):
             damage.append(f'宫主 {lord} 落该宫起第 {lord_from} 宫（PD 15.3/15.5、BPHS 11.14–16）')
@@ -877,18 +882,20 @@ def calc_house_evidence(planets, house_lords, graha_drishti, benefics):
             rescue.append(f"宫主 {lord} 受吉星 {'、'.join(ben_l)} 同宫或照（PD 15.5、UK）")
         if own:
             rescue.append(f"宫主 {lord} {'坐守' if lh == h else '照'}本宫（PD 15.1）")
+        if ll_in:
+            rescue.append(f'命主星 {lagna_lord} 坐此宫（PD 15.10）')
         out[h] = {'lord': lord, 'lord_house': lh, 'lord_from_bhava': lord_from,
                   'benefics_on_house': ben_h, 'malefics_on_house': mal_h,
                   'benefics_on_lord': ben_l, 'malefics_on_lord': mal_l,
                   'lord_with_dusthana_lords': dus_mates, 'dusthana_lords_in_house': dus_in,
-                  'lord_on_own_house': own, 'damage': damage, 'rescue': rescue,
+                  'lord_on_own_house': own, 'lagna_lord_in_house': ll_in, 'damage': damage, 'rescue': rescue,
                   'mixed': bool(damage) and bool(rescue)}
     return out
 
 
 def calc_pd157(planets, house_lords, shadbala, benefics, natural_rel):
     """PD 15.7：看某一宫时，大运星是成就还是损坏这一宫。七曜 × 12 宫，位置一律从该宫数。
-      坏  从该宫起的 8 宫主；从该宫起落 6/8/12 的弱星（六力 <100%；第三处 OCR 作 7，按 6/8/12 读，OCR 待核）
+      坏  从该宫起的 8 宫主；从该宫起落 6/8/12 的弱星（六力 <100%；第三处 Sastri 本印作 7，视为 OCR 错，按 6/8/12 读）
       成  都要有力（六力 ≥100%）：从该宫起落 3/6/11 的凶星；从该宫起落角宫或三方宫的吉星；该宫宫主的友星（自然友，以宫主视之）
     第 22 德雷卡纳主未算；Rahu/Ketu 不产出（节点读定位星，P7.4.1）。
     返回 {planet: {'strength_pct', 'houses': {h: {'effect': 'success'|'destroy'|'both', 'reasons': [...]}}}}，无成无坏的宫不列。"""
@@ -1398,7 +1405,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         if not d9_entry:
             continue
         d9_sign, d9_sign_idx = d9_entry[0], d9_entry[1]
-        dispositor = SIGN_LORDS[d9_sign_idx]  # D9 房东星
+        dispositor = SIGN_LORDS[d9_sign_idx]  # D9 定位星
         if EXALTATION.get(name) == d9_sign:
             d9_dig = 'exalted'
         elif DEBILITATION.get(name) == d9_sign:

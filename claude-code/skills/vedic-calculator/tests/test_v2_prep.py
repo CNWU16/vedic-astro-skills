@@ -110,6 +110,26 @@ def test_chart_fields_old_fields_removed():
     assert "定位星 Saturn" in de["Rahu"][0]["facts"][0]
 
 
+def test_house_evidence_lagna_lord_pd1510():
+    """PD 15.10：命主星不论吉凶扶它所坐之宫，兼管凶宫以命主论——两条「凶宫主」受损不算命主星。"""
+    rest = {p: 3 for p in P7}
+    # 双子上升：命主水（1、4）坐 8 宫，从 8 宫数 1 宫是第 6 宫——不算「宫内坐 6 宫主」，记救应
+    pl = _fake(2, {**rest, "Mercury": 8})
+    he = engine.calc_house_evidence(pl, engine.calc_house_lords(2), {}, set())
+    assert "Mercury" not in he[8]["dusthana_lords_in_house"] and he[8]["lagna_lord_in_house"]
+    assert "命主星 Mercury 坐此宫（PD 15.10）" in he[8]["rescue"]
+    assert any("落该宫起第 8 宫" in x for x in he[1]["damage"])             # 命主落 8：1 宫的受损照列
+    # 天秤上升：命主金（1、8）与火（2、7 宫主）同坐 5 宫——2、7 宫不记「宫主与 8 宫主同宫」
+    pl = _fake(6, {**rest, "Venus": 5, "Mars": 5})
+    he = engine.calc_house_evidence(pl, engine.calc_house_lords(6), {}, set())
+    assert he[2]["lord_with_dusthana_lords"] == [] and he[7]["lord_with_dusthana_lords"] == []
+    assert "命主星 Venus 坐此宫（PD 15.10）" in he[5]["rescue"]
+    # 别的凶宫主照算：木（3、6）也坐 5 宫时，2 宫照记
+    pl = _fake(6, {**rest, "Venus": 5, "Mars": 5, "Jupiter": 5})
+    he = engine.calc_house_evidence(pl, engine.calc_house_lords(6), {}, set())
+    assert he[2]["lord_with_dusthana_lords"] == ["Jupiter"]
+
+
 def test_ad_from_md():
     """BPHS 52–60：小运星落大运星起角宫、三方宫、3、11 记得，6、8、12 记失，2 宫不记。"""
     pl = {"Jupiter": {"sign_idx": 0}, "Saturn": {"sign_idx": 7}, "Venus": {"sign_idx": 2},
@@ -133,7 +153,8 @@ def test_structured_data_section():
 
 
 TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs, test_named_examples_precede_34_15,
-         test_chart_fields_old_fields_removed, test_ad_from_md, test_structured_data_section]
+         test_chart_fields_old_fields_removed, test_house_evidence_lagna_lord_pd1510, test_ad_from_md,
+         test_structured_data_section]
 
 if __name__ == "__main__":
     failed = 0
