@@ -243,14 +243,14 @@ Phase 4 Part 3   → 写入 career_phase4c.md
 
 **步骤:**
 1. **现实锚点:** 回顾Phase1 D1 L10落点
-2. **强星D9复核:** L10和Phase2强星在D9的Sign/House/Dignity
+2. **关键星D9复核:** L10和Phase2强星在D9的Sign/House/Dignity
    - Vargottama → 从预分析读取
    - Exalted/Debilitated → 从D9数据判断
 3. **灵魂舞台(D9第10宫):** 宫内星=具体工作内容
 4. **职业人格(D9上升):** 成熟期管理风格
 5. **最终果实(D1 L10在D9的落点):** 职业终局
 6. **Karakamsha:** AK/AmK在D9落点
-   - 约束：Karakamsha 只读 AK 的 D9 落宫，用宫位主题语言描述内在驱动（参照 house_framework 宫义），禁止引用古典 Karakamsha 星座职业清单；AmK 的 D9 落点并入第2项强星D9复核处理
+   - 约束：Karakamsha 只读 AK 的 D9 落宫，用宫位主题语言描述内在驱动（参照 house_framework 宫义），禁止引用古典 Karakamsha 星座职业清单；AmK 的 D9 落点并入第2项关键星D9复核处理
 7. **阶段总结(The Bridge):** 一段话串联D1→D9结论
 
 ---
@@ -262,7 +262,7 @@ Phase 4 Part 3   → 写入 career_phase4c.md
 **关键数据回调(Critical Context Retrieval):**
 - 回调Phase 1: L10生态位 & 原始强度
 - 回调Phase 2: "强制策略指令"(最高宪法)
-- 回调Phase 3: 强星D9复核结果、职业内核(D9-10宫)、管理风格(D9上升)、最终果实(L10在D9终局)
+- 回调Phase 3: 关键星D9复核结果、职业内核(D9-10宫)、管理风格(D9上升)、最终果实(L10在D9终局)
 
 **合成步骤:**
 
