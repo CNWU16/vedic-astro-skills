@@ -1,6 +1,6 @@
 {
- "source_commit": "746c647ff601",
- "generated_at": "2026-12-01T08:36:52Z",
+ "source_commit": "8bb6047caf82",
+ "generated_at": "2026-12-01T08:44:29Z",
  "repo": "vedic-astrology-skills",
  "anchor_count": 303,
  "section_count": 124,
@@ -8,8 +8,8 @@
   "SKILL.md": "deeda8a1a222",
   "resources/p1_p12.md": "868d4994e599",
   "resources/yogas.md": "0d76adb951db",
-  "resources/house_framework.md": "36e9b25726ed",
-  "resources/qa_rules.md": "62b719d7d4da",
+  "resources/house_framework.md": "d38cf77ecb19",
+  "resources/qa_rules.md": "9261f42909b2",
   "resources/synthesis.md": "f939d473c599"
  },
  "anchors": [
@@ -1820,11 +1820,11 @@
    "text": "3. **Dasha回顾必须双向**：回顾过去的 Dasha 时，照证据表把得、失两面都写，各落到具体领域；禁止因已知用户那段过得苦（或顺）就只写一面。⚠️边界：每条得失都要有证据项、落到领域，禁通篇对冲成\"两方面都有可能\"的温吞水。"
   },
   {
-   "id": "A-HF-a5b6ada4",
+   "id": "A-HF-efc09079",
    "file": "resources/house_framework.md",
    "level": "L3",
    "title": "4. **三轴与事件簇**：领域轴、形态轴、时间轴分别结算后才允许合成事件候选；相邻期通过同一宫位、Karaka、Yoga、合相/互视、节点定位星或相关分盘相连",
-   "text": "4. **三轴与事件簇**：领域轴、形态轴、时间轴分别结算后才允许合成事件候选；相邻期通过同一宫位、Karaka、Yoga、合相/互视、节点定位星或相关分盘相连时合并审计，不强制一事件配一个窗口，也不因同窗已有一个事件就排除另一项有独立结构连接的事件。"
+   "text": "4. **三轴与事件簇**：领域轴、形态轴、时间轴分别结算后才允许合成事件候选；相邻期通过同一宫位、Karaka、Yoga、合相/互视、节点定位星或相关分盘相连时合并审计，不强制一事件配一个窗口，也不因同窗已有一个事件就排除另一项有独立结构连接的事件。形态轴不另起一套证据：D1 层的强弱、受损、救应、落宫（含 8/12 宫）读已记的条目——大运／小运星读上方「大运：两面并陈」证据表，事件那一宫读 structured_data「宫位证据」；D9/D10 承载读分盘审计结论。证据表定这段运各领域的得与失，三轴把这些得失落成一件事的形态候选与时间，不改得失、不另判一次受损。"
   },
   {
    "id": "A-HF-41a2f785",
@@ -2896,7 +2896,7 @@
    "anchor": "A-HF-0fcbe6df",
    "file": "resources/house_framework.md",
    "title": "时间窗纪律（输出任何时间窗/时机结论时必守；core/Pro/career/love/synastry 通用）",
-   "section_hash": "74fa8739bbbe",
+   "section_hash": "959bb7d4d5ed",
    "n_lines": 10
   },
   {
@@ -2973,8 +2973,8 @@
    "anchor": "A-QA-ca857eb5",
    "file": "resources/qa_rules.md",
    "title": "三轴结算协议（所有事件与时机判断必做）",
-   "section_hash": "048b5061dbf1",
-   "n_lines": 25
+   "section_hash": "d4a99c21b735",
+   "n_lines": 27
   },
   {
    "anchor": "A-QA-b458c9fe",
