@@ -152,9 +152,28 @@ def test_structured_data_section():
     assert "严格读法成格" in md                                               # 结构格局预扫的 Raja 行读严格读法
 
 
+def test_graha_yuddha_bphs799():
+    # BPHS 79.9：金星参战不论南北都胜；其余偏北（黄纬大）者胜。三盘与"经度小者胜"结论相反
+    cases = [((1990, 2, 11, 16, 15, -33.9249, 18.4241, "Africa/Johannesburg"), ["Venus", "Saturn"], "Venus"),
+             ((1991, 8, 19, 6, 0, 55.7558, 37.6173, "Europe/Moscow"), ["Mercury", "Venus"], "Venus"),
+             ((1980, 12, 21, 12, 0, 69.6492, 18.9553, "Europe/Oslo"), ["Jupiter", "Saturn"], "Saturn")]
+    for args, pair, win in cases:
+        c = _chart(*args)
+        gy = c["graha_yuddha"]
+        assert [w["pair"] for w in gy] == [pair], gy
+        assert gy[0]["winner"] == win and gy[0]["separation"] < 1.0, gy
+        loser = gy[0]["loser"]
+        f5 = next(x["facts"] for x in c["dasha_evidence"][loser] if x["item"] == "受损")
+        assert any(f.startswith(f"行星战争败于 {win}") for f in f5), f5
+        md = formatter.format_structured_data(c, None, {"dob": "", "time": "", "place": "", "lat": 0, "lon": 0}, {})
+        assert "### 行星战争（Graha Yuddha" in md and f"6c. 行星战争检测    ✅ [{pair[0]}×{pair[1]} {win}胜]" in md
+    c = _chart(1990, 8, 15, 10, 30, 39.9042, 116.4074, "Asia/Shanghai")
+    assert c["graha_yuddha"] == []
+
+
 TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs, test_named_examples_precede_34_15,
          test_chart_fields_old_fields_removed, test_house_evidence_lagna_lord_pd1510, test_ad_from_md,
-         test_structured_data_section]
+         test_structured_data_section, test_graha_yuddha_bphs799]
 
 if __name__ == "__main__":
     failed = 0

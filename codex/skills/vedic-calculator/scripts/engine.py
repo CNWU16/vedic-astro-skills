@@ -191,6 +191,33 @@ def get_digbala(planet_name, house):
     """行星是否落在其方位强宫。"""
     return DIGBALA_HOUSES.get(planet_name) == house
 
+# 行星战争（Graha Yuddha）：BPHS 79.9（Santhanam 卷二）——火、水、木、金、土两两相距 1° 以内即交战；
+# 金星参战不论南北都胜，其余两星偏北（黄纬大）者胜。日、月、罗、计不参战。
+# v1.2.4 前 engine 不算，p1_p12 写"经度小者胜"（Santhanam 注里转述的"通常教法"，他本人照 Rajan 的黄纬法），
+# 24 盘 4 盘有交战，3 盘两种规则胜者相反。
+WAR_POOL = ('Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn')
+
+def calc_graha_yuddha(planets, jd):
+    """行星战争：[{'pair', 'separation', 'latitude', 'winner', 'loser', 'basis'}]，没有交战为空列表。
+    败者照「受损」读（同燃烧，大运证据表第 5 项已列）；BPHS 14–16 把宫主战败列为宫事受损条件之一。"""
+    _ensure_swe_state()
+    wars = []
+    for i, a in enumerate(WAR_POOL):
+        for b in WAR_POOL[i + 1:]:
+            sep = abs(planets[a]['longitude'] - planets[b]['longitude']) % 360
+            sep = min(sep, 360 - sep)
+            if sep >= 1.0:
+                continue
+            lat = {n: swe.calc_ut(jd, PLANETS_SWE[n], PLANET_FLAGS)[0][1] for n in (a, b)}
+            if 'Venus' in (a, b):
+                win, basis = 'Venus', '金星不论南北都胜'
+            else:
+                win, basis = (a if lat[a] > lat[b] else b), '偏北者胜'
+            wars.append({'pair': [a, b], 'separation': round(sep, 3),
+                         'latitude': {n: round(v, 3) for n, v in lat.items()},
+                         'winner': win, 'loser': b if win == a else a, 'basis': basis})
+    return wars
+
 # === 核心计算函数 ===
 
 def _localize_strict(tz, dt):
@@ -250,7 +277,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.3"
+ENGINE_VERSION = "v1.2.4"
 
 
 def ayanamsa_value(jd):
@@ -968,10 +995,10 @@ def calc_raja_bphs(planets, house_lords, mutual_drishti):
 
 def calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, benefics, mercury_nature,
                         dignity, shadbala, vargottama, digbala, combustion, neecha_bhanga,
-                        graha_drishti, mutual_drishti, raja_bphs):
+                        graha_drishti, mutual_drishti, raja_bphs, graha_yuddha):
     """大运证据表（框架 v2 第四节，取代五档）：每颗星七项——起点、落宫、先天、强弱、受损、救应、结合。
     只汇总上面各项已算出的事实，不下总评、不打 🟢🔴；模型照宫义把每项落成某领域的「得」或「失」，两面都写。
-    节点起点读定位星（P7.4.1）；星战 engine 未算。返回 {planet: [{'item', 'facts': [...]}, ...]}（固定七项、顺序固定）。"""
+    节点起点读定位星（P7.4.1）；行星战争读 graha_yuddha（BPHS 79.9）。返回 {planet: [{'item', 'facts': [...]}, ...]}（固定七项、顺序固定）。"""
     ALL9 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
     moon_h = planets['Moon']['house']
     out = {}
@@ -1036,6 +1063,9 @@ def calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, benef
         f5 = []
         if p in combustion:
             f5.append('燃烧')
+        for w in graha_yuddha:
+            if w['loser'] == p:
+                f5.append(f"行星战争败于 {w['winner']}（BPHS 79.9：{w['basis']}）")
         if (d or {}).get('basic') == 'debilitated':   # 独立解除式≥3 的落陷大运不计（p1_p12 P7「大运不计落陷」）
             if not neecha_bhanga.get(p, {}).get('dasha_not_counted'):
                 f5.append('落陷')
@@ -1467,6 +1497,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
             diff = abs(planets[name]['longitude'] - sun_lon)
             if diff > 180: diff = 360 - diff
             combustion[name] = {'distance': round(diff, 2)}
+    graha_yuddha = calc_graha_yuddha(planets, jd)  # 行星战争（BPHS 79.9，calc 判胜负，禁手推）
     
     # 8. Chara Karakas (7K primary)
     karakas = calc_chara_karakas_7k8k(planets)
@@ -1516,7 +1547,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
     pd157 = calc_pd157(planets, house_lords, shadbala_data, _benefics, NATURAL_REL)
     dasha_evidence = calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, _benefics, mercury_nature,
                                          dignity_data, shadbala_data, vargottama, digbala, combustion, neecha_bhanga,
-                                         graha_drishti, mutual_drishti, yoga_prescan['raja_bphs'])
+                                         graha_drishti, mutual_drishti, yoga_prescan['raja_bphs'], graha_yuddha)
     ad_from_md = calc_ad_from_md(planets)
     
     # 16. 过运：engine 不再给（旧 calc_transits 把本机墙上时间当 UT，且 skill 内无消费者）；
@@ -1574,6 +1605,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         'lagna_contrast': lagna_contrast,
         'mercury_nature': mercury_nature,
         'combustion': combustion,
+        'graha_yuddha': graha_yuddha,
         'karakas': karakas,
         'graha_drishti': graha_drishti,
         'functional_nature': functional_nature,

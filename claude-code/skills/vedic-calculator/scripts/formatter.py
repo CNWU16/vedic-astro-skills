@@ -326,6 +326,19 @@ def format_structured_data(chart, transit_data, meta, user_info):
             lines.append(f"| {name}{tag} | {i['from_house']}宫 | {ah}宫 | {ap} |")
     lines.append("")
 
+    # 行星战争（BPHS 79.9，calc 判胜负，禁手推）
+    lines.append("### 行星战争（Graha Yuddha · BPHS 79.9 · calc 判，禁手推）")
+    lines.append("> 火、水、木、金、土两两相距 1° 以内即交战；金星参战不论南北都胜，其余偏北（黄纬大）者胜；"
+                 "日、月、罗、计不参战。败者照「受损」读，同燃烧（大运证据表第 5 项已列）。")
+    gy = chart.get('graha_yuddha', [])
+    for w in gy:
+        a, b = w['pair']
+        lines.append(f"- {a} × {b} 相距 {w['separation']}°（黄纬 {a} {w['latitude'][a]}° / {b} {w['latitude'][b]}°）："
+                     f"{w['winner']} 胜（{w['basis']}），{w['loser']} 败")
+    if not gy:
+        lines.append("- 无交战（火、水、木、金、土两两相距都在 1° 以上）")
+    lines.append("")
+
     # 结构格局预扫（全格局：VRY/关系类/落宫/Mahapurusha，calc 核验，禁自推结构/越宫）
     yp = chart.get('yoga_prescan', {})
     if yp:
@@ -657,6 +670,21 @@ def format_structured_data(chart, transit_data, meta, user_info):
             if _d > 17:
                 comb_ok = '❌'; break
 
+    # 行星战争：独立重算火水木金土两两角距，<1° 的对必须恰好入列；胜者照 BPHS 79.9 复核
+    _war = chart.get('graha_yuddha', [])
+    _pool = ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
+    _pairs = set()
+    for _i, _a in enumerate(_pool):
+        for _b in _pool[_i + 1:]:
+            if _a in P and _b in P:
+                _d = abs(P[_a]['longitude'] - P[_b]['longitude']) % 360
+                if min(_d, 360 - _d) < 1.0:
+                    _pairs.add((_a, _b))
+    war_ok = '✅' if ({tuple(w['pair']) for w in _war} == _pairs and all(
+        w['winner'] == ('Venus' if 'Venus' in w['pair'] else max(w['pair'], key=lambda n: w['latitude'][n]))
+        for w in _war)) else '❌'
+    war_str = ', '.join(f"{w['pair'][0]}×{w['pair'][1]} {w['winner']}胜" for w in _war) or '无'
+
     ay = chart.get('ayanamsa')
     aya_ok = '✅' if isinstance(ay, (int, float)) and 22.0 <= ay <= 25.0 else '❌'
 
@@ -708,6 +736,7 @@ def format_structured_data(chart, transit_data, meta, user_info):
     lines.append(f" 5. Ra-Ke差180°      {ra_ke_ok}")
     lines.append(f" 6. 逆行标记完整      {retro_ok}")
     lines.append(f" 6b. 燃烧检测        {comb_ok} [{comb_str}]")
+    lines.append(f" 6c. 行星战争检测    {war_ok} [{war_str}]")
     lines.append(f" 7. Ayanamsa一致     {aya_ok} True Chitra {ay:.4f}°" if isinstance(ay, (int, float))
                  else f" 7. Ayanamsa一致     {aya_ok} True Chitra")
     lines.append(f" 7c. 盈月/亏月       {phase_str}")
