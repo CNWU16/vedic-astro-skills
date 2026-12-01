@@ -461,7 +461,7 @@ def calculate_shadbala_fixed(year, month, day, hour, minute, lat, lon, tz_offset
         sthana[i] + kaala[i] + dig[i] + cheshta[i] + naisargika[i] + drik_b[i]
         for i in range(7)
     ]
-    # ========== ISHTA PHALA / KASHTA PHALA (BPHS standard) ==========
+    # ========== ISHTA PHALA / KASHTA PHALA（开方式照 B.V. Raman《Graha and Bhava Balas》；BPHS 28.6 原式由 Rasmi 算、两数合 60，与此不同；数值不变）==========
     # Ishta = sqrt(Uchcha_Bala * Cheshta_Bala)
     # Kashta = sqrt((60 - Uchcha_Bala) * (60 - Cheshta_Bala))
     # For Sun: cheshta = ayana_bala / 2 (ayana already ×2 for Sun in BPHS, undo for Ishta)
