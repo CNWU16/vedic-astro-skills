@@ -277,7 +277,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.4"
+ENGINE_VERSION = "v1.2.5"
 
 
 def ayanamsa_value(jd):
@@ -1524,7 +1524,8 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
 
     # 12. Shadbala (PyJHora + 9 bug fixes — no fallback)
     shadbala_data = _shadbala_pyjhora(
-        year, month, day, hour, minute, lat, lon, _tz_offset, second=second
+        year, month, day, hour, minute, lat, lon, _tz_offset, second=second,
+        wars=graha_yuddha,   # 战争力胜负与 graha_yuddha 同一来源（BPHS 79.9）
     )
     neecha_bhanga = calc_neecha_bhanga(planets, dignity_data, graha_drishti, combustion, shadbala_data)  # 落陷解除逐式证据（禁手推）
 

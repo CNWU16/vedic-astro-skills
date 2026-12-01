@@ -14,7 +14,8 @@ shadbala_pyjhora.py v4 - 逐项修正版
 """
 
 
-def calculate_shadbala_fixed(year, month, day, hour, minute, lat, lon, tz_offset, second=0):
+def calculate_shadbala_fixed(year, month, day, hour, minute, lat, lon, tz_offset, second=0, *, wars):
+    """wars：engine calc_graha_yuddha 的结果（交战对与胜负的唯一来源），Yuddha Bala 只照它算数值。"""
     import sys
     import os
     import datetime
@@ -286,41 +287,28 @@ def calculate_shadbala_fixed(year, month, day, hour, minute, lat, lon, tz_offset
         ayana[_p] = round((24.0 + fixed_decl[_p]) * 1.25, 2)
         if _p == const.SUN_ID:
             ayana[_p] *= 2
-    # FIX: Yuddha Bala - PyJHora doesn't check separation < 1°
-    # It finds ANY closest pair and declares war, even at 16° separation
-    # Rewrite with proper distance threshold
-    pp_yuddha = drik.dhasavarga(jd, place, divisional_chart_factor=1)
+    # Yuddha Bala（BPHS 27.20：两星之差加给胜者、从败者扣除）。
+    # 交战对与胜负读 engine calc_graha_yuddha（BPHS 79.9：金星不论南北都胜，其余偏北者胜），这里只算数值，每对交战都算。
+    # v1.2.5 前这里自找"相距最近的一对"、胜者按行星序号（火<水<木<金<土）——重写 PyJHora 1° 门槛时的副作用
+    # （PyJHora 原版是经度小者胜），与 graha_yuddha 打架。数值公式（前六项力之差 ÷ 星盘直径差）沿用 PyJHora 不动。
     yuddha = [0.0] * 7
-    # Only Mars-Saturn (indices 2-6) can have planetary war (not Sun/Moon)
-    mars_to_sat = list(range(2, 7))
-    min_sep = 999; war_pair = None
-    for idx_a in range(len(mars_to_sat)):
-        pa = mars_to_sat[idx_a]
-        la = pp_yuddha[pa][1][0]*30 + pp_yuddha[pa][1][1]
-        for idx_b in range(idx_a+1, len(mars_to_sat)):
-            pb2 = mars_to_sat[idx_b]
-            lb = pp_yuddha[pb2][1][0]*30 + pp_yuddha[pb2][1][1]
-            sep = abs(la - lb) % 360
-            if sep > 180: sep = 360 - sep
-            if sep < min_sep:
-                min_sep = sep; war_pair = (pa, pb2)
-    # Only trigger war if separation < 1 degree
-    if min_sep < 1.0 and war_pair:
-        p_a, p_b = war_pair
-        # Compute bala difference for yuddha
+    if wars:
+        _ids = {'Mars': const.MARS_ID, 'Mercury': const.MERCURY_ID, 'Jupiter': const.JUPITER_ID,
+                'Venus': const.VENUS_ID, 'Saturn': const.SATURN_ID}
         sb_y = strength._sthana_bala(jd, place)
         dgb_y = strength._dig_bala(jd, place)
         nb_y = strength._nathonnath_bala(jd, place)
         pb_y = strength._paksha_bala(jd, place)
         tb_y = strength._tribhaga_bala(jd, place)
         hb_y = strength._hora_bala(jd, place)
-        bala_a = sb_y[p_a]+dgb_y[p_a]+nb_y[p_a]+pb_y[p_a]+tb_y[p_a]+hb_y[p_a]
-        bala_b = sb_y[p_b]+dgb_y[p_b]+nb_y[p_b]+pb_y[p_b]+tb_y[p_b]+hb_y[p_b]
-        b_diff = abs(bala_a - bala_b)
-        dia_diff = abs(const.planets_disc_diameters[p_a]-const.planets_disc_diameters[p_b])
-        if dia_diff > 0:
-            y_bala = round(b_diff / dia_diff, 2)
-            yuddha[p_a] = y_bala; yuddha[p_b] = -y_bala
+        for w in wars:
+            p_w, p_l = _ids[w['winner']], _ids[w['loser']]
+            bala_w = sb_y[p_w]+dgb_y[p_w]+nb_y[p_w]+pb_y[p_w]+tb_y[p_w]+hb_y[p_w]
+            bala_l = sb_y[p_l]+dgb_y[p_l]+nb_y[p_l]+pb_y[p_l]+tb_y[p_l]+hb_y[p_l]
+            dia_diff = abs(const.planets_disc_diameters[p_w] - const.planets_disc_diameters[p_l])
+            if dia_diff > 0:
+                y_bala = round(abs(bala_w - bala_l) / dia_diff, 2)
+                yuddha[p_w] += y_bala; yuddha[p_l] -= y_bala
 
     # FIX: Hora Bala - 重建
     # JHora 使用 WeekdayDefinitionKaala=1 (日出制星期)

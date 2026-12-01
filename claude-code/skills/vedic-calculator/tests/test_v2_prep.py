@@ -165,6 +165,8 @@ def test_graha_yuddha_bphs799():
         loser = gy[0]["loser"]
         f5 = next(x["facts"] for x in c["dasha_evidence"][loser] if x["item"] == "受损")
         assert any(f.startswith(f"行星战争败于 {win}") for f in f5), f5
+        if loser == "Mercury":   # 六力战争力胜负同源（v1.2.5）：旧序号规则给水星加分，金星 98.5%；照 BPHS 79.9 金星胜 → 过 100%
+            assert c["shadbala"]["Venus"]["strength_pct"] > 100, c["shadbala"]["Venus"]
         md = formatter.format_structured_data(c, None, {"dob": "", "time": "", "place": "", "lat": 0, "lon": 0}, {})
         assert "### 行星战争（Graha Yuddha" in md and f"6c. 行星战争检测    ✅ [{pair[0]}×{pair[1]} {win}胜]" in md
     c = _chart(1990, 8, 15, 10, 30, 39.9042, 116.4074, "Asia/Shanghai")

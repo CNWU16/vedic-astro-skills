@@ -8,6 +8,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### calculator engine v1.2.5：六力战争力胜负与 graha_yuddha 同源
+
+- 六力 Yuddha Bala（BPHS 27.20：两星之差加给胜者、从败者扣除）原先自找"相距最近的一对"、胜者按行星序号（火<水<木<金<土）——这是当初重写 PyJHora 1° 门槛时的副作用（PyJHora 原版是经度小者胜），与 v1.2.4 的 `graha_yuddha` 打架。改为交战对与胜负直接读 `graha_yuddha`（BPHS 79.9），每对交战都算；数值公式沿用 PyJHora 不动。
+- 24 盘：capetown_1990、newyork_dst_2026 胜者本来一致，不变；tromso_polar_1980 木星 113.7%→111.8%、土星 119.0%→121.6%，档位不变；moscow_1991 金星 98.5%→110.2%（弱→中），水星 137.9%→128.7%，金星的 PD 15.7 成坏随之重算（v1.2.5 基线）。
+- 桌面 JHora 金标准盘中唯一一张交战盘（水星×金星 0.185°）：改后两星六力误差都缩小，两星之差 2.25 rupa，桌面 2.13（改前 2.63）。
+- lint 加六力同源两落点族（已反证）。
+
 ### p1_p12 盘点（两仓共用，逐句对原典）；calculator engine v1.2.4
 
 - 行星战争：胜负照 BPHS 79.9——火、水、木、金、土两两相距 <1° 即交战，金星参战不论南北都胜，其余偏北（黄纬大）者胜。原"经度小者胜"只见于 Santhanam 注转述的"通常教法"，他本人照 Rajan 的黄纬法。engine v1.2.4 新增 `graha_yuddha` 字段、structured_data「行星战争」节与校验 6c；败者照受损读，同燃烧，进大运证据表「受损」项。24 盘 4 盘有交战，3 盘（capetown_1990、moscow_1991、tromso_polar_1980）胜者与旧规则相反；engine 只加不删，其余字段不变（v1.2.4 基线）。reader 校验 6c 与信号预扫改读表。
