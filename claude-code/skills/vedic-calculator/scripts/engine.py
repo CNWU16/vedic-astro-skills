@@ -277,7 +277,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.6"
+ENGINE_VERSION = "v1.2.7"
 
 
 def ayanamsa_value(jd):
@@ -1490,6 +1490,17 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         varga_internal[dv] = {'lagna_sign': SIGNS[v_lag], 'lagna_lord': SIGN_LORDS[v_lag],
                               'house_lords': v_lords, 'dignity': v_dig}
 
+    # 6d. 节点分盘定位星（v1.2.7）：P7.4.1 第 3 步要在分盘里读节点落座及其分盘定位星；节点无尊贵度（P7.4），只给座主。
+    #     新增字段，不改 d9_dignity／varga_internal（两者只含七曜）。
+    node_dispositors = {}
+    for dv in ['D9', 'D10', 'D4', 'D5']:
+        ch = divisional_charts.get(dv) if divisional_charts else None
+        if not ch or 'error' in ch:
+            continue
+        nd = {n: SIGN_LORDS[ch[n]['sign_idx']] for n in ('Rahu', 'Ketu') if ch.get(n)}
+        if nd:
+            node_dispositors[dv] = nd
+
     # 7. Combustion check
     sun_lon = planets['Sun']['longitude']
     combustion = {}
@@ -1605,6 +1616,7 @@ def calculate_full_chart(year, month, day, hour, minute, lat, lon,
         'dignity': dignity_data,
         'd9_dignity': d9_dignity,
         'varga_internal': varga_internal,
+        'node_dispositors': node_dispositors,
         'lagna_contrast': lagna_contrast,
         'mercury_nature': mercury_nature,
         'combustion': combustion,

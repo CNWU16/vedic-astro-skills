@@ -185,9 +185,25 @@ def test_pd157_third_place_is_7th():
     assert 2 not in hs                                           # 从 2 宫数土星落第 12 宫：不坏
 
 
+def test_node_dispositors_v127():
+    """节点分盘定位星（v1.2.7）：P7.4.1 第 3 步分盘读节点的分盘定位星；节点无尊贵度，D9 表尊贵列留「—」。"""
+    c = _chart(1990, 8, 15, 10, 30, 39.9042, 116.4074, "Asia/Shanghai")
+    nd = c["node_dispositors"]
+    assert set(nd) == {"D9", "D10", "D4", "D5"}
+    for dv, v in nd.items():
+        for n in ("Rahu", "Ketu"):
+            assert v[n] == engine.SIGN_LORDS[c["divisional_charts"][dv][n]["sign_idx"]]
+    assert "Rahu" not in c["d9_dignity"] and all("Rahu" not in c["varga_internal"][dv]["dignity"] for dv in nd)
+    md = formatter.format_structured_data(c, None, {"dob": "", "time": "", "place": "", "lat": 0, "lon": 0}, {})
+    r9 = c["d9"]["Rahu"][0]
+    assert f"| Rahu | {r9} |" in md and f"| — | {nd['D9']['Rahu']} |" in md
+    assert f"Rahu=—/座主{nd['D10']['Rahu']} Ketu=—/座主{nd['D10']['Ketu']}" in md
+
+
 TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs, test_named_examples_precede_34_15,
          test_chart_fields_old_fields_removed, test_house_evidence_lagna_lord_pd1510, test_ad_from_md,
-         test_structured_data_section, test_graha_yuddha_bphs799, test_pd157_third_place_is_7th]
+         test_structured_data_section, test_graha_yuddha_bphs799, test_pd157_third_place_is_7th,
+         test_node_dispositors_v127]
 
 if __name__ == "__main__":
     failed = 0

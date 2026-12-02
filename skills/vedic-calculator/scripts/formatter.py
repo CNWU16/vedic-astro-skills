@@ -514,9 +514,9 @@ def format_structured_data(chart, transit_data, meta, user_info):
         varg = '是' if chart['vargottama'].get(name, False) else '否'
         dd = d9dig.get(name, {})
         dlab = D9_DIG_LABEL.get(dd.get('dignity'), '—')
-        disp = dd.get('dispositor', '—')
+        disp = dd.get('dispositor') or chart.get('node_dispositors', {}).get('D9', {}).get(name, '—')
         lines.append(f"| {name} | {sign} | {d9_house} | {varg} | {dlab} | {disp} |")
-    lines.append("> D9尊贵/定位星为 calculator 查表确定值，读盘直接引用，禁止自行判读入旺/落陷。")
+    lines.append("> D9尊贵/定位星为 calculator 查表确定值，读盘直接引用，禁止自行判读入旺/落陷；节点无尊贵度（P7.4），只列定位星。")
     lines.append("")
 
     # Pushkara（落陷补丁维度：落入者受滋养保护，受损行星有恢复缓冲）
@@ -578,6 +578,8 @@ def format_structured_data(chart, transit_data, meta, user_info):
             hl = v['house_lords']; dg = v['dignity']
             lords_str = " ".join(f"{dv}-L{h}={hl[h]['lord']}@H{hl[h]['lord_house']}" for h in range(1, 13))
             dig_str = " ".join(f"{n}={DIG.get(dg[n]['dignity'],'?')}/座主{dg[n]['dispositor']}" for n in GRAHA if n in dg)
+            nd = chart.get('node_dispositors', {}).get(dv, {})
+            dig_str += ''.join(f" {n}=—/座主{nd[n]}" for n in ('Rahu', 'Ketu') if n in nd)
             lines.append(f"**{dv}** Lagna={v['lagna_sign']}（{dv}-Lagna主={v['lagna_lord']}）")
             lines.append(f"  宫主(线A): {lords_str}")
             lines.append(f"  分盘尊贵: {dig_str}")

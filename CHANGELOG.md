@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### 产品 T-185 第二轮：节点进 STEP 0（12-02，两仓共用；engine v1.2.7）
+
+- 节点在 D9 STEP 0 矩阵里怎么进，原文没写：p1_p12「起点继承矩阵补充档」加节点一条（执行口径）。依据 P7.4 节点无尊贵度、P7.4.1 第 3 步分盘读节点的分盘定位星：D1 起点读 D1 定位星；D9 档读 D9 定位星的 D9 尊贵，旺/庙→D9强，陷/敌→D9弱，友/中→第三档；节点 Vargottama 不按「同入庙」升档（只说明 D1、D9 同一颗定位星）；STEP 3a 定位星审计对节点不另记。core SKILL STEP 0、3a 各加一行指针。24 盘 48 个节点：弱 18、中 22、强 8。
+- engine v1.2.7 新增字段 node_dispositors（节点在 D9/D10/D4/D5 的定位星），已有字段不改。structured_data「D9 Navamsha」表节点行填 D9定位星（D9尊贵仍「—」）；D9/D10/D4/D5「分盘尊贵」行补 `Rahu=—/座主X Ketu=—/座主Y`。data_contract 两行同改（契约有变）。测试加一条（已反证）。
+- lint 加族 9 个（已反证）。
+
 ### 产品接 v2 复核回执（12-02，两仓共用；engine v1.2.6）
 
 - PD 15.7 损坏条件第三处照原颂改为「弱星落该宫起 6、8、7」：梵文 bhāva-ari-aṣṭama-kāma-gāḥ（kāma 是 7 宫名），1937、1950 两版 Sastri 英译同。v1.2.5 前当 OCR 错按 6/8/12 读。24 盘「损坏」总格数不变（252），每颗弱星损坏的宫从它所在宫的下一宫换到对面那宫：20/24 盘、30/168 个星行有变。engine v1.2.6，structured_data 说明行同改，测试加一条（已反证）。
