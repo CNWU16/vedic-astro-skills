@@ -277,7 +277,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.7"
+ENGINE_VERSION = "v1.2.8"
 
 
 def ayanamsa_value(jd):
@@ -609,7 +609,7 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
       7.3                逆行、落吉位（非 6/8/12 宫）、不燃烧
     "旺主"注 3 另读为"在落陷之座入旺的星"，按另读再算一遍记 alt，不择一。
     缓冲项（旧 P7 六条里不属落陷解除的几条，只列不计）：本星在 Lagna 起角宫、受木金水与盈月照、旺主在 Lagna 起三方宫、
-      落座主旺庙友且六力≥100%、与旺主同宫（出处待核）。
+      落座主旺庙友且六力≥100%、与旺主同宫。
       其中「受吉星照」在宫位层有出处（BPHS 11.14–16、PD 15.1/15.5，见 calc_house_evidence 的救应），护的是宫、
       不解除落陷，落陷解除档位照旧不计它。
     档位：落陷 / 落陷有缓冲（无解除式、有缓冲）/ 落陷解除（≥1 式）/ 落陷解除·多重（≥2 式）；
@@ -683,7 +683,7 @@ def calc_neecha_bhanga(planets, dignity, graha_drishti, combustion, shadbala):
                 and pct is not None and pct >= 100:
             cushions.append(f"落座主 {disp} {dd.get('compound')}、六力 {round(pct)}%")
         if exl != name and planets[exl]['house'] == h:
-            cushions.append(f'与旺主 {exl} 同宫（出处待核）')
+            cushions.append(f'与旺主 {exl} 同宫')
 
         main = forms(exl)
         rec = {'dispositor': disp, 'exaltation_lord': exl, 'exalted_here': exalted_here,
