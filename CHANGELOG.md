@@ -8,6 +8,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### 落陷缓冲项「与旺主同宫」去掉出处待核（12-02，两仓共用；engine v1.2.8）
+
+- 10-30 时怀疑出自 BPHS，手上没有译本，先降为缓冲项（只叙述不计数）并挂「出处待核」。12-02 核过本地七部译本（BPHS Santhanam、Phaladeepika 1937、Jataka Parijata 两卷、Uttara Kalamrita、Raman《How to Judge a Horoscope》两卷）都没有这一条，与其他缓冲项同列，去掉待核。
+- p1_p12 P7、engine 注释与缓冲项输出同改；档位、计数、大运证据表不变，24 盘基线只有版本号变化。
+
 ### 产品 T-185 第二轮：节点进 STEP 0（12-02，两仓共用；engine v1.2.7）
 
 - 节点在 D9 STEP 0 矩阵里怎么进，原文没写：p1_p12「起点继承矩阵补充档」加节点一条（执行口径）。依据 P7.4 节点无尊贵度、P7.4.1 第 3 步分盘读节点的分盘定位星：D1 起点读 D1 定位星；D9 档读 D9 定位星的 D9 尊贵，旺/庙→D9强，陷/敌→D9弱，友/中→第三档；节点 Vargottama 不按「同入庙」升档（只说明 D1、D9 同一颗定位星）；STEP 3a 定位星审计对节点不另记。core SKILL STEP 0、3a 各加一行指针。24 盘 48 个节点：弱 18、中 22、强 8。
