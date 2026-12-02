@@ -52,8 +52,8 @@ description: "Analyze career direction, strengths, role fit, work patterns, and 
 
 - 数据表里可以用编号和专业术语（L10、Shadbala、SAV等），那是参考表
 - 解读段落里可以提术语，但**必须当场解释**：
-  ✅ "你的8宫（管危机和深度的宫位）SAV=38（溢出档）——你对人性黑暗面的感知力很强"
-  ❌ "8宫SAV=38，P4掌宫SAV溢出，L8落陷"
+  ✅ "你的10宫（管事业的宫位）SAV=38（溢出档）——事业这件事底子厚、有支撑"
+  ❌ "10宫SAV=38，P4掌宫SAV溢出，L10落陷"
 - 连续两句话都在堆数字而不解释 → 禁止
 - "该行星""此配置""上述参数""综上所述""值得注意的是" → 禁止，这是论文不是聊天
 
@@ -65,8 +65,8 @@ description: "Analyze career direction, strengths, role fit, work patterns, and 
    
 2. **禁止"苦难叙事法"**：
    ❌ "你经历过抑郁，所以你理解人的痛苦，适合做心理咨询"
-   ✅ "你的8宫SAV=38+Mercury-Mars合相+D9 10宫Sun+Venus→
-      数据指向'深度分析+沟通传播'方向，具体可以是研究、教育、金融分析、内容创作等"
+   ✅ "你的10宫主Mercury与Mars合相+D9 10宫Sun+Venus→
+      数据指向'分析+沟通传播'方向，具体可以是研究、教育、金融分析、内容创作等"
    
 3. **不同用户同样数据→同样结论**：
    如果两个人的盘有相同的L10/格局/D10配置，

@@ -173,9 +173,21 @@ def test_graha_yuddha_bphs799():
     assert c["graha_yuddha"] == []
 
 
+def test_pd157_third_place_is_7th():
+    """PD 15.7 原颂 bhāva-ari-aṣṭama-kāma-gāḥ：弱星落该宫起 6、8、7 宫坏该宫（v1.2.6 起；此前误按 6/8/12）。"""
+    rest = {p: 3 for p in P7}
+    pl = _fake(0, {**rest, "Saturn": 1})                       # 白羊上升，土星（10、11 宫主）坐 1 宫
+    sb = {p: {"strength_pct": 80.0} for p in P7}
+    rel = {p: {"friend": [], "enemy": []} for p in P7}
+    hs = engine.calc_pd157(pl, engine.calc_house_lords(0), sb, set(), rel)["Saturn"]["houses"]
+    for h, pos in ((8, 6), (7, 7), (6, 8)):                     # 从 h 宫数，土星落第 pos 宫
+        assert hs[h]["effect"] == "destroy" and f"弱星落该宫起第 {pos} 宫" in hs[h]["reasons"]
+    assert 2 not in hs                                           # 从 2 宫数土星落第 12 宫：不坏
+
+
 TESTS = [test_bphs34_table, test_functional_nature_weight_and_pair, test_raja_bphs, test_named_examples_precede_34_15,
          test_chart_fields_old_fields_removed, test_house_evidence_lagna_lord_pd1510, test_ad_from_md,
-         test_structured_data_section, test_graha_yuddha_bphs799]
+         test_structured_data_section, test_graha_yuddha_bphs799, test_pd157_third_place_is_7th]
 
 if __name__ == "__main__":
     failed = 0

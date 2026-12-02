@@ -277,7 +277,7 @@ def to_jd(year, month, day, hour, minute, tz_str, second=0):
 PLANET_FLAGS = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
                 | swe.FLG_TRUEPOS | swe.FLG_NONUT | swe.FLG_NOGDEFL)
 
-ENGINE_VERSION = "v1.2.5"
+ENGINE_VERSION = "v1.2.6"
 
 
 def ayanamsa_value(jd):
@@ -928,7 +928,8 @@ def calc_house_evidence(planets, house_lords, graha_drishti, benefics):
 
 def calc_pd157(planets, house_lords, shadbala, benefics, natural_rel):
     """PD 15.7：看某一宫时，大运星是成就还是损坏这一宫。七曜 × 12 宫，位置一律从该宫数。
-      坏  从该宫起的 8 宫主；从该宫起落 6/8/12 的弱星（六力 <100%；第三处 Sastri 本印作 7，视为 OCR 错，按 6/8/12 读）
+      坏  从该宫起的 8 宫主；从该宫起落 6、8、7 的弱星（六力 <100%；原颂 bhāva-ari-aṣṭama-kāma-gāḥ＝6、8、7，
+          1937、1950 两版 Sastri 英译同；v1.2.6 起照读，v1.2.5 前误作 OCR 错按 6/8/12 读）
       成  都要有力（六力 ≥100%）：从该宫起落 3/6/11 的凶星；从该宫起落角宫或三方宫的吉星；该宫宫主的友星（自然友，以宫主视之）
     第 22 德雷卡纳主未算；Rahu/Ketu 不产出（节点读定位星，P7.4.1）。
     返回 {planet: {'strength_pct', 'houses': {h: {'effect': 'success'|'destroy'|'both', 'reasons': [...]}}}}，无成无坏的宫不列。"""
@@ -944,7 +945,7 @@ def calc_pd157(planets, house_lords, shadbala, benefics, natural_rel):
             bad, good = [], []
             if house_lords[((h - 1 + 7) % 12) + 1]['lord'] == p:
                 bad.append('该宫起 8 宫主')
-            if not strong and pos in (6, 8, 12):
+            if not strong and pos in (6, 7, 8):
                 bad.append(f'弱星落该宫起第 {pos} 宫')
             if strong:
                 if p not in benefics and pos in (3, 6, 11):
@@ -997,7 +998,8 @@ def calc_dasha_evidence(planets, functional_nature, house_evidence, pd157, benef
                         dignity, shadbala, vargottama, digbala, combustion, neecha_bhanga,
                         graha_drishti, mutual_drishti, raja_bphs, graha_yuddha):
     """大运证据表（框架 v2 第四节，取代五档）：每颗星七项——起点、落宫、先天、强弱、受损、救应、结合。
-    只汇总上面各项已算出的事实，不下总评、不打 🟢🔴；模型照宫义把每项落成某领域的「得」或「失」，两面都写。
+    只汇总上面各项已算出的事实，不下总评、不打 🟢🔴；模型照 house_framework「大运：两面并陈」写法，把起点、落宫、
+    受损、救应、结合照宫义落成某领域的「得」或「失」，第 3、4 项不单独成条（先天只说过程顺还是硬、强弱只说两面各有多大），两面都写。
     节点起点读定位星（P7.4.1）；行星战争读 graha_yuddha（BPHS 79.9）。返回 {planet: [{'item', 'facts': [...]}, ...]}（固定七项、顺序固定）。"""
     ALL9 = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
     moon_h = planets['Moon']['house']

@@ -439,7 +439,7 @@ def format_structured_data(chart, transit_data, meta, user_info):
         pd = chart.get('pd157')
         if pd:
             lines.append("#### 大运星成坏各宫（PD 15.7，位置从该宫数）")
-            lines.append("> 坏：该宫起 8 宫主；弱星（六力 <100%）落该宫起 6/8/12（OCR 待核）。"
+            lines.append("> 坏：该宫起 8 宫主；弱星（六力 <100%）落该宫起第 6、7、8 宫（原颂 ari、aṣṭama、kāma）。"
                          "成（六力 ≥100%）：凶星落该宫起 3/6/11；吉星落该宫起角宫或三方宫；该宫宫主的友星。")
             lines.append("| 行星 | 六力 | 成就 | 损坏 | 既成又坏 |")
             lines.append("|------|------|------|------|------|")
@@ -451,7 +451,8 @@ def format_structured_data(chart, transit_data, meta, user_info):
         de = chart.get('dasha_evidence')
         if de:
             lines.append("#### 大运证据表（七项固定）")
-            lines.append("> 每项照宫义落成某领域的「得」或「失」，同一领域两样都有就两样都写；不下总评、不打档位。节点起点读定位星。")
+            lines.append("> 起点、落宫、受损、救应、结合照宫义落成某领域的「得」或「失」（受损只记失，救应记在得一侧）；"
+                         "先天只说过程顺还是硬、强弱只说两面各有多大，不单独成条。同一领域两样都有就两样都写；不下总评、不打档位。节点起点读定位星。")
             lines.append("| 星 | 起点 | 落宫 | 先天 | 强弱 | 受损 | 救应 | 结合 |")
             lines.append("|----|------|------|------|------|------|------|------|")
             for name, rows in de.items():
