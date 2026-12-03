@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""judge_prashna_standard.py — 即时盘标准层判定（读取象单，出成事账、内部档、能力层、行动链、限定语）
+"""judge_prashna_standard.py — 即时盘标准层证据单（读取象单，出成事账、星况、能力层、行动链、限定语）
 
-模型取象、脚本计数（2026-10-29 重建）：模型按 question-decomposition.md 写取象单 prashna_plan.json，
-本脚本读盘面事实与取象单，写 prashna_verdict.json 与 prashna_verdict.md（判读单核对区直接引用）。
+分工（2026-10-29 重建；2026-12-04 判档改由模型权衡）：模型按 question-decomposition.md 写取象单 prashna_plan.json；
+本脚本读盘面事实与取象单，把每条规则读出来、把能算的都算好，写 prashna_evidence.json 与 prashna_evidence.md；
+模型再按 judgment-rubric.md §2 权衡定档，写 prashna_verdict.md，然后写判读单。证据单不出档、不给分数。
 规则只在 prashna_rules.py 实现一份；本脚本不读问题原文，不读其他 prashna 目录。
 
-档只按所给的提问时刻与地点定（产品取消息到达服务器的时刻）。另在前后各取一盘（只给城市名 ±60 秒，
+证据只按所给的提问时刻与地点算（产品取消息到达服务器的时刻）。另在前后各取一盘（只给城市名 ±60 秒，
 精确经纬度 ±30 秒），本题账本随之改变的只在核对区"输入提示"记一行，不改档，不进给用户看的部分。
 
 用法:
@@ -32,6 +33,7 @@ from prashna_rules import DIRECTION_TEXT, Plan, judge  # noqa: E402
 from prashna_time import SIGNS, calculate_prashna_chart, format_wall_time, parse_local_datetime, shift_seconds  # noqa: E402
 
 WINDOW = {"city": 60, "exact": 30}
+REFERENCE = ("sum", "tier", "strength", "branches")  # 对照档（prashna_rules._tier），不进证据单
 
 
 def charts(dt, lat, lon, tz, location, arudha=None):
@@ -43,9 +45,43 @@ def charts(dt, lat, lon, tz, location, arudha=None):
     return base, variants
 
 
+def evidence(v):
+    """证据单 json：去掉对照档与每条的分数（模型判档不看条数，rubric §2.2）。"""
+    out = {k: x for k, x in v.items() if k not in REFERENCE}
+    out["ledger"] = [{k: x for k, x in e.items() if k != "score"} for e in v["ledger"]]
+    out["sensitive"] = [{k: x for k, x in s.items() if k != "tier"} for s in v["sensitive"]]
+    out["hard"] = hard_rules(v)
+    return out
+
+
+def hard_rules(v):
+    """硬规则（rubric §2.2 第 1 步）：成立时档已定，模型照写，其余条目只讲怎么不成、卡在哪。"""
+    if v["matter"] == "描述":
+        return []
+    out = []
+    if v["ability"]["verdict"] == "严重受损":
+        out.append("能力否决（M-XIV.39）：判偏不成·能力不足")
+    if v["strength"] == "盘面未给方向":
+        out.append("账本没有任何有方向或混合的条目：判持平·盘面未给方向")
+    if v["condition_failed"]:
+        out.append(f"必要条件 {'、'.join(v['condition_failed'])} 不成立：答“按这个条件不能”，不给时间（档照常判）")
+    return out
+
+
+def star_lines(v):
+    L = ["**星况**（强＝入旺、本座、天然友座，弱＝落陷，M-XIV.39–40 Raman 注；燃烧、逆行是折损。怎样影响分量按 `house-meanings.md` "
+         "第 7 节第 3 问读：吉标签星打折则助力减轻，凶标签星的压力不因它弱而变轻）：\n",
+         "| 行星 | 落宫（星座） | 所管宫 | D1 尊贵度 | 强弱 | 燃烧／逆行 |", "|---|---|---|---|---|---|"]
+    for s in v["stars"]:
+        cr = "、".join(x for x, on in (("燃烧", s["combust"]), ("逆行", s["retro"])) if on) or "—"
+        L.append(f"| {s['planet']} | {s['house']}（{s['sign']}） | {'、'.join(map(str, s['rules'])) or '—'} | {s['dignity']} | "
+                 f"{s['strength']}{'（' + s['why'] + '）' if s['why'] else ''} | {cr} |")
+    return L + [""]
+
+
 def render(v, plan, dt):
-    """核对区引用的 markdown：取象、账本、内部档、能力层、限定语、行动链、输入提示。"""
-    L = ["## 判定（judge_prashna_standard.py）\n", f"提问时刻 {format_wall_time(dt)}；事项 {v['matter']}，"
+    """核对区引用的 markdown：取象、成事账、硬规则、能力层、星况、限定语、行动链、输入提示、时间副层。不出档、不给分数。"""
+    L = ["## 证据单（judge_prashna_standard.py）\n", f"提问时刻 {format_wall_time(dt)}；事项 {v['matter']}，"
          f"事项宫 {v['matter_house']}，支持级 {v['level']}。"
          + (f"第 1 宫取 Arudha {v['arudha']['sign']}（提问时刻上升 {v['arudha']['udaya']}，rubric §14.1）。" if v.get("arudha") else "")
          + "\n"]
@@ -56,33 +92,33 @@ def render(v, plan, dt):
             for k in plan.keywords) + (f"；所需征象星 {'、'.join(plan.needed_planets)}" if plan.needed_planets else "") + "\n")
     if v["matter"] == "描述":
         return "\n".join(L + render_describe(v))
-    L.append("| rule_id | 支持级 | 适用理由 | 原始证据 | 方向 | 计分 |")
-    L.append("|---|---|---|---|---|---:|")
+    L.append("**成事账**（每条原文见 `standard-layer.md` 核证矩阵；档由模型按 `judgment-rubric.md` §2 权衡，不按条数）：\n")
+    L.append("| rule_id | 支持级 | 适用理由 | 原始证据 | 方向 |")
+    L.append("|---|---|---|---|---|")
     for e in v["ledger"]:
         d = DIRECTION_TEXT[e["direction"]] + (f"；第二读法 {DIRECTION_TEXT[e['alt']]}" if e["alt"] else "")
         extra = "；".join(x for x in (e["note"], e["excluded"]) if x)
         L.append(f"| `{e['rule_id']}` | {e['level']} | {e['reason']} | {e['evidence']}{'（' + extra + '）' if extra else ''} | "
-                 f"{'不入账' if e['excluded'] else d} | {e['score']:+d} |")
-    L.append(f"\n**合计**：{v['sum']:+d}\n")
-    L.append(f"**内部档**：{v['tier']}·{v['strength']}" + (f"（两支：{'／'.join(v['branches'])}）" if v["branches"] else "") + "\n")
+                 f"{'不入账' if e['excluded'].startswith('语境不合') else d} |")
+    hard = hard_rules(v)
+    L.append("\n**硬规则**：" + ("；".join(hard) if hard else "无") + "\n")
     ab = v["ability"]
     L.append(f"**能力层**：指标星 {ab['planet']}（{ab['house']} 宫主），折损项 {'、'.join(ab['factors']) or '无'}，"
              f"救应 {'、'.join(ab['rescue']) or '无'} → {ab['verdict']}"
              + (f"（{ab['note']}）" if ab.get("note") else "")
              + (f"；按需减项：{'；'.join(ab['dropped'])}" if ab["dropped"] else "") + "\n")
+    L += star_lines(v)
     for q in v["qualifiers"]:
         L.append(f"**限定语·{q['name']}**：{q['result']}（{q['basis']}）\n")
     if v["chain"]:
         c = v["chain"]
         L.append(f"**行动链**：行动者 {c['actor']} 宫；① 起意 {'；'.join(c['start']) or '—'}；② 行动 {c['move'] or '—'}；"
                  f"③ 指向你 {'；'.join(c['point']) or '—'}；④ 严重受损 {'、'.join(c['weak']) or '—'} → {c['verdict']}"
-                 "（不进合计）\n")
+                 "（只答会不会动，不进成事权衡）\n")
     if v["sensitive"]:
-        L.append("**输入提示**（不改档）：" + "；".join(f"{s['at']} 时 {'、'.join(s['rules'])} 改变，档为 {s['tier']}"
-                                              for s in v["sensitive"])
+        L.append("**输入提示**（不改档）：" + "；".join(f"{s['at']} 时 {'、'.join(s['rules'])} 改变" for s in v["sensitive"])
                  + "。只记在这里，判读单不提。\n")
-    why = f"（必要条件 {'、'.join(v['condition_failed'])} 不成立，按这个条件不能）" if v["condition_failed"] else ""
-    L.append(f"**时间副层**：{'不运行' + why if v['timing'] == 'none' else '运行，--mode ' + v['timing']}\n")
+    L.append(f"**时间副层**：{'不运行（硬规则或题型不给时间）' if v['timing'] == 'none' else '判偏成、持平时运行，--mode ' + v['timing'] + '；判偏不成不运行'}\n")
     return "\n".join(L)
 
 
@@ -113,7 +149,7 @@ def render_describe(v):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Prashna 标准层判定")
+    ap = argparse.ArgumentParser(description="Prashna 标准层证据单")
     ap.add_argument("--datetime", required=True)
     ap.add_argument("--lat", type=float, required=True)
     ap.add_argument("--lon", type=float, required=True)
@@ -131,14 +167,15 @@ def main():
     v = judge(base, plan, variants=variants)
     if base.get("arudha"):
         v["arudha"] = base["arudha"]
-    (out / "prashna_verdict.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / "prashna_verdict.md").write_text(render(v, plan, dt), encoding="utf-8")
+    (out / "prashna_evidence.json").write_text(json.dumps(evidence(v), ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "prashna_evidence.md").write_text(render(v, plan, dt), encoding="utf-8")
     if v["matter"] == "描述":
-        print(f"[OK] 描述型：不定档，只出事实\n     {out / 'prashna_verdict.md'}")
+        print(f"[OK] 描述型：不定档，只出事实\n     {out / 'prashna_evidence.md'}")
         return
-    print(f"[OK] 判定：{v['tier']}·{v['strength']}（合计 {v['sum']:+d}）"
+    hard = hard_rules(v)
+    print("[OK] 证据单" + (f"；硬规则：{'；'.join(hard)}" if hard else "；无硬规则")
           + (f"；行动链 {v['chain']['verdict']}" if v["chain"] else "")
-          + f"\n     {out / 'prashna_verdict.md'}")
+          + f"\n     {out / 'prashna_evidence.md'}\n     下一步：按 judgment-rubric.md §2 权衡定档，写 {out / 'prashna_verdict.md'}")
 
 
 if __name__ == "__main__":

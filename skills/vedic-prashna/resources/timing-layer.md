@@ -82,7 +82,7 @@
 
 ## 4. 事项宫与模式
 
-`--matter-house` 取判定的事项宫（`prashna_verdict.json` 的 `matter_house`），`--mode` 取它的 `timing` 字段：人的归来、到达题（`matter-rules.md`
+`--matter-house` 取证据单的事项宫（`prashna_evidence.json` 的 `matter_house`），`--mode` 取它的 `timing` 字段：人的归来、到达题（`matter-rules.md`
 的归来、同住归来）为 `return`，以 T1 为主时间；其余为 `general`。
 
 不运行：

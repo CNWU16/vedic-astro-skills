@@ -20,9 +20,10 @@ description: "Cast and interpret a question-time Vedic Prashna chart for one con
 实践兼容性筛选，有条件收入同一系的 *Prasna Marga*。不要把它写成"KN Rao 自创的完整 Prashna 体系"，也不把他的本命 Jaimini、Dasha、分盘或
 SAV 工具迁入提问盘。
 
-**分工**：模型取象，脚本计数。模型拆题、抓关键词、定事项宫与行动者，写成取象单；判定脚本按古法规则计成事账、能力否决、行动链与限定语，
-定出内部三档（偏成／持平／偏不成，只写核对区）；模型照着判定结果和盘面写判读单，讲事情怎么走。偏成或持平时附一个有原典出处的大致时间
-（时间副层）；时间副层不改三档，偏不成不给时间，不承诺精确到某天某时。
+**分工**：模型取象、判档，脚本算证据。模型拆题、抓关键词、定事项宫与行动者，写成取象单；证据脚本把古法规则逐条读出来，算好成事账、
+能力层、星况、行动链与限定语，不出档；模型按古法原文与星的力量权衡，定内部三档（偏成／持平／偏不成，只写核对区），先写判档记录，
+再照它和盘面写判读单，讲这件事自己怎么走。偏成或持平时附一个有原典出处的大致时间（时间副层）；时间副层不改三档，偏不成不给时间，
+不承诺精确到某天某时。
 
 设计原则：让古老的提问盘适合现代人用，而不是逐字照搬古籍。规则必须有本土典籍出处（`standard-layer.md` §1）；拆题是主流程，古法给出处，
 不单独否决；数法、问法分流、输出形态属执行口径，在资源文件里明写。
@@ -36,7 +37,7 @@ SAV 工具迁入提问盘。
 1. `resources/question-decomposition.md`：拆题、三型、子问题出口、转宫、抓关键词、取象单格式、澄清与门控；
 2. `resources/house-meanings.md`：宫义、星义、星座性质、行动者与关键词库、按问题读、连接口径、限定语检验；
 3. `resources/matter-rules.md`：事项登记（事项宫与本事古法）、查表题、不判；
-4. `resources/judgment-rubric.md`：判定脚本怎么定档，怎样读判定结果；
+4. `resources/judgment-rubric.md`：证据脚本怎样读规则，模型怎样权衡定档；
 5. `resources/judgment-writing.md`：判读单怎么写；
 6. `resources/moon-policy.md`：Moon 的使用边界。
 
@@ -51,11 +52,12 @@ SAV 工具迁入提问盘。
 2. 默认输出必须由 `scripts/format_prashna_standard.py` 生成；禁止调用共享本命 `formatter.py` 后再删段。
 3. 不修改 core/love/career/synastry/rectifier 等其他 skill。
 4. 标准产物只写入 `prashna_<yyyymmdd_HHMMSS>_<label>/`（同名目录已有盘时 builder 另开 `_2`、`_3`……，不覆盖旧盘；后续产物写进 builder
-   实际打印的那个目录）：`structured_prashna.md`、`prashna_plan.json`、`prashna_verdict.json`、`prashna_verdict.md`、`prashna_judgment_<label>.md`；
+   实际打印的那个目录）：`structured_prashna.md`、`prashna_plan.json`、`prashna_evidence.json`、`prashna_evidence.md`、`prashna_verdict.md`（判档记录）、
+   `prashna_judgment_<label>.md`；
    时间副层只增加 `timing_overlay.md`；显式 Tajika overlay 只增加 `tajika_overlay.md`。KP 只写入独立 `kp_horary_<yyyymmdd_HHMMSS>_<label>/`，
    文件名 `structured_kp.md`、`structured_kp.json` 和 `kp_judgment_<label>.md`。
 5. 不读取或写入 `user_context.md`。
-6. Tajika／KP 计算只存在本 skill；标准 builder 与判定脚本不导入两者，也不接受 optional flag。时间副层由独立 `scripts/build_timing_overlay.py`
+6. Tajika／KP 计算只存在本 skill；标准 builder 与证据脚本不导入两者，也不接受 optional flag。时间副层由独立 `scripts/build_timing_overlay.py`
    生成：标准 builder 不导入它，它也不导入 Tajika／KP。
 7. 不读取其他 `prashna_*` 目录；追问只沿用当前盘。
 
@@ -75,7 +77,7 @@ SAV 工具迁入提问盘。
 - KP cusp／sub-lord。
 
 本命专用的尊贵度结算不进即时盘：落陷解除（Neecha Bhanga 档位）、落陷 Vargottama 三分类、Pushkara 补丁。即时盘的落陷、逆行只按能力层的
-折损与救应读（`M-XIV.39–40` Raman 注，`judgment-rubric.md` §5），根本三角归本座。
+折损与救应、判档时称分量读（`M-XIV.39–40` Raman 注，`judgment-rubric.md` §2.2、§5），根本三角归本座。
 
 只允许 rising Navamsa（星座与序号）、Lagna 所在 drekkana、Lagna 六分盘座主表三项有限数据，因为 `P-I.4`（注：Lagna、Hora、Drekkana、Navamsa、
 Dwadasamsa、Trimsamsa 六分盘）、`P-I.7`、`P-VI.1~2`、`P-VI.4`、`P-VII.13` 明确使用它们；禁止由此展开完整 D2、D3、D9、D12、D30 解读。
@@ -133,7 +135,7 @@ python scripts/build_prashna_data.py \
 
 ---
 
-## Phase 3：判定
+## Phase 3：证据与判档
 
 ```bash
 python scripts/judge_prashna_standard.py \
@@ -143,16 +145,18 @@ python scripts/judge_prashna_standard.py \
   --out-dir "<当前 prashna_* 目录>" [--arudha <元信息「后续脚本另加」的星座>]
 ```
 
-读 `prashna_verdict.md`：成事账（每条规则、方向、计分、合计）、内部档与强度、能力层、限定语、行动链、输入提示。判读按它写，**不手算、不改档**。描述型只有事实表，没有档。
+读 `prashna_evidence.md`：成事账（每条规则、方向、所据事实）、硬规则、能力层、星况、限定语、行动链、输入提示。账本由脚本算，模型不手算。
+再按 `judgment-rubric.md` §2 权衡定档：先看硬规则，再一条一条读懂、称两边分量（按原文与星的力量，不按条数），写判档记录 `prashna_verdict.md`
+（档位、定方向的、反方向最重的、怎么成／怎么不成、依据）。之后的时间副层、判读单、追问都**不改档**。描述型只有事实表，不判档、不写判档记录。
 写的时候发现取象错了（关键词、事项宫、行动者），改取象单重跑；发现规则本身读错，按 `qa_rules.md` §4 纠错。
 
-进入下一阶段条件：`prashna_verdict.md` 存在，与取象单一致。
+进入下一阶段条件：`prashna_evidence.md` 与 `prashna_verdict.md` 都已写出，与取象单一致。
 
 ---
 
 ## Phase 4：时间副层
 
-`prashna_verdict.json` 的 `timing` 不为 `none` 时运行（偏成、持平且非盘面未给方向）：
+判档记录为偏成或持平、且 `prashna_evidence.json` 的 `timing` 不为 `none` 时运行：
 
 ```bash
 python scripts/build_timing_overlay.py \
@@ -172,7 +176,7 @@ python scripts/build_timing_overlay.py \
 ## Phase 5：判读单
 
 写入 `prashna_judgment_<label>.md`，按 `judgment-writing.md`（结构、内容契约、安抚、高频题型要点）。聊天里显示给用户看的部分（标题到
-"现在能做什么"）；用户要看依据时再展开核对区（直接引用 `prashna_verdict.md`）。给用户看的部分不出现档名、`rule_id` 和输入精度；行动型问题
+"现在能做什么"）；用户要看依据时再展开核对区（直接引用判档记录 `prashna_verdict.md` 与证据单 `prashna_evidence.md`）。给用户看的部分不出现档名、`rule_id` 和输入精度；行动型问题
 标题与简述各用一句分别答"会不会动"和"事情成不成"。
 
 查表题的判读单：标题、简述、正文用白话写查表结果，两说都写；核对区只留"这张盘的范围"和一张查表；不写三档和时间。
@@ -253,13 +257,14 @@ RP 交集与 Moon／Sun／Jupiter 过运 timing。婚姻重聚因原文存在多
 
 - [ ] 已完整读取六个默认资源？
 - [ ] 取象单的关键词都有出处，每个子问题只有一个出口，别人的动作从那个人的宫起算？
-- [ ] 判定由 `judge_prashna_standard.py` 生成，判读的倾向与内部档一致，没有手算或改档？
+- [ ] 证据单由 `judge_prashna_standard.py` 生成，没有手算账本？判档记录按 `judgment-rubric.md` §2 写成（先硬规则、再称分量、不按条数），
+  判读单的倾向与它一致、写出了这一题自己怎么成或怎么不成，没有改档？
 - [ ] 默认产物由专用 formatter 生成，未使用 Chara Karaka、SAV、完整分盘、本命 Dasha 或过运？
 - [ ] 给用户看的部分没有判词、档名、`rule_id` 和输入精度，行动型问题两问分答？
 - [ ] 偏成／持平才给时间，偏不成与盘面未给方向没给？
 - [ ] 查表题只给查表结果、两说并列，没有出三档和时间？
 - [ ] 情感类安抚只出现一次、有盘面依据、没有改结论？
 - [ ] 提问时刻保留秒级，且没有用处理时刻替代用户提问时刻？
-- [ ] 标准／Tajika 产物只写入当前 `prashna_*`，KP 只写入独立 `kp_horary_*`；标准 builder 与判定脚本未导入 Tajika／KP？
+- [ ] 标准／Tajika 产物只写入当前 `prashna_*`，KP 只写入独立 `kp_horary_*`；标准 builder 与证据脚本未导入 Tajika／KP？
 - [ ] 若启用 KP，是否由用户给了 1–249 数字，题型与用户确认的可观察结果一致，未把回暖／联系改写成关系落实？
 - [ ] Tajika／KP 都有可读判读，且未进入标准账本？追问沿用当前盘，跨栈比较只并列、不拼票？

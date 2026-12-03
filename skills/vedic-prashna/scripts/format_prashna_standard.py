@@ -204,8 +204,20 @@ def _labelled(chart, names, sign):
     return ", ".join(f"{name} {_ayer_role(chart, name, sign)}" for name in names)
 
 
+def _strength(chart, planet):
+    """七曜强弱（M-XIV.39–40 Raman 注：强＝本座、入旺、友座，友指天然友；弱＝落陷）。返回（强／中／弱, 依据）。
+    能力层救应与证据单星况表共用这一处。落陷星不因落天然友座算强（Raman 注"弱＝落陷"；Mars 巨蟹、Venus 处女不再既弱又强，10-30 D18）。"""
+    basic = chart.get("dignity", {}).get(planet, {}).get("basic")
+    sign = chart["planets"][planet]["sign"]
+    if basic == "debilitated":
+        return "弱", "落陷"
+    if basic in STRONG_BASIC or (basic != "debilitated" and SIGN_LORDS[sign] in NATURAL_FRIENDS[planet]):
+        return "强", "入旺" if basic == "exalted" else "本座" if basic in {"own_sign", "moolatrikona"} else "天然友座"
+    return "中", ""
+
+
 def _lord_ability(chart, house):
-    """能力层事实：宫主的折损项、救应与结论。不进账本合计，只供否决与叙述。
+    """能力层事实：宫主的折损项、救应与结论。不进成事账；"严重受损"是否决，其余作为指标星的分量进权衡（judgment-rubric §2、§5）。
 
     折损项（M-XIV.39–40；M-XIV.30 只取作用于宫主自身的几项，不取 6／8／12 宫主连接）：
     落陷、落 6／8／12 宫、燃烧、逆行、受凶星占照而无吉星。宫主坐本宫不算落 6／8／12 宫
@@ -237,13 +249,13 @@ def _lord_ability(chart, house):
     if malefic and not benefic:
         # 写出是哪几颗凶星：所问动作需要的征象星不计此项（judgment-rubric §2.1 按需减项）
         factors.append(f"受凶星占照（{'、'.join(malefics)}）、无吉星")
-    # 落陷星不因落天然友座算强（Raman 注"弱＝落陷"；Mars 巨蟹、Venus 处女不再既弱又强，10-30 D18）
-    strong = basic in STRONG_BASIC or (basic != "debilitated" and SIGN_LORDS[sign] in NATURAL_FRIENDS[planet])
+    level, why = _strength(chart, planet)
+    strong = level == "强"
     rescue = []
     if benefic:
         rescue.append("吉星占照")
     if strong:
-        rescue.append("入旺" if basic == "exalted" else "本座" if basic in {"own_sign", "moolatrikona"} else "天然友座")
+        rescue.append(why)
     if basic == "debilitated" and where in GOOD_PLACES:
         rescue.append(f"弱而落吉位（{where}宫）")
     if "落陷" in factors and any(x.startswith("落") and x.endswith("宫") for x in factors):
@@ -320,7 +332,7 @@ def _derived(actor, n):
 
 
 def _action_chain(chart, actor):
-    """行动链（judgment-rubric §2.5，执行口径）：只回答"行动者会不会动"，不进账本合计。
+    """行动链（judgment-rubric §8，执行口径）：只回答"行动者会不会动"，不进成事账。
 
     ① 起意：行动者起第 3 宫主与行动者宫主相连，或 Mars 触及行动者宫主（M-XIV.5、31、43）；
     ② 行动：行动者起第 10 宫主与行动者宫主相连或同星（M-XIV.12）；
@@ -368,7 +380,7 @@ def _chain_lines(chart):
     lines.append(
         "> 以行动者所在的宫为命宫取第 n 宫（M-XVII.8–9、M-XIV.116 注）：起第 2 宫言语、第 3 宫起意、"
         "第 7 宫情意的对象、第 10 宫行动、第 11 宫落实。本盘该宫原来的宫义照常存在。"
-        "行动链只回答“行动者会不会动”，不进账本合计（`judgment-rubric.md` §2.5）。\n"
+        "行动链只回答“行动者会不会动”，不进成事账（`judgment-rubric.md` §8）。\n"
     )
     lines.append("| 行动者 | 言语（起第2宫） | 起意（起第3宫） | 情意对象（起第7宫） | 行动（起第10宫） | 落实（起第11宫） |")
     lines.append("|---|---|---|---|---|---|")
@@ -421,8 +433,8 @@ def _lord_lines(chart):
     lines = ["### 宫主能力与连接（能力层、意愿层输入）\n"]
     lines.append(
         "> 能力层：按 M-XIV.39–40 与 M-XIV.30（只取作用于宫主自身的几项）列折损项与救应。"
-        "宫主坐本宫不记落 6／8／12 宫（M-XIV.42）。燃烧、逆行只算折损，不单独算无力；只有多项叠加且无救应才记“严重受损”。"
-        "本表不进账本合计，“严重受损”只用于 `judgment-rubric.md` 能力层否决。\n"
+        "宫主坐本宫不记落 6／8／12 宫（M-XIV.42）。燃烧、逆行只算折损，不单独算无力；落陷又落 6／8／12 宫才记“严重受损”（M-XIV.39）。"
+        "本表不进成事账：“严重受损”是 `judgment-rubric.md` §5 的否决，其余结论作为指标星的分量进 §2 权衡。\n"
     )
     lines.append("| 宫 | 宫主 | 宫主落宫（星座） | D1尊贵度 | 折损项 | 救应 | 能力 |")
     lines.append("|---:|---|---|---|---|---|---|")
@@ -441,7 +453,7 @@ def _lord_lines(chart):
         "同宫与照射之星各管哪几宫（从 Lagna 起）；与 Lagna 主的连接按 M-XIV.43 列同宫、照射"
         "（单向即可，写明谁照谁）、互照、互换、互为4/10宫（角宫关系）。"
         "同宫、照射之星按“带来什么、这题要不要、有没有力送到”读（`house-meanings.md` §5）；"
-        "本表不进账本合计。\n"
+        "本表不进成事账。\n"
     )
     lines.append("| 宫 | 宫主 | 同宫之星（所管宫） | 照射宫主之星（所管宫） | 与 Lagna 主 |")
     lines.append("|---:|---|---|---|---|")

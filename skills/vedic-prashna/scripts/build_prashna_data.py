@@ -151,7 +151,7 @@ def main():
         sign = ARUDHA_SLOTS[args.arudha_slot - 1]
         chart = apply_arudha(chart, sign)
         frame += [f"第 1 宫: Arudha {sign}（提问人报第 {args.arudha_slot} 格；与上一问同在 {udaya['sign']} 上升之内，"
-                  "PM VIII.29、II.7–11；度数取上升度数）",
+                  "PM IX.29、II.7–11；度数取上升度数）",
                   f"后续脚本另加: --arudha {sign}（判定、时间副层照抄；Tajika 主星照标准层）"]
     else:
         if args.arudha_slot is not None:

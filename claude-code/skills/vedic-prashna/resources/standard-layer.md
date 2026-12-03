@@ -17,7 +17,7 @@
 | `K` | KN Rao 本人直接表述或本人署名案例 | 可进入，但不得扩大原文适用范围 |
 | `P` | *Shatpanchasika* 原文／可定位译文 | 可进入；专题规则只用于对应题型 |
 | `B` | Bhavan／Journal of Astrology 实例 | 可作兼容性与用法证据，不冒充 KN Rao 原话 |
-| `M` | *Prasna Marga*／Kerala 系（Raman 译注） | 有条件进入：逐偈核过原文并记 `M-章.偈`；只用 §4 白名单数据；专题条只用于对应题型；不收寿命、死亡、贞洁、子女夭折、相貌等 C 级内容。征兆、触碰部位、Gulika、Thrisphuta、Yama Sukra、仪式补救不收；Arudha 只收作同一上升星座内又一个问题的第 1 宫（II.7–11、VIII.26–35，`judgment-rubric.md` §14.1，创始人 2026-12-04 定），Arudha 效应诸偈（VIII.1–4 等）不收。宫义、星义（XIV.3–14、20–22、31–37、44–48）不单独计分，用于取象、按需读、行动链与叙述（`house-meanings.md`）。时间模块见 `timing-layer.md` |
+| `M` | *Prasna Marga*／Kerala 系（Raman 译注） | 有条件进入：逐偈核过原文并记 `M-章.偈`；只用 §4 白名单数据；专题条只用于对应题型；不收寿命、死亡、贞洁、子女夭折、相貌等 C 级内容。征兆、触碰部位、Gulika、Thrisphuta、Yama Sukra、仪式补救不收；Arudha 只收作同一上升星座内又一个问题的第 1 宫（II.7–11、IX.26–35，`judgment-rubric.md` §14.1，创始人 2026-12-04 定），Arudha 效应诸偈（VIII.1–4 等）不收。宫义、星义（XIV.3–14、20–22、31–37、44–48）不单独进账，用于取象、按需读、行动链与叙述（`house-meanings.md`）。时间模块见 `timing-layer.md` |
 | `T` | Tajika | 仅 Tajika 沙箱 |
 | `KP` | Krishnamurti Paddhati | 仅 KP 独立栈 |
 | `E` | 工程／产品规则 | 可作输入、隔离和置信度门控，不冒充古典教义 |
@@ -61,13 +61,13 @@
 | *Prasna Marga* 一年／一月 Prasna Dasa | `M-VI.39,65~67` | Kerala | 不收：答的是未来一年哪段顺逆，不是事件日期；需 Thrisphuta、Gulika；VI.67 三套 Dasa 由占星师择一，无确定选法 |
 | 宫数／Navamsa 数换算应事时间 | `M-XIV.81~82,85`、`P-V.5` | 时间副层 | 只在 `timing-layer.md`；不改三档 |
 | 固定座上升得位（Sthana labha），动座相反，变动座混合（注引 Bhattotpala *Prasnagyana*：上升点在变动座前半按固定座读，后半按动座读）；吉星照 Lagna 与 Moon-lagna 吉，凶星照则凶，吉凶同照为混合 | `P-II.1~2` 及注 | 位置得失；Ayer 注扩展到求职、住处、出行、失物、失踪者、疾病、名誉 | 求职、竞争性考试的主规则（见 `matter-rules.md` §4.2）；其余题型只取动／固座作辅助规则（`matter-rules.md` 登记表）；变动座前后半归属按所给时刻定，近 15° 时误差只记输入提示（`judgment-rubric.md` §13） |
-| 吉星落 10／7 宫赐位置（position），落 2／5／1 宫得名利（fame and wealth）；凶星落 12／11 宫不吉；(Malefic) Moon 在 Lagna 不利，在 10 宫“even when malefic”有利 | `P-IV.3` | 位置；名利 | 求职题主规则；Lagna 条款只在亏月成立，10 宫条款不论盈亏；2／5／1 宫条款作名誉题辅助规则，求职题用来讲待遇与满意度（不计分） |
+| 吉星落 10／7 宫赐位置（position），落 2／5／1 宫得名利（fame and wealth）；凶星落 12／11 宫不吉；(Malefic) Moon 在 Lagna 不利，在 10 宫“even when malefic”有利 | `P-IV.3` | 位置；名利 | 求职题主规则；Lagna 条款只在亏月成立，10 宫条款不论盈亏；2／5／1 宫条款作名誉题辅助规则，求职题用来讲待遇与满意度（不进账） |
 | 吉星落 10／1／7 宫则胜；Mars／Saturn 落 9 宫败，Mercury／Jupiter／Venus 落 9 宫胜 | `P-III.1` | 战事胜负；Ayer 注扩展到选举等 competitive efforts | 竞争性考试辅助规则，B级（主规则 `P-II.1~2`） |
 | 人形星座（III.3 注：Gemini、Virgo、Libra、Aquarius）上升且有吉星、吉星落 12／11 宫、吉星落 kendra 或人形 Lagna 受吉星照则和解；凶星落变动座（双体座，Ayer mutable）则冲突，凶星落 kendra 又受凶星照则相反（III.4 "similarly placed" 指本偈的 kendra／人形 Lagna）；吉凶混落则僵持，吉占优趋向解决（III.4 注） | `P-III.3~4` 及注 | 王者和解；Ayer 注扩展到 settlement of scores／negotiations | 谈判／和解A级；复合、恢复联系类比B级（见 `matter-rules.md` §4.1） |
 | 吉凶按功能取：F1 本宫主对本宫恒吉；F2 同管本宫起 3、12 宫且落陷为凶；F3 同管本宫起角宫与三方宫且强（exalted／own_sign／moolatrikona）为吉；其余回落 Bhattotpala 自然吉凶 | `P-I.3` 注 Rule 1/2 及两例；Bhattotpala 见同注 | 全部 `P` 规则中的“吉星／凶星” | 采纳；正文点名行星且 Ayer 无注的偈按点名，不换标签（见 §2.1） |
 | D1 尊贵度、受克和燃烧事实 | `P-I.3` 及注释 | 行星承事能力；F2／F3 的落陷与强 | 次级，不单项定档 |
 | Chyuti 看 Lagna：动座且受本宫主或吉星占据／照射、无凶星则变动成立，固定座不变，变动座看吉凶多寡；Vriddhi 看 4 宫：受本宫主或吉星占据／照射且未受其他配置破坏（“unspoiled by other planetary dispositions”）则兴；Pravasa 看 10 宫：动座且受凶星照则成行，受本宫主或吉星照则否；Nivritti 看 7 宫：动座且受本宫主或吉星照则返回，受凶星照则否；在外者返回另看 4 宫，正文“with a planet's occupation of the fourth house”，注“contains its own lord or is aspected by it and not otherwise”，两说并列 | `P-I.2` 及注 | 换工作／裁员／调岗、房屋、出行、返回；注例扩展到诽谤 | 对应题型主规则，A级 |
-| 满月（白半月第 10 至黑半月第 5 tithi）落 Lagna 受 Jupiter／Venus 照，或强吉星落 11 宫，失物速得 | `P-I.5` 及注 | 失物、走失者 | 只答找回快不快，不计分（原文只说“quickly recovered”，不满足推不出找不回）；能否找回走 `P-VI.3` |
+| 满月（白半月第 10 至黑半月第 5 tithi）落 Lagna 受 Jupiter／Venus 照，或强吉星落 11 宫，失物速得 | `P-I.5` 及注 | 失物、走失者 | 只答找回快不快，不进账（原文只说“quickly recovered”，不满足推不出找不回）；能否找回走 `P-VI.3` |
 | rising Navamsa 序号按奇偶座定 Dhatu／Moola／Jeeva | `P-I.7` 及注表 | 描述物品属性 | 描述题查表，不进三档 |
 | 吉星落角宫、三方宫且凶星不落角宫和 8 宫则全面兴旺；配置相反（凶星落角宫和 8 宫、吉星落别处）则结果相反 | `P-IV.1` 及注 | 一般前景 | **通用环境规则**：Ayer 目录称"omnibus solution"，示范题"我现在前景如何？能不能开新事业？"；按 `judgment-rubric.md` §1 收入每个成败题的成事账（主、辅规则已含时不重复） |
 | 吉星落 3／5／11／7 宫得益，凶星则损；吉星落人形座（本偈正文：Libra、Gemini、Aquarius）亦吉；照射等同占据 | `P-IV.2` 及注 | 示范题：投资 | 投资题，B级 |
@@ -103,21 +103,21 @@
 | 受克的 Moon 落 Lagna 起偶数宫且亏月提问则不成；Moon 落 8 宫有阻 | `M-XVII.15` | 同上 | 婚恋题辅助规则；“受克”按 Moon 所在宫行有凶标签占据或照射（执行口径）；同偈 Arudha 起算不收 |
 | Lagna 主与 7 宫主、或 Lagna 主与 Venus 互换、入旺、互照则成 | `M-XVII.16` | 同上 | 婚恋题辅助规则；“落友宫”语义不明不收；同偈触碰部位不收 |
 | 8 宫凶星受凶星照且落陷或落敌座则不成；在 6 宫则因病或亲属争执告吹 | `M-XVII.17` 及注 | 同上 | 婚恋题辅助规则；落陷读 D1 尊贵度 `debilitated`，落敌座读 `enemy` 或 `great_enemy`（D1 尊贵度是五重合成值，最凶的 `great_enemy` 同属敌座） |
-| 婚期早：Moon 受吉星照落 3／6／7／10／11 宫；或 Venus 与 Moon 落 Lagna／7 宫且 Lagna 为 Gemini、Virgo、Libra、Aquarius；或 Mercury、Venus、Jupiter 落角宫或 7 宫 | `M-XVII.31` | 婚恋题时间 | 只在 `timing-layer.md` 作“偏早”提示，不改日期、不计分 |
+| 婚期早：Moon 受吉星照落 3／6／7／10／11 宫；或 Venus 与 Moon 落 Lagna／7 宫且 Lagna 为 Gemini、Virgo、Libra、Aquarius；或 Mercury、Venus、Jupiter 落角宫或 7 宫 | `M-XVII.31` | 婚恋题时间 | 只在 `timing-layer.md` 作“偏早”提示，不改日期、不进账 |
 | 表白、确立关系等现代恋爱题 | `P-I.4`（一般所谋之事）+ `M-XVII.5／15／16／17` 类比 | 现代恋爱 | B级；婚姻专题只用于 `matter-rules.md` 登记表明列的类比行，类比偈过语境检验（`judgment-rubric.md` §1.3） |
 | 寿命、贞洁、子女夭折、相貌、征兆、Yama Sukra | `M-XVII.18–26、33–37` 等 | — | 不收（C 级或不在数据契约） |
 | 吉凶落宫换算应事时间 | `M-XIV.83,86,88` | 时间 | 不收：83 只讲忧患、多颗凶星取哪颗未写；86 Raman 自认“One has only to guess”；88 线索多而无排序 |
-| 十二宫在即时盘里所管之事；宫的外名／内名（宫与本宫主相连时读内名）；上升＝提问人 | `M-XIV.3–14`、`M-XIV.20–21`、`M-XIV.24` | 判读单叙述 | 取象与叙述，不单独计分（`house-meanings.md` 第 2 节） |
-| 七曜所主（Karaka）：Sun 父亲与精神、Moon 母亲与心意、Mars 手足地产勇气、Mercury 言语学识、Jupiter 智力子女智慧健康、Venus 车乘妻室感官之乐、Saturn 忧劳病苦仆从；Karaka 有力则所主显，无力则徒有其名，Saturn 相反 | `M-XIV.31–32` | 判读单叙述；按需读 | 叙述，以及能力层按需减项、行动链起意（Mars）的象义依据；不计分，不构成闭环；见 `house-meanings.md` 第 3 节；叙述不提死亡（`judgment-writing.md` §1）；"无力则徒有其名"只用于这颗星自身所主之事且已判为弱，单一项落陷讲成打折扣（`house-meanings.md` 第 7 节第 3 问） |
+| 十二宫在即时盘里所管之事；宫的外名／内名（宫与本宫主相连时读内名）；上升＝提问人 | `M-XIV.3–14`、`M-XIV.20–21`、`M-XIV.24` | 判读单叙述 | 取象与叙述，不单独进账（`house-meanings.md` 第 2 节） |
+| 七曜所主（Karaka）：Sun 父亲与精神、Moon 母亲与心意、Mars 手足地产勇气、Mercury 言语学识、Jupiter 智力子女智慧健康、Venus 车乘妻室感官之乐、Saturn 忧劳病苦仆从；Karaka 有力则所主显，无力则徒有其名，Saturn 相反 | `M-XIV.31–32` | 判读单叙述；按需读 | 叙述，以及能力层按需减项、行动链起意（Mars）的象义依据；不进账，不构成闭环；见 `house-meanings.md` 第 3 节；叙述不提死亡（`judgment-writing.md` §1）；"无力则徒有其名"只用于这颗星自身所主之事且已判为弱，单一项落陷讲成打折扣（`house-meanings.md` 第 7 节第 3 问） |
 | 宫位受损（6／8／12 宫主连接、宫与 6／8／12 宫主相连） | `M-XIV.28–29` | — | 不收：Raman 注“not advisable to apply these combinations literally”；与 Ayer I.3 注“6／8／12 宫主入本宫反而减凶”相冲 |
 | 宫、宫主、征象星受损诸项（弱、受凶星合照、无吉星合照等），“其中两三项同时出现，宫就毁坏”，Raman 注要求权衡 | `M-XIV.30` 及注 | 能力层 | **只取作用于事项宫主自身的几项**作折损项：落陷、受凶星占照而无吉星；加 XIV.39–40 的落 6／8／12 宫，及 rubric §9 的次级能力事实燃烧、逆行。项数只进叙述、不否决（`judgment-rubric.md` §5） |
-| 宫主与征象星既弱又落 6／8／12 宫则结果为否；强而落凶位，事出现而不得享；弱而落吉位，多少能得。Raman 注：强＝本座、入旺、友座（天然友）；弱＝落陷；吉位＝角宫、三方宫、11 宫 | `M-XIV.39–41` 及注；`M-XIV.42` | 能力层 | 宫主落陷又落 6／8／12 宫＝否决（严重受损）；其余只做叙述，不进账本合计（`judgment-rubric.md` §5）。征象星取取象单的 `needed_planets`：写了才合看，有一颗不是既弱又落 6／8／12 宫，否决条件不全，按 `M-XIV.41` 一强一弱记混合；没写只看宫主。"弱而落吉位"＝宫主落陷而落吉位，记救应、落陷照记；落陷星落天然友座不算强。宫主坐本宫不记落 6／8／12 宫：`M-XIV.42` 宫主落本宫起算的吉位，该宫之事圆满（坐本宫＝本宫起算第 1 宫，执行口径） |
-| 行星主典籍归给它的一切象义；卜卦时按所落吉凶宫筛去不合适的象义；落好宫、坏宫定吉凶 | `M-XIV.33`、`M-XIV.47`、`M-XIV.48` | 意愿层 | 取象叙述与限定语检验，不计分（`judgment-rubric.md` §6） |
+| 宫主与征象星既弱又落 6／8／12 宫则结果为否；强而落凶位，事出现而不得享；弱而落吉位，多少能得。Raman 注：强＝本座、入旺、友座（天然友）；弱＝落陷；吉位＝角宫、三方宫、11 宫 | `M-XIV.39–41` 及注；`M-XIV.42` | 能力层 | 宫主落陷又落 6／8／12 宫＝否决（严重受损）；其余作为指标星的分量进判档权衡与叙述，不进成事账（`judgment-rubric.md` §2.2、§5）。征象星取取象单的 `needed_planets`：写了才合看，有一颗不是既弱又落 6／8／12 宫，否决条件不全，按 `M-XIV.41` 一强一弱记混合；没写只看宫主。"弱而落吉位"＝宫主落陷而落吉位，记救应、落陷照记；落陷星落天然友座不算强。宫主坐本宫不记落 6／8／12 宫：`M-XIV.42` 宫主落本宫起算的吉位，该宫之事圆满（坐本宫＝本宫起算第 1 宫，执行口径） |
+| 行星主典籍归给它的一切象义；卜卦时按所落吉凶宫筛去不合适的象义；落好宫、坏宫定吉凶 | `M-XIV.33`、`M-XIV.47`、`M-XIV.48` | 意愿层 | 取象叙述与限定语检验，不进账（`judgment-rubric.md` §6） |
 | 与 Lagna 或 Lagna 主有照、合、角宫关系的宫必然应验；Lagna 主与 5 宫主同宫、互照、互换则得子 | `M-XIV.43`；`M-XVIII.30`（`M-XVII.16` 婚姻同理，已收） | 成事账；意愿层；行动链 | 连接口径：同宫、照射（单向即可）、互换、两星互为 4／10 宫（"角宫关系"的执行口径）；成事账一条，连上记有利、没连上不记不利（创始人 2026-10-29 定，D2）；另用于意愿层、限定语与行动链③（`house-meanings.md` 第 8 节）；婚恋题 `M-XVII.16` 的 Lagna 主–7 宫主互换、互照与之同源，归入连接一条 |
 | 宫、宫主、征象星三者同判一宫；"这些原则也用于宫、宫主与征象星"，Raman 注示范从 7 宫起算第 2、第 12 宫，也可从 7 宫主或 Venus 起算 | `M-XIV.116` 及注；`M-XIV.28`、`M-XIV.30`、`M-XIV.39–41` | 转宫；征象星串联 | 执行口径，B 级：别人的动作以其宫为命宫转宫（`question-decomposition.md` 第 3 节）；所问动作的征象星与两端都同宫或由它照射，算串联（`house-meanings.md` 第 8 节）；116 本偈的疾病、死亡判语不收 |
 | 婚姻卜问：新娘的一生看 Lagna，新郎的情况从 7 宫读 | `M-XVII.8–9` | 转宫 | 对方以 7 宫为命宫的依据；本章其余议婚细节不收 |
 | 征象星强则所主显、弱则徒有其名；能吉能凶之星有力出吉、无力出凶；凶星无力凶全；凶星落 3、6、11 宫转吉；6 宫凶星给所主之物而宫受损，疾病题例外；吉星在 6 宫灭敌、凶星增敌；卜卦按所落之处筛象义 | `M-XIV.32`、`M-XIV.35`、`M-XIV.37`、`M-XIV.44–47` | 按需读 | 取象与按问题读（`house-meanings.md` 第 7 节）：能力层按需减项；`P-I.3` 不把取象单 `needed_planets` 按凶星计（创始人 2026-10-29 定，D3）；其余仍按宫表标签。叙述：单一项受损讲成打折扣，两项及以上才讲弱；弱的后果按这一题要不要它分读，Moon、Mercury 照宫表标签读（`house-meanings.md` 第 7 节第 3 问） |
-| Moon 或 Venus 与凶星同落 7 宫或 4 宫，与女性起争执 | `M-XIV.117` | 按需读 | 描述型"相处会不会吵"的象义依据；不计分 |
+| Moon 或 Venus 与凶星同落 7 宫或 4 宫，与女性起争执 | `M-XIV.117` | 按需读 | 描述型"相处会不会吵"的象义依据；不进账 |
 | 10 宫主城镇、议事厅、路边客栈；可见半球主人多、公开，不可见半球主僻静、隐蔽，7 宫主为例 | `M-XIV.12`、`M-XIV.118–120` | 限定语检验 | 显隐判定的第 2、3 序位（`house-meanings.md` 第 9 节） |
 | 12 宫主饭后歇息：吉星安眠、凶星不安；12 宫主入旺睡好床、落陷睡地上 | `M-XXVII.15–16` | 宫义 | 只作宫义（12 宫与睡眠、床榻），进 `house-meanings.md`；饮食问占本身不收 |
 | 照 Lagna 之星落本座则事在自己家，落他星之座则在外；Moon 与 Saturn 相连、落 4 宫或水象座则在暗处，Sun 照或同 Moon 则不暗 | `M-XXVIII.5`、`M-XXVIII.19` | 限定语检验 | 在家在外、显隐判定的第 1 序位（两性、私会语境）；交合专章其余各偈不收 |
@@ -161,7 +161,7 @@ Ayer 在 I.3 注中主张按 functional character 取吉凶，并给出 Rule 1�
 ### A级：有题目专属 `P` 规则
 
 只有在 `matter-rules.md` 登记为 A 级、能定位到具体章／节／sloka 时使用专题规则。有专题规则时先查专题规则
-并入账，与通用规则同账等权、按占优断（`judgment-rubric.md` §2.2）；专题规则不单独否决，也不外推到别的题型。
+并入账，与通用规则同账、按力量权衡（`judgment-rubric.md` §2.2：不按条数，也不设固定次序）；专题规则不单独否决，也不外推到别的题型。
 
 ### B级：只有一般宫／宫主规则或 Bhavan 实例
 
@@ -176,7 +176,7 @@ Ayer 在 I.3 注中主张按 functional character 取吉凶，并给出 Rule 1�
 - 与题型吻合的 `B` 实例只作兼容性辅证。
 
 B级输出必须标“通用古典规则判读”；这是来源覆盖等级，不是准确率或概率。
-B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来源的次级说明，不构成必须闭环。
+B级照常进账，不得把 B 自动记持平。自然 Karaka 只能作有来源的次级说明，不构成必须闭环。
 
 ### C级：拆题后连一个有出处的宫义都对不上
 
@@ -204,10 +204,10 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
    原文查表结果，歧义两说并列；
 10. 时间副层的指针说明（时间本身只写在 `timing_overlay.md`）；
 11. 由第 4–6 项派生、只列事实的三张表：宫主能力与连接（能力层、意愿层）；行动者视角（转宫）与行动链
-    （行动型问题，`judgment-rubric.md` §8）；征象星串联。不进账本合计。
+    （行动型问题，`judgment-rubric.md` §8）；征象星串联。不进成事账。
 12. 第 1 宫取 Arudha 时（`judgment-rubric.md` §14.1）：Arudha 星座与提问时刻上升；第 1、2、4、5 项按 Arudha 与 Arudha Sphuta 给出。
 
-判定产物 `prashna_verdict.json`／`prashna_verdict.md` 由判定脚本只读本白名单字段与取象单生成。
+证据单 `prashna_evidence.json`／`prashna_evidence.md` 由证据脚本只读本白名单字段与取象单生成；判档记录 `prashna_verdict.md` 由模型照证据单写。
 
 默认产物禁止出现：
 
@@ -227,7 +227,7 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
 
 ## 5. 判定契约
 
-标准层不运行固定"五轴全部打分"。判定由脚本执行（`judgment-rubric.md`；实现 `scripts/prashna_rules.py`），每个成败题输出**成事账**：
+标准层不运行固定"五轴全部打分"。规则由脚本逐条读出（`judgment-rubric.md`；实现 `scripts/prashna_rules.py`），每个成败题输出**成事账**：
 
 | 字段 | 要求 |
 |---|---|
@@ -236,10 +236,10 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
 | reason | 为什么该规则适用于本题 |
 | evidence | 只引用白名单字段 |
 | direction | 有利／不利／混合／无方向；两说给第二读法 |
-| score | +1／−1／0（`B` 实例不计分；语境不合的类比偈不入账） |
+| excluded | 语境不合（类比偈不入账）；同源不计（并入它重复的那条，不另算一份） |
 
 输出另分开记录：`source_support`（A／B，规则来源对题型的覆盖程度，不是概率）、`system_status`（标准层或实验栈）、输入提示（不改档，
-`judgment-rubric.md` §13）。内部三档按 `judgment-rubric.md` §2–§4，只写判读单核对区；给用户看的部分讲事情怎么走（`judgment-writing.md`）。
+`judgment-rubric.md` §13）。内部三档由模型按 `judgment-rubric.md` §2–§4 权衡，只写判读单核对区；给用户看的部分讲事情怎么走（`judgment-writing.md`）。
 成败档次与时间副层分开：时间只在偏成／持平档给出，不因时间远近改档（`timing-layer.md`）。
 
 ### 5.1 描述输出契约
@@ -273,7 +273,7 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
 - G. N. Saxena, [“Case Study of a Prediction – Missing Persons”](https://www.journalofastrology.com/article.php?article_id=153)：
   Bhavan 实例；含 Tajika，不可整体搬入标准层。
 - [*Prasna Marga*, B. V. Raman 译本](https://archive.org/details/PrasnaMargaBVR)：
-  II.7–11、114；VI.39、65–67；VIII.29（及 26–35）、63–65；XIV.3–14、20–48、81–83、85–86、88、90、98、115–120；XVII.5、8–9、11–19、31 及注；XVIII.30、148 注；
+  II.7–11、114；VI.39、65–67；VIII.29、IX.26–35、63–65；XIV.3–14、20–48、81–83、85–86、88、90、98、115–120；XVII.5、8–9、11–19、31 及注；XVIII.30、148 注；
   XXIV.45、68；XXVII.15–16；XXVIII.1–6、19；Appendix IV。
 - *Shatpanchasika*, V. A. K. Ayer 译本（*Indian Horary*）：I.2–5、I.7、II.1–2、II.5、II.9、
   II.11、III.1、III.3–5、IV.1–5、V.1–3、V.5、VI.1–4、VII.1–4、VII.12–13，

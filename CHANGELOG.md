@@ -8,10 +8,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### 即时盘判档改由模型按力量权衡；脚本只出证据单（12-04，两仓共用）
+
+- 创始人 12-04 定：脚本把能算的算好，模型判档。`judge_prashna_standard.py` 改出证据单 `prashna_evidence.json`／`.md`（成事账不带分数与
+  合计、硬规则、能力层、星况表、限定语、行动链、输入提示、时间副层模式），不再出档。模型按 `judgment-rubric.md` §2.2 权衡，先写判档记录
+  `prashna_verdict.md`（档位、定方向的、反方向最重的、怎么成／怎么不成、依据）；时间副层、判读单、追问都不改档。
+- 权衡口径：占优是力量占优，不是条数多（`M-XIV.98` 与 Raman 注、Ayer I.4 注；注疏转引 Bhattotpala、Caturasundari，未核原书）。读每条原文
+  说得多肯定、所据之星有没有力（`house-meanings.md` 第 7 节第 3 问：吉星打折助力减轻，凶星压力不因弱变轻，`M-XIV.35`）；能力层有力加重成事
+  一侧、打折减轻（`M-XIV.39–41`）；一条重的可以压过几条轻的，两个方向都一样；同类同级（§3 偈内、`P-I.4` 六分盘）才数多少；专属与通用规则
+  不设固定次序。硬规则照旧：能力否决（`M-XIV.39`）→ 偏不成·能力不足；账本无方向 → 持平·盘面未给方向。
+- 同档不同细节（rubric §2.3、`judgment-writing.md` §3）：判档记录写出这一题自己怎么成或怎么不成，判读单照它用人话展开。档位六种（偏成、
+  持平·吉凶相当、持平·两说、持平·盘面未给方向、偏不成、偏不成·能力不足），顺、有阻力、有转机等强度标签不再出现在正式档里。
+- 时间副层不再被计数档挡住：硬规则、题型不给时间或必要条件不成立时 `timing` 为 none，其余照判档记录（偏成、持平跑，偏不成不跑）。
+- 对照档：`prashna_rules._tier` 的等权合计保留，只供 dev 基础率比较与小工具，不写进证据单，模型不看。
+- 强弱定义抽成 `_strength` 一处，能力层救应与证据单星况表共用（强＝入旺、本座、天然友座；弱＝落陷；落陷星落友座不算强）。
+- 订正：Arudha 诸偈在 *Prasna Marga* 第 IX 章（IX.26–35），原写 VIII；六分盘数法的 VIII.29 不变。
+- 规则与账本条目不变（`conflict_measure` 改前改后逐字一致）。宏观模拟 4 题见 dev 仓 `prashna_baserate/sim_verdict_20261204.md`。测试补
+  `evidence_sheet`。即时盘仍暂停上线。
+
 ### 即时盘：同一上升星座内的又一个问题，第 1 宫取 Arudha（12-04，两仓共用）
 
 - 创始人 12-04 定：上升为主。同一次对话已为另一个问题起过盘、本问提问时刻的上升仍是同一星座时，请提问人凭直觉报 1–16 的一个数（不告诉
-  对应哪个星座），本题第 1 宫取这个数对应的星座（Arudha）。出处 *Prasna Marga* VIII.26–29、35，II.7–11、114；canonical `judgment-rubric.md` §14.1。
+  对应哪个星座），本题第 1 宫取这个数对应的星座（Arudha）。出处 *Prasna Marga* IX.26–29、35（原写 VIII，12-04 订正），II.7–11、114；canonical `judgment-rubric.md` §14.1。
   不取每问都点、两者取强、按情境挑。第一问、上升已换、同一问题的追问都照旧用上升。
 - 只换参照：`prashna_time.apply_arudha` 按 Arudha 重排落宫、宫主、照射；要度数的（六分盘、rising Navamsa）用 Arudha Sphuta（Arudha 星座加
   上升度数）。行星、尊贵度、燃烧、月相不动，规则与计分不改。

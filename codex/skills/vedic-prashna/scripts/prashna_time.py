@@ -110,7 +110,7 @@ def _format_degree(longitude: float) -> str:
     return f"{whole}°{minute:02d}'{second:04.1f}\""
 
 
-# —— Arudha：同一上升星座内的又一个问题（Prasna Marga VIII.29、II.7–11；judgment-rubric.md §14.1）——
+# —— Arudha：同一上升星座内的又一个问题（Prasna Marga IX.29、II.7–11；judgment-rubric.md §14.1）——
 # PM II.7–9 方位圈：Mesha、Vrishabha 东；Mithuna 东南；Karkataka、Simha 南；Kanya 西南；Thula、Vrischika 西；Dhanus 西北；
 # Makara、Kumbha 北；Meena 东北。八方位各 45°：双体座各占一整个方位，其余各占半个（Raman 注）。文字点选＝16 格、每格 22.5°，
 # 从东起按星座顺序排，提问人只报格号，不看对应星座。
@@ -119,7 +119,7 @@ ARUDHA_SLOTS = ("Aries", "Taurus", "Gemini", "Gemini", "Cancer", "Leo", "Virgo",
 
 
 def apply_arudha(chart: dict, sign: str) -> dict:
-    """本题第 1 宫取 Arudha（PM VIII.29 十二宫之事从 Lagna 或 Arudha 读；VIII.35 前文所说 Lagna 皆可作 Arudha）。
+    """本题第 1 宫取 Arudha（PM IX.29 十二宫之事从 Lagna 或 Arudha 读；IX.35 前文所说 Lagna 皆可作 Arudha）。
     度数取提问时刻的上升度数（Arudha Sphuta：Arudha 星座加上升度数，PM "Arudha Position"）。只换参照：各星落宫、宫主、
     照射所及之宫、上升的分盘位置按 Arudha Sphuta 重算；行星经度、尊贵度、燃烧、月相不变。提问时刻的上升另存 udaya_lagna。"""
     c = copy.deepcopy(chart)

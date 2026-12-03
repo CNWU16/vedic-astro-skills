@@ -4,7 +4,7 @@
 > `matter`。本表与 `scripts/prashna_rules.py` 的 `MATTERS` 一一对应：**改一处必须同改另一处**。
 >
 > **权限**：本表只登记各类事自己的古法与执行要点。每个成败题都另加的三条通用规则（事项宫 `P-I.3`、`P-I.4`、
-> `P-IV.1`）与连接（`M-XIV.43`）由判定脚本自动加，本表不重复列；同源不收的在"同源"列写明。
+> `P-IV.1`）与连接（`M-XIV.43`）由证据脚本自动加，本表不重复列；同源不收的在"同源"列写明。
 > 表外的问题不硬塞进最像的一行：取 `通用`，由模型按 `house-meanings.md` 的宫义与关键词选事项宫并写明出处（第 3 节）。
 >
 > **来源**：*Shatpanchasika*（Ayer 译注，`P`）各章正文与示范题；*Prasna Marga*（Raman 译注，`M`）第十七章；
@@ -54,7 +54,7 @@
 | 投资 | 该不该投资某标的；会不会亏 | 11 | `P-IV.2`（Ch.4 示范题挂靠） | B | — | general |
 | 亏损补回 | 生意亏损能不能补回 | 11 | `P-V.1`（Ch.5 示范题挂靠） | B | — | general |
 | 开庭 | 官司会不会很快开庭 | 4 | `P-II.11`（Ch.2 示范题挂靠） | B | — | general |
-| 合作 | 合作、另一方会否配合 | 7 | `B-article-99` 1／7 双方（实例，不计分） | B | — | general |
+| 合作 | 合作、另一方会否配合 | 7 | `B-article-99` 1／7 双方（实例，不进账） | B | — | general |
 | 财富 | 财富能不能取得 | 2 或 11（按问题动词，取象单给） | — | B | — | general |
 | 子女行动 | 子女相关的一个具体行动 | 5 | — | B | — | general |
 | 通用 | 表外问题 | 模型按宫义选（第 3 节） | — | B | — | general |
@@ -106,7 +106,7 @@
 - `P-II.1~2`：固定座上升主得位，动座相反（注"he will not get the position"）；变动座混合，Ayer 注引 Bhattotpala *Prasnagyana*：上升点在前半按
   固定座读，后半按动座读。吉星照 Lagna 与 Moon-lagna 吉，凶星照则凶，吉凶同照为混合。Ayer 在 II.1 注里把"landing a job"列为得位的一种。
   账本记两条：星座类型一条（II.1，含 II.2 首句），照射一条（II.2 后句）；Ayer 注只说合起来列表，没说捆成一条。
-- 问"满意的 offer"：账本同上；`P-IV.3` 后半句"吉星落 2、5、1 宫得名与财"用来讲待遇和满意度，不计分。
+- 问"满意的 offer"：账本同上；`P-IV.3` 后半句"吉星落 2、5、1 宫得名与财"用来讲待遇和满意度，不进账。
 - 裁员、调岗、换工作走 `P-I.2` Chyuti（Ch.1 示范题"Is a change of job imminent? Will I lose my job? Will I be transferred?"）：Lagna 动座且受本宫主或
   吉星占据／照射、没有凶星占照，则变动成立；固定座即使无凶星也不变；变动座看吉凶影响孰多（§3 偈内占优）。辅助只用 `P-II.1` 动／固座；
   `P-II.2`"吉星照 Lagna 吉"在 Chyuti 里反而促成变动，不用。
@@ -120,7 +120,7 @@
 - 失物：`P-VI.3` 是能否找回的主规则：满月或吉星占 Lagna、头升座上升受吉星照、强吉星落 11 宫则速得；Bhattotpala：皆无则渺茫（"chances of recovery
   are remote"）。头升座 Ayer 注列 Leo、Virgo、Libra、Scorpio、Aquarius，没有 Gemini；Lagna 为 Gemini 时两说。`P-V.1` 吉星落 5／2／3 宫则失物复得。
   强吉星按 D1 `exalted`／`own_sign`／`moolatrikona`。`P-II.1~2` 注：固定座"hidden from view, possibly misplaced inadvertently"（未丢、一时找不到），动座"object lost is
-  irrecoverable"。`P-I.5`（满月落 Lagna 受 Jupiter 或 Venus 照，或强吉星落 11 宫则速得）只答快不快、不计分：原文只说"quickly recovered"，不满足推不出
+  irrecoverable"。`P-I.5`（满月落 Lagna 受 Jupiter 或 Venus 照，或强吉星落 11 宫则速得）只答快不快、不进账：原文只说"quickly recovered"，不满足推不出
   找不回；满月取注的满月窗（白半月第 10 至黑半月第 5 tithi）。
 - `P-I.2` 四问方向各不相同，不能互相套用：Vriddhi 是 4 宫受本宫主或吉星占照、且"unspoiled by other planetary dispositions"则兴（4 宫同时有凶标签
   占照记混合，执行口径）；Pravasa 是 10 宫动座且受凶星照才成行，受本宫主或吉星照反而不成；Nivritti 是 7 宫动座且受本宫主或吉星照则返回，
@@ -137,7 +137,7 @@
   凶星则平安返回（注：Moon 与角宫吉星都不可弱，D1 `debilitated` 算弱）；`P-III.5` Jupiter 或 Venus 落 2／3 宫则很快到来。点名行星的按点名读。
   归来 4 宫两说：正文"One returns from abroad, with a planet's occupation of the fourth house"；注"the person from abroad has come home when the fourth house
   contains its own lord or is aspected by it and not otherwise"。`P-II.1~2` 注：固定座不来；动座注"he has not arrived; he is moving"，在途、尚未到达，
-  记有利（执行口径）；失踪者固定座注"not gone abroad or far away, nor dead"只取"没走远"。失踪者寻得快慢另看 `P-I.5`，不计分。方向距离走查表
+  记有利（执行口径）；失踪者固定座注"not gone abroad or far away, nor dead"只取"没走远"。失踪者寻得快慢另看 `P-I.5`，不进账。方向距离走查表
   （第 5 节 `P-VI.4`）；"是否平安、是否还活着"不判。
 - 疾病：`P-IV.5` 吉星落 Lagna／7／8／5 宫且彼此相照、Moon 落 3／6／10／11 宫则康复；Bhattotpala 只补"落这些宫的吉星（Moon 除外）须彼此相照"。Ayer 注：
   凶星落这些宫且 Moon 落别处则相反；配置不全时看有利影响是否占优（§3，吉占优记终可康复）。"彼此相照"按"七曜互视"判：同宫不算互照，只有一颗
@@ -145,13 +145,13 @@
   brother is seriously ill; will he recover completely?"）。只答能否康复，不作医疗诊断，不替代就医。
 - 名誉：依据 `P-I.2` 注的诽谤例——先看 Vriddhi 定结果；`P-II.1~2` 注：固定座"honour and reputation … fixed signs rising ensure safety"，动座"humiliation
   is certain"；`P-IV.3` 吉星落 2／5／1 宫得名利，作辅助。注例"再看 Nivritti（7 宫）定对方能否得逞"：原文未写对方得逞对提问人记有利还是不利，
-  **只进叙述、不计分**，待对原文。
+  **只进叙述、不进账**，待对原文。
 - 投资：`P-IV.2` 吉星落 3／5／11／7 宫得益、凶星则损，照射等同占据（注）；吉星落人形座亦吉。Ch.4 示范题"Should I invest in this particular scrip or
   will it ruin me?"只挂靠，标 B；不判具体价格。
 - 亏损补回：`P-V.1` 吉星落 5／2／3 宫则失物复得；Ch.5 示范题"I have incurred a loss in my business; can I expect to make it good soon?"，标 B。
 - 开庭：`P-II.11` Sun 与 Moon 落 4 宫则不来，Mercury、Jupiter 与 Venus 落 4 宫则很快来，按点名、按字面同落；两组都不满足本条不出方向。
   "官司能不能赢"不在此行。
-- 合作：`B-article-99` 只证明"1 宫代表一方、7 宫代表另一方"的用法，不计分；不自动加入 Mercury、DK。
+- 合作：`B-article-99` 只证明"1 宫代表一方、7 宫代表另一方"的用法，不进账；不自动加入 Mercury、DK。
 - 财富：2 宫（财）或 11 宫（收益），按问题动词二选一；不自动加入 Jupiter、SAV。
 - 子女相关行动：5 宫；不自动加入 PK、Jupiter。
 

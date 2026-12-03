@@ -679,6 +679,54 @@ def test_known_instant_text() -> None:
     assert got == ["2026-03-29T00:58:30.000000Z", "2026-03-29T01:00:30.000000Z"], got
 
 
+def test_evidence_sheet() -> None:
+    """证据单（judgment-rubric.md §2，2026-12-04 判档改由模型权衡）：不出档、不给分数；硬规则单列；星况表与能力层同一强弱定义；
+    时间副层能不能跑只看硬规则与事实，不再按对照档的条数卡。"""
+    calc = SKILLS_ROOT / "vedic-calculator" / "scripts"
+    scripts = PRASHNA_ROOT / "scripts"
+    if not (calc / "engine.py").exists() or not (scripts / "judge_prashna_standard.py").exists():
+        return
+    for p in (str(calc), str(scripts)):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import io
+    import contextlib
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            import judge_prashna_standard as judge
+            import format_prashna_standard as fs
+            import prashna_rules as pr
+    except ImportError as e:
+        raise AssertionError(f"依赖缺失（用 vedic-calculator 的 venv 跑）：{e}")
+
+    tz = "Asia/Shanghai"
+    dt = datetime(2026, 10, 21, 14, 0, 50, tzinfo=ZoneInfo(tz))
+    plan = pr.Plan.from_dict({"matter": "求职"})
+    base, variants = judge.charts(dt, 22.555, 113.883, tz, "city")
+    v = judge.judge(base, plan, variants=variants)
+    # 对照档按条数是偏不成，时间副层照样可跑：判不判偏不成由模型定（rubric §12）
+    assert (v["tier"], v["timing"]) == ("偏不成", "general"), (v["tier"], v["strength"], v["timing"])
+    ev = judge.evidence(v)
+    assert not set(judge.REFERENCE) & set(ev), sorted(ev)
+    assert all("score" not in e for e in ev["ledger"]) and all("tier" not in s for s in ev["sensitive"]), ev["sensitive"]
+    assert ev["hard"] == [] and len(ev["stars"]) == 7, (ev["hard"], ev["stars"])
+    md = judge.render(v, plan, dt)
+    for word in ("合计", "计分", "内部档", "偏成·", "偏不成·", "有阻力", "有转机"):
+        assert word not in md, word
+    assert "**硬规则**：无" in md and "**星况**" in md and "按 `judgment-rubric.md` §2 权衡" in md, md
+    # 强弱一处定义：10 宫主 Venus 天秤 moolatrikona，星况"强（本座）"，能力层救应"本座"
+    venus = next(s for s in ev["stars"] if s["planet"] == "Venus")
+    assert (venus["strength"], venus["why"]) == ("强", "本座") and "本座" in fs._lord_ability(base, 10)[2], venus
+    # 硬规则：能力否决、盘面未给方向、必要条件不成立
+    stub = {"matter": "求职", "ability": {"verdict": "严重受损"}, "strength": "能力不足", "condition_failed": ["公开"]}
+    hard = judge.hard_rules(stub)
+    assert hard[0].startswith("能力否决（M-XIV.39）") and "按这个条件不能" in hard[1], hard
+    assert judge.hard_rules({**stub, "ability": {"verdict": "能力打折"}, "strength": "盘面未给方向", "condition_failed": []}) \
+        == ["账本没有任何有方向或混合的条目：判持平·盘面未给方向"]
+
+
 def test_arudha_frame() -> None:
     """同一上升星座内的又一个问题：第 1 宫取 Arudha（judgment-rubric.md §14.1，2026-12-04）。
     只换参照：宫位、宫主、照射、上升的分盘位置按 Arudha Sphuta 重算，行星本身不动；起盘脚本没拿到格号就停、不写文件。"""
@@ -795,6 +843,7 @@ if __name__ == "__main__":
         _run("exact_second_chart", test_exact_second_chart),
         _run("judge_worked_example", test_judge_worked_example),
         _run("known_instant_text", test_known_instant_text),
+        _run("evidence_sheet", test_evidence_sheet),
         _run("arudha_frame", test_arudha_frame),
     ]
     if all(results):

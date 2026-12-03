@@ -141,7 +141,7 @@ class Entry:
     alt: str | None = None  # 两说的第二读法方向（rubric §2.4）
     note: str = ""
     houses: frozenset = frozenset()  # 本条触发时读到的宫（D4 语境检验用）
-    excluded: str = ""  # 不入账的原因（语境不合、同源不计）；非空时不计分
+    excluded: str = ""  # 语境不合（不用）或同源不计（并入它重复的那条，不另算一份）；非空时对照档不计分
     basis: frozenset = frozenset()  # 据以定方向的盘面事实（rubric §1.2 同源只计一次）
 
     @property
@@ -525,7 +525,7 @@ MATTERS = {
     "裁员": Matter(1, "A", ("CHY", "II1:变动")),  # Chyuti 与 1 宫 P-I.3 同源，不另计；问"保住"反向
     "竞争考试": Matter(1, "B", ("II1:位置", "II2", "III1", "PI3")),
     "达标考试": Matter(1, "A", ("I4", "PI3"), has_i4=True),
-    "失物": Matter(11, "A", ("VI3", "V1O", "II1:失物", "PI3")),  # P-I.5 只讲快慢，不计分
+    "失物": Matter(11, "A", ("VI3", "V1O", "II1:失物", "PI3")),  # P-I.5 只讲快慢，不进账
     "走失宠物": Matter(11, "B", ("VI3", "V1O", "II1:失物", "PI3")),
     "买房": Matter(4, "A", ("VRI", "II1:住处", "I4"), has_i4=True),  # Vriddhi 与 4 宫 P-I.3 同源
     "出行办成": Matter(1, "A", ("I4", "PI3"), has_i4=True),
@@ -766,7 +766,7 @@ def build_ledger(chart, plan, opts=Options()):
 
 def _same_source(entries, ranks):
     """rubric §1.2 同源只计一次（12-04 推广）：事项宫 P-I.3、通用环境 P-I.4／P-IV.1 据以定方向的盘面事实，若已全被位次在前的
-    同向条目计过，这一条不再计分，记"同源不计"。位次：本事古法 > 事项宫 P-I.3 > P-I.4、P-IV.1（同位次按账本顺序）；本事古法
+    同向条目计过，这一条不另算一份，记"同源不计"。位次：本事古法 > 事项宫 P-I.3 > P-I.4、P-IV.1（同位次按账本顺序）；本事古法
     之间不去重，连接不参与。事实由各规则登记（Facts.cite）；没登记的不被去掉，也不替别人计过。两说条目按第一读法。"""
     seen = {1: {}, -1: {}}
     for i in sorted(range(len(entries)), key=lambda j: ranks[j]):
@@ -775,14 +775,16 @@ def _same_source(entries, ranks):
             continue
         if ranks[i] > 0 and all(x in seen[s] for x in e.basis):
             src = "、".join(dict.fromkeys(seen[s][x] for x in sorted(e.basis)))
-            e.excluded = f"同源不计：所据事实（{'、'.join(sorted(e.basis))}）已由 {src} 计过"
+            e.excluded = f"同源不计：所据事实（{'、'.join(sorted(e.basis))}）已由 {src} 用过，并入那一条"
             continue
         for x in e.basis:
             seen[s].setdefault(x, e.rule_id)
 
 
 def _tier(entries, reading=0):
-    """reading=0 用第一读法，1 用两说的第二读法。返回（档、强度、合计）。"""
+    """对照档（rubric §2.5）：有利 +1、不利 −1、等权合计。只供 dev 基础率比较与小工具，不写进证据单；正式的档由模型按
+    rubric §2 权衡后写进 prashna_verdict.md。"盘面未给方向"例外：账本没有任何有方向或混合的条目，是事实，证据单照写。
+    reading=0 用第一读法，1 用两说的第二读法。返回（档、强度、合计）。"""
     dirs = [(e.alt if reading and e.alt else e.direction) for e in entries if not e.excluded]
     s = sum(score(x) for x in dirs)
     nz = [x for x in dirs if score(x)]
@@ -940,7 +942,7 @@ def _core(chart, plan, opts):
     tier, strength, total = _tier(entries)
     branches = []
     if any(e.alt for e in entries if not e.excluded):
-        # rubric §4：两说只比档位。档位不同记持平·两说；档位相同、强度不同是过程分歧，档位照用，强度记"过程两说"
+        # 对照档的两说（rubric §2.5）：只比档位。档位不同记持平·两说；档位相同、强度不同记"过程两说"
         t2 = _tier(entries, 1)
         if t2[:2] != (tier, strength):
             branches = [f"{tier}·{strength}", f"{t2[0]}·{t2[1]}"]
@@ -981,6 +983,20 @@ def influences(chart, plan, h):
     return rows
 
 
+def stars(chart):
+    """证据单星况表（rubric §2.2 第 3 步称分量用）：七曜落宫、所管宫（从 Lagna 起）、D1 尊贵度、强弱（Raman 注，
+    与能力层同一定义 F._strength）、燃烧、逆行。只列事实，不打分。"""
+    f = Facts(chart)
+    rows = []
+    for n in P7:
+        level, why = F._strength(chart, n)
+        rows.append({"planet": n, "sign": chart["planets"][n]["sign"], "house": f.house[n],
+                     "rules": sorted(F._houses_ruled_from(n, f.lsign)), "dignity": f.basic.get(n, "—"),
+                     "strength": level, "why": why, "combust": n in chart.get("combustion", {}),
+                     "retro": bool(chart["planets"][n].get("retrograde"))})
+    return rows
+
+
 def quarrel_117(chart):
     """M-XIV.117：Moon 或 Venus 与凶星同落 7 宫或 4 宫，与女性起争执。凶星按该宫星座的吉凶标签。"""
     f = Facts(chart)
@@ -1016,7 +1032,8 @@ def _signature(entries, ab):
 
 
 def judge(chart, plan, opts=Options(), variants=()):
-    """一张盘的判定，档只按用户给的提问时刻与地点定（创始人 2026-10-29：时间地点由提问人负责）。
+    """一张盘的证据，只按用户给的提问时刻与地点算（创始人 2026-10-29：时间地点由提问人负责）。
+    tier、strength、sum、branches 是对照档（_tier），judge_prashna_standard.py 写证据单时去掉；正式的档由模型判（rubric §2）。
     variants：前后窗口两端的 (标签, chart)，只用来记录本题账本或否决是否随之改变（核对区"输入提示"），
     不改档，也不进给用户看的部分（10-29 创始人与测试用户定：用户看不懂、徒增烦恼）。"""
     if plan.matter == "描述":
@@ -1041,11 +1058,13 @@ def judge(chart, plan, opts=Options(), variants=()):
     qs = qualifiers(chart, plan, chain)
     # D13：取象单的限定语都来自问题措辞的明确要求（必要条件）；有一条不成立，答"按这个条件不能"，不给时间
     failed = [q["name"] for q in qs if q["result"] == "不成立"]
+    # 时间副层能不能跑只看硬规则与事实（能力否决、盘面未给方向、题型不给时间、必要条件不成立）；
+    # 其余由模型判档后定：判偏成、持平才跑，判偏不成不跑（rubric §12）
+    hard = strength in ("能力不足", "盘面未给方向")
     return {
         "matter": plan.matter, "matter_house": plan.house_of_matter(), "level": m.level,
         "ledger": [e.__dict__ | {"score": e.score, "houses": sorted(e.houses), "basis": sorted(e.basis)} for e in entries],
         "sum": total, "tier": tier, "strength": strength, "branches": branches, "sensitive": sensitive,
-        "ability": ab, "chain": chain, "qualifiers": qs, "condition_failed": failed,
-        "timing": "none" if tier == "偏不成" or strength == "盘面未给方向" or m.timing == "none" or failed
-        else m.timing,
+        "ability": ab, "chain": chain, "qualifiers": qs, "condition_failed": failed, "stars": stars(chart),
+        "timing": "none" if hard or m.timing == "none" or failed else m.timing,
     }
