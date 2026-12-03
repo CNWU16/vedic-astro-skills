@@ -66,6 +66,7 @@ def render(v, plan, dt):
     ab = v["ability"]
     L.append(f"**能力层**：指标星 {ab['planet']}（{ab['house']} 宫主），折损项 {'、'.join(ab['factors']) or '无'}，"
              f"救应 {'、'.join(ab['rescue']) or '无'} → {ab['verdict']}"
+             + (f"（{ab['note']}）" if ab.get("note") else "")
              + (f"；按需减项：{'；'.join(ab['dropped'])}" if ab["dropped"] else "") + "\n")
     for q in v["qualifiers"]:
         L.append(f"**限定语·{q['name']}**：{q['result']}（{q['basis']}）\n")
@@ -88,7 +89,7 @@ def render_describe(v):
     d, ab = v["describe"], v["ability"]
     L = ["**描述型**：不建成事账、不定档、不给时间；判读单讲局面与相处的样子，不预言结果（`judgment-writing.md` 第 4 节）。\n",
          f"**指标星**：{ab['planet']}（{ab['house']} 宫主），折损项 {'、'.join(ab['factors']) or '无'}，"
-         f"救应 {'、'.join(ab['rescue']) or '无'} → {ab['verdict']}；与 Lagna 主 {d['link']}\n",
+         f"救应 {'、'.join(ab['rescue']) or '无'} → {ab['verdict']}{('（' + ab['note'] + '）') if ab.get('note') else ''}；与 Lagna 主 {d['link']}\n",
          "| 位置 | 方式 | 行星 | 从 Lagna 所管 | 吉凶标签 | D1 尊贵度 | 燃烧／逆行 | 措辞点到 |",
          "|---|---|---|---|---|---|---|---|"]
     for r in d["influences"]:

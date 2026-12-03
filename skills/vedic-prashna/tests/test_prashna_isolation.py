@@ -517,6 +517,17 @@ def test_judge_worked_example() -> None:
     assert off["sensitive"][0]["tier"] == "偏不成·有转机", off["sensitive"]
     assert off["ability"]["factors"] == ["落8宫", "逆行"], off["ability"]
 
+    # M-XIV.39 原文含征象星（12-03 第二批，rubric §5）：6 宫主 Sun 落陷落 8 宫。没写征象星 → 严重受损；
+    # 写了不弱的征象星 Jupiter → 条件不全，M-XIV.41 记能力打折；征象星就是宫主本身时照旧否决
+    gen = lambda need: pr.Plan.from_dict({"matter": "通用", "matter_house": 7, "needed_planets": need})
+    assert pr.ability(base, 6, gen([]))["verdict"] == "严重受损", pr.ability(base, 6, gen([]))
+    a6 = pr.ability(base, 6, gen(["Jupiter"]))
+    assert a6["verdict"] == "能力打折" and "M-XIV.41" in a6["note"], a6
+    assert pr.ability(base, 6, gen(["Sun"]))["verdict"] == "严重受损"
+    # P-I.4 证据只列占据（12-03 第二批）：不计分的照射不显示
+    i4 = [e for e in v["ledger"] if e["rule_id"] == "P-I.4"][0]
+    assert "占据 Saturn" in i4["evidence"] and "照射" not in i4["evidence"], i4["evidence"]
+
     # 两说只比档位（12-03，rubric §4）：档同强度异＝过程两说、档位照用；档异＝持平·两说；两边都是持平仍记持平·两说
     def entries(*dirs):
         return [pr.Entry(f"R{i}", "B", "", d, "", alt=a) for i, (d, a) in enumerate(dirs)]

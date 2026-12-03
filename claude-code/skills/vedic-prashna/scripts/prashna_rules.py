@@ -156,7 +156,7 @@ def p_i4(f):
     v, vtext = six_majority(f)
     c1 = _d(_any(occ, "B") or v == "B", _any(occ, "M") or v == "M")
     c2 = "fav" if f.lsign in HEAD_I4 else "unf" if f.lsign in BACK_I4 else "mixed"
-    ev = f"Lagna {f.lsign} {f.ldeg:.2f}°（{'头升' if c2 == 'fav' else '背升' if c2 == 'unf' else '双升'}）；{f.text(1)}；{vtext}"
+    ev = f"Lagna {f.lsign} {f.ldeg:.2f}°（{'头升' if c2 == 'fav' else '背升' if c2 == 'unf' else '双升'}）；{f.text(1, ('occ',))}；{vtext}"
     if c1 == "fav" and c2 == "fav":
         return "fav", ev
     if c1 == "unf" and c2 == "unf":
@@ -723,14 +723,22 @@ def ability(chart, house, plan, opts=Options()):
         if x.startswith("落") and x.endswith("宫") and int(x[1:-1]) in roles:
             dropped.append(x + "（措辞点到的宫，应象）"); continue
         out.append(x)
+    note = ""
     if "落陷" in out and any(x.startswith("落") and x.endswith("宫") for x in out):  # M-XIV.39（rubric §5）
         v = "严重受损"
+        # XIV.39 原文是宫主与征象星都弱且落凶宫：取象单写了征象星而它不是这样，条件不全，按 M-XIV.41 一强一弱记混合
+        spared = [k for k in plan.needed_planets if k in needed and k != planet
+                  and not (chart.get("dignity", {}).get(k, {}).get("basic") == "debilitated"
+                           and chart["planets"][k]["house"] in F.DUSTHANA - roles)]
+        if spared:
+            v = "能力打折"
+            note = f"征象星 {'、'.join(spared)} 未既弱又落凶宫：M-XIV.39 条件不全，M-XIV.41 一强一弱记混合"
     elif out:
         v = "能力打折"
     else:
         v = "有力" if {"入旺", "本座", "天然友座"} & set(rescue) else "正常"
     return {"house": house, "planet": planet, "factors": out, "dropped": dropped, "rescue": rescue,
-            "verdict": v, "formatter_verdict": verdict}
+            "verdict": v, "note": note, "formatter_verdict": verdict}
 
 
 # ---------------------------------------------------------------------------
