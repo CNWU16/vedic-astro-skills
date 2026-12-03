@@ -532,6 +532,23 @@ def test_judge_worked_example() -> None:
     ev34 = pr.p_iii34(pr.Facts(base))[1]
     assert "Saturn（Pisces，1 宫）" in ev34.split("凶星落变动座：")[1], ev34
 
+    # 同源只计一次（12-04 推广，rubric §1.2）：位次在后的 P-I.3／P-I.4／P-IV.1 所据事实全被前面同向条目用过 → 同源不计；
+    # 部分重叠、方向相反、本事古法、带独有事实（六分盘）的都照常计
+    E = pr.Entry
+    es = [E("P-III.3~4", "B", "", "fav_d", "", basis=frozenset({"Venus 占 10 宫", "Jupiter 照 7 宫"})),
+          E("P-I.3", "B", "", "fav", "", basis=frozenset({"Jupiter 照 7 宫"})),
+          E("P-I.4", "B", "", "fav_d", "", basis=frozenset({"Venus 占 10 宫", "六分盘多吉"})),
+          E("P-IV.1", "B", "", "fav", "", basis=frozenset({"Venus 占 10 宫", "Mercury 占 1 宫"})),
+          E("P-IV.1", "B", "", "unf", "", basis=frozenset({"Saturn 占 1 宫"})),
+          E("M-XVII.5", "B", "", "fav", "", basis=frozenset({"Venus 占 10 宫"}))]
+    pr._same_source(es, [0, 1, 2, 2, 2, 0])
+    assert es[1].excluded.startswith("同源不计") and "P-III.3~4" in es[1].excluded and es[1].score == 0, es[1]
+    assert not any(e.excluded for e in es[2:]), [e.excluded for e in es]
+    # ledger 带 basis 且能写成 JSON
+    import json as _json
+    _json.dumps(v, ensure_ascii=False)
+    assert all("basis" in e for e in v["ledger"])
+
     # 两说只比档位（12-03，rubric §4）：档同强度异＝过程两说、档位照用；档异＝持平·两说；两边都是持平仍记持平·两说
     def entries(*dirs):
         return [pr.Entry(f"R{i}", "B", "", d, "", alt=a) for i, (d, a) in enumerate(dirs)]

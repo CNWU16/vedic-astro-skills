@@ -54,6 +54,7 @@ class Facts:
         self.basic = {n: chart["dignity"][n]["basic"] for n in P7}
         self.waxing = bool(chart["moon_phase"]["waxing"])
         self.needed = set(needed)  # D3：措辞点到的征象星，P-I.3 不按凶星计
+        self.cited = {"+": set(), "-": set()}  # 本条据以定方向的盘面事实（rubric §1.2 同源只计一次）
 
     def sign(self, h):
         return self.chart["house_lords"][h]["sign"]
@@ -76,6 +77,21 @@ class Facts:
 
     def both(self, h):
         return self.occ(h) + self.asp(h)
+
+    def facts(self, h, label=None, cols=("occ", "asp")):
+        """(星, 宫, 占／照) 事实的文字形式，去重用；label 给定时只取该吉凶标签。"""
+        out = [f"{n} 占 {h} 宫" for n, k in self.occ(h) if label in (None, k)] if "occ" in cols else []
+        return out + ([f"{n} 照 {h} 宫" for n, k in self.asp(h) if label in (None, k)] if "asp" in cols else [])
+
+    def cite(self, side, facts):
+        """登记支持本条方向的盘面事实：side "+" 支持有利、"-" 支持不利。没登记的条目不参与去重（只会少去、不会错去）。"""
+        self.cited[side].update(facts)
+
+    def basis(self, d):
+        """按本条（规则自身算出的）方向取登记的事实，并清空，留给下一条。"""
+        out = frozenset(self.cited["+" if score(d) > 0 else "-"]) if score(d) else frozenset()
+        self.cited = {"+": set(), "-": set()}
+        return out
 
     def sees(self, a, b):
         return F._sees(self.chart, a, b)
@@ -125,7 +141,8 @@ class Entry:
     alt: str | None = None  # 两说的第二读法方向（rubric §2.4）
     note: str = ""
     houses: frozenset = frozenset()  # 本条触发时读到的宫（D4 语境检验用）
-    excluded: str = ""  # 不入账的原因（语境不合等）；非空时不计分
+    excluded: str = ""  # 不入账的原因（语境不合、同源不计）；非空时不计分
+    basis: frozenset = frozenset()  # 据以定方向的盘面事实（rubric §1.2 同源只计一次）
 
     @property
     def score(self):
@@ -139,6 +156,7 @@ def p_i3(f, h):
     """P-I.3：事项宫受本宫主或吉星占照则增强，受凶星则减损。D3：措辞点到的征象星不按凶星计。"""
     pairs = [(n, k) for n, k in f.both(h) if not (k == "M" and n in f.needed)]
     b, m = _bm(pairs)
+    f.cite("+", f.facts(h, "B")); f.cite("-", [x for x in f.facts(h, "M") if x.split()[0] not in f.needed])
     skipped = [n for n, k in f.both(h) if k == "M" and n in f.needed]
     note = f"所需征象星 {'、'.join(skipped)} 不按凶星计（按问题读）" if skipped else ""
     return _d(b > 0, m > 0), f.text(h), note
@@ -157,10 +175,15 @@ def p_i4(f):
     c1 = _d(_any(occ, "B") or v == "B", _any(occ, "M") or v == "M")
     c2 = "fav" if f.lsign in HEAD_I4 else "unf" if f.lsign in BACK_I4 else "mixed"
     ev = f"Lagna {f.lsign} {f.ldeg:.2f}°（{'头升' if c2 == 'fav' else '背升' if c2 == 'unf' else '双升'}）；{f.text(1, ('occ',))}；{vtext}"
+    pos = f.facts(1, "B", ("occ",)) + (["六分盘多吉"] if v == "B" else [])
+    neg = f.facts(1, "M", ("occ",)) + (["六分盘多凶"] if v == "M" else [])
     if c1 == "fav" and c2 == "fav":
+        f.cite("+", pos + ["头升座"])
         return "fav", ev
     if c1 == "unf" and c2 == "unf":
+        f.cite("-", neg + ["背升座"])
         return "unf", ev
+    f.cite("+", pos); f.cite("-", neg)
     b, m = _bm(occ)
     return _count(b + (v == "B"), m + (v == "M")), ev
 
@@ -169,6 +192,8 @@ def p_iv1(f):
     """P-IV.1：吉星落角宫、三方宫且凶星不落角宫与 8 宫则兴；凶星落角宫与 8 宫、吉星落别处则衰。"""
     good = any(_any(f.occ(h), "B") for h in KENDRA + TRIKONA)
     bad = any(_any(f.occ(h), "M") for h in KENDRA + (8,))
+    f.cite("+", [x for h in KENDRA + TRIKONA for x in f.facts(h, "B", ("occ",))])
+    f.cite("-", [x for h in KENDRA + (8,) for x in f.facts(h, "M", ("occ",))])
     ev = "；".join(f.text(h, ("occ",)) for h in (1, 4, 7, 10, 5, 9, 8))
     return _d(good, bad) if good or bad else "none", ev
 
@@ -177,6 +202,9 @@ def p_iv3(f):
     """P-IV.3：吉星落 10、7 宫赐位置；凶星落 12、11 宫不吉；亏月 Moon 在 Lagna 不利，Moon 在 10 宫不论盈亏有利。"""
     fav = _any(f.occ(7), "B") or any(k == "B" for n, k in f.occ(10) if n != "Moon") or f.house["Moon"] == 10
     unf = _any(f.occ(11), "M") or _any(f.occ(12), "M") or (f.house["Moon"] == 1 and not f.waxing)
+    f.cite("+", f.facts(7, "B", ("occ",)) + f.facts(10, "B", ("occ",)) + (["Moon 占 10 宫"] if f.house["Moon"] == 10 else []))
+    f.cite("-", f.facts(11, "M", ("occ",)) + f.facts(12, "M", ("occ",))
+           + (["Moon 占 1 宫"] if f.house["Moon"] == 1 and not f.waxing else []))
     ev = "；".join(f.text(h, ("occ",)) for h in (10, 7, 11, 12)) + f"；Moon {f.house['Moon']} 宫、{'盈' if f.waxing else '亏'}月"
     return _d(fav, unf), ev
 
@@ -184,6 +212,7 @@ def p_iv3(f):
 def p_iv3_fame(f):
     """P-IV.3 后半：吉星落 2、5、1 宫得名利（名誉题辅助）。"""
     fav = any(_any(f.occ(h), "B") for h in (2, 5, 1))
+    f.cite("+", [x for h in (2, 5, 1) for x in f.facts(h, "B", ("occ",))])
     return ("fav" if fav else "none"), "；".join(f.text(h, ("occ",)) for h in (2, 5, 1))
 
 
@@ -206,6 +235,9 @@ def p_ii2(f):
     mh = f.house["Moon"]
     pairs = f.asp(1) + (f.asp(mh) if mh != 1 else [])
     b, m = _bm(pairs)
+    hs = (1,) if mh == 1 else (1, mh)
+    f.cite("+", [x for h in hs for x in f.facts(h, "B", ("asp",))])
+    f.cite("-", [x for h in hs for x in f.facts(h, "M", ("asp",))])
     return _d(b > 0, m > 0), f.text(1, ("asp",)) + ("" if mh == 1 else "；Moon-lagna " + f.text(mh, ("asp",)))
 
 
@@ -213,8 +245,10 @@ def p_ii5(f):
     """P-II.5：动座上升有吉星占利行人、凶星占害；固定座上升有凶星占，行人亦平安；都不满足不出方向。"""
     occ = f.occ(1)
     if f.lsign in MOV:
+        f.cite("+", f.facts(1, "B", ("occ",))); f.cite("-", f.facts(1, "M", ("occ",)))
         return _d(_any(occ, "B"), _any(occ, "M")), f.text(1, ("occ",))
     if f.lsign in FIX and _any(occ, "M"):
+        f.cite("+", f.facts(1, "M", ("occ",)))
         return "fav", f.text(1, ("occ",))
     return "none", f.text(1, ("occ",))
 
@@ -230,6 +264,7 @@ def p_ii9(f):
             return "none"
         return "unf" if all(f.chart["planets"][n].get("retrograde") for n in on) else "fav"
     on = [n for n in ("Sun", "Saturn", "Mercury", "Venus") if f.house[n] == 1]
+    f.cite("+", [f"{n} 占 1 宫" for n in on]); f.cite("-", [f"{n} 占 1 宫" for n in on])
     return read(("Sun", "Saturn", "Mercury", "Venus")), read(("Saturn", "Mercury", "Venus")), \
         f"Lagna {f.lsign}（动座）；落 Lagna 的点名星 {'、'.join(on) or '—'}"
 
@@ -238,12 +273,14 @@ def p_ii11(f):
     """P-II.11：Sun 与 Moon 落 4 宫则不来；Mercury、Jupiter 与 Venus 落 4 宫则很快来（按字面同落）。"""
     on = {n for n in P7 if f.house[n] == 4}
     d = "unf" if {"Sun", "Moon"} <= on else "fav" if {"Mercury", "Jupiter", "Venus"} <= on else "none"
+    f.cite("+", [f"{n} 占 4 宫" for n in ("Mercury", "Jupiter", "Venus")]); f.cite("-", ["Sun 占 4 宫", "Moon 占 4 宫"])
     return d, f.text(4, ("occ",))
 
 
 def p_iii1(f):
     """P-III.1：吉星落 10、1、7 宫则胜；9 宫按功能吉凶，凶败吉胜（注：点名只是象征）。"""
     fav = any(_any(f.occ(h), "B") for h in (10, 1, 7, 9))
+    f.cite("+", [x for h in (10, 1, 7, 9) for x in f.facts(h, "B", ("occ",))]); f.cite("-", f.facts(9, "M", ("occ",)))
     return _d(fav, _any(f.occ(9), "M")), "；".join(f.text(h, ("occ",)) for h in (10, 1, 7, 9))
 
 
@@ -261,7 +298,12 @@ def p_iii34(f):
         + f"；凶星落变动座：{'、'.join(mut) or '—'}"
     used = frozenset(h for h in (11, 12) if _any(f.occ(h), "B"))
     if fav and unf:
+        f.cite("+", [x for h in KENDRA for x in f.facts(h, "B")]); f.cite("-", [x for h in KENDRA for x in f.facts(h, "M")])
         return _count(*_bm([x for h in KENDRA for x in f.both(h)])), ev, used
+    f.cite("+", [x for h in (11, 12) + KENDRA for x in f.facts(h, "B", ("occ",))]
+           + (f.facts(1, "B", ("asp",)) if human else []))
+    f.cite("-", [x for h in range(1, 13) if f.sign(h) not in MOV | FIX for x in f.facts(h, "M", ("occ",))]
+           + [x for h in KENDRA if _any(f.occ(h), "M") and _any(f.asp(h), "M") for x in f.facts(h, "M")])
     return _d(fav, unf), ev, used
 
 
@@ -271,6 +313,9 @@ def p_iv2(f):
     fav = any(_any(f.both(h), "B") for h in hs) or any(k == "B" and f.chart["planets"][n]["sign"] in HUMAN_IV2
                                                       for h in range(1, 13) for n, k in f.occ(h))
     unf = any(_any(f.both(h), "M") for h in hs)
+    f.cite("+", [x for h in hs for x in f.facts(h, "B")] + [f"{n} 占 {h} 宫" for h in range(1, 13) for n, k in f.occ(h)
+                                                          if k == "B" and f.chart["planets"][n]["sign"] in HUMAN_IV2])
+    f.cite("-", [x for h in hs for x in f.facts(h, "M")])
     return _d(fav, unf), "；".join(f.text(h) for h in hs)
 
 
@@ -284,10 +329,15 @@ def p_iv5(f):
     mutual = len(ben) >= 2 and all(f.mutual(a, b) for i, a in enumerate(ben) for b in ben[i + 1:])
     bo, mo = _any(occ, "B"), _any(occ, "M")
     ev = "；".join(f.text(h) for h in hs) + f"；Moon {f.house['Moon']} 宫"
+    moon = f"Moon 占 {f.house['Moon']} 宫"
     if bo and mutual and not mo and mg:
+        f.cite("+", [x for h in hs for x in f.facts(h, "B", ("occ",)) if not x.startswith("Moon ")] + [moon])
         return "fav", ev
     if mo and not bo and not mg:
+        f.cite("-", [x for h in hs for x in f.facts(h, "M", ("occ",)) if not x.startswith("Moon ")] + [moon])
         return "unf", ev
+    f.cite("+", [x for h in hs for x in f.facts(h, "B")] + ([moon] if mg else []))
+    f.cite("-", [x for h in hs for x in f.facts(h, "M")] + ([] if mg else [moon]))
     b, m = _bm([x for h in hs for x in f.both(h)])
     return _count(b + mg, m + (not mg)), ev
 
@@ -296,6 +346,7 @@ def p_v1(f, person):
     """P-V.1：行星落 5／2／3 宫则离者返回；吉星落此则失物复得（不满足不出方向）。"""
     hs = (5, 2, 3)
     hit = any(f.occ(h) for h in hs) if person else any(_any(f.occ(h), "B") for h in hs)
+    f.cite("+", [x for h in hs for x in f.facts(h, None if person else "B", ("occ",))])
     return ("fav" if hit else "none"), "；".join(f.text(h, ("occ",)) for h in hs)
 
 
@@ -304,6 +355,9 @@ def p_v2(f):
     两说：任一满足（或）／全部满足（且）。不满足不出方向。"""
     conds = [bool(f.occ(7) or f.occ(6)), f.house["Jupiter"] in KENDRA,
              f.house["Mercury"] in TRIKONA or f.house["Venus"] in TRIKONA]
+    f.cite("+", f.facts(7, None, ("occ",)) + f.facts(6, None, ("occ",))
+           + [f"{n} 占 {f.house[n]} 宫" for n, hs in (("Jupiter", KENDRA), ("Mercury", TRIKONA), ("Venus", TRIKONA))
+              if f.house[n] in hs])
     ev = f"6／7 宫有星 {'是' if conds[0] else '否'}；Jupiter {f.house['Jupiter']} 宫；Mercury {f.house['Mercury']}、Venus {f.house['Venus']} 宫"
     return ("fav" if any(conds) else "none"), ("fav" if all(conds) else "none"), ev
 
@@ -311,6 +365,7 @@ def p_v2(f):
 def p_v3(f):
     """P-V.3：Moon 落 8 宫且角宫无凶星则平安返回（注：Moon 不可弱，D1 debilitated 算弱）。"""
     ok = f.house["Moon"] == 8 and f.basic["Moon"] != "debilitated" and not any(_any(f.occ(h), "M") for h in KENDRA)
+    f.cite("+", ["Moon 占 8 宫"])
     return ("fav" if ok else "none"), f"Moon {f.house['Moon']} 宫（{f.basic['Moon']}）；角宫凶星占据 " \
         f"{'有' if any(_any(f.occ(h), 'M') for h in KENDRA) else '无'}", frozenset({8}) if ok else frozenset()
 
@@ -318,6 +373,7 @@ def p_v3(f):
 def p_iii5(f):
     """P-III.5：Jupiter 或 Venus 落 Lagna 起 2／3 宫，远方之人很快到来（按点名）。"""
     ok = f.house["Jupiter"] in (2, 3) or f.house["Venus"] in (2, 3)
+    f.cite("+", [f"{n} 占 {f.house[n]} 宫" for n in ("Jupiter", "Venus") if f.house[n] in (2, 3)])
     return ("fav" if ok else "none"), f"Jupiter {f.house['Jupiter']} 宫；Venus {f.house['Venus']} 宫"
 
 
@@ -328,6 +384,8 @@ def p_vi3(f):
     fullwin = F.tithi_facts(f.chart["planets"]["Sun"]["longitude"], f.chart["planets"]["Moon"]["longitude"])[1]
     a = (fullwin and f.house["Moon"] == 1) or _any(f.occ(1), "B")
     rising = _any(f.asp(1), "B")
+    f.cite("+", (["Moon 占 1 宫"] if fullwin and f.house["Moon"] == 1 else []) + f.facts(1, "B", ("occ",))
+           + f.facts(1, "B", ("asp",)) + [f"{n} 占 11 宫" for n, k in f.occ(11) if k == "B" and f.basic[n] in F.STRONG_BASIC])
     read = lambda heads: "fav" if a or (f.lsign in heads and rising) or strong11 else "unf"
     ev = f"Lagna {f.lsign}；{f.text(1)}；11 宫强吉星 {'有' if strong11 else '无'}；满月窗 {'是' if fullwin else '否'}"
     alt = read(HEAD_VI3 | {"Gemini"}) if f.lsign == "Gemini" else None
@@ -337,6 +395,7 @@ def p_vi3(f):
 def p_vii1(f, asker):
     """P-VII.1：Saturn 落 Lagna 起奇数宫（不计 Lagna）兼示得新娘，否则得新郎；问娶看前者，问嫁看后者。"""
     bride = f.house["Saturn"] in (3, 5, 7, 9, 11)
+    f.cite("+", [f"Saturn 占 {f.house['Saturn']} 宫"]); f.cite("-", [f"Saturn 占 {f.house['Saturn']} 宫"])
     return ("fav" if bride == (asker == "男") else "unf"), f"Saturn {f.house['Saturn']} 宫"
 
 
@@ -345,12 +404,15 @@ def p_vii2(f):
     mh = f.house["Moon"]
     a = mh in (3, 5, 7, 11, 6) and _any(f.asp(mh), "B")
     b = any(_any(f.occ(h), "B") for h in KENDRA + TRIKONA)
+    f.cite("+", ([f"Moon 占 {mh} 宫"] + f.facts(mh, "B", ("asp",)) if a else [])
+           + [x for h in KENDRA + TRIKONA for x in f.facts(h, "B", ("occ",))])
     return ("fav" if a or b else "unf"), f"Moon {mh} 宫：" + f.text(mh, ("asp",)) + "；角宫、三方宫吉星占据 " + ("有" if b else "无")
 
 
 def chyuti(f):
     """P-I.2 Chyuti（Lagna）：动座且受本宫主或吉星占照、无凶星则变动成立；固定座不变；变动座按吉凶多寡（§4.1）。"""
     b, m = _bm(f.both(1))
+    f.cite("+", f.facts(1, "B")); f.cite("-", f.facts(1, "M"))
     if f.lsign in MOV:
         d = "fav" if b and not m else "unf"
     elif f.lsign in FIX:
@@ -363,12 +425,14 @@ def chyuti(f):
 def vriddhi(f):
     """P-I.2 Vriddhi（4 宫）：受本宫主或吉星占照且未受破坏则兴；同时有凶星记混合（执行口径）。"""
     b, m = _bm(f.both(4))
+    f.cite("+", f.facts(4, "B")); f.cite("-", f.facts(4, "M"))
     return _d(b > 0, m > 0), f.text(4)
 
 
 def pravasa(f):
     """P-I.2 Pravasa（10 宫）：动座且受凶星照才成行；受本宫主或吉星照则否（原文 only when）。"""
     b, m = _bm(f.asp(10))
+    f.cite("+", f.facts(10, "M", ("asp",))); f.cite("-", f.facts(10, "B", ("asp",)))
     return ("fav" if f.sign(10) in MOV and m and not b else "unf"), f.text(10, ("asp",))
 
 
@@ -377,6 +441,7 @@ def nivritti(f):
     if f.sign(7) not in MOV:
         return "none", f"7 宫 {f.sign(7)} 非动座"
     b, m = _bm(f.asp(7))
+    f.cite("+", f.facts(7, "B", ("asp",))); f.cite("-", f.facts(7, "M", ("asp",)))
     return _d(b > 0, m > 0), f.text(7, ("asp",))
 
 
@@ -384,12 +449,14 @@ def return_4th(f):
     """P-I.2 在外者返回另看 4 宫。两说：正文"有行星落 4 宫"／注"4 宫主占据或照 4 宫，否则不回"。"""
     lord = f.lord(4)
     a = "fav" if f.occ(4) else "none"
+    f.cite("+", f.facts(4, None, ("occ",)))
     b = "fav" if f.house[lord] == 4 or 4 in f.chart["graha_drishti"].get(lord, {}).get("aspected_houses", []) else "unf"
     return a, b, f.text(4) + f"；4 宫主 {lord} 落 {f.house[lord]} 宫"
 
 
 def x5(f):
     """M-XVII.5：7 宫有吉星为好。"""
+    f.cite("+", f.facts(7, "B", ("occ",)))
     return ("fav" if _any(f.occ(7), "B") else "none"), f.text(7, ("occ",))
 
 
@@ -397,6 +464,7 @@ def x15(f):
     """M-XVII.15：受克 Moon 落 Lagna 起偶数宫且亏月则不成；Moon 落 8 宫有阻。"""
     mh = f.house["Moon"]
     aff = any(k == "M" for n, k in f.occ(mh) if n != "Moon") or _any(f.asp(mh), "M")
+    f.cite("-", [f"Moon 占 {mh} 宫"] + ([x for x in f.facts(mh, "M") if not x.startswith("Moon ")] if mh != 8 else []))
     if mh == 8:
         return "unf", f"Moon 落 8 宫", frozenset({8})
     d = "unf" if aff and mh % 2 == 0 and not f.waxing else "none"
@@ -428,6 +496,7 @@ def x17(f):
     for h in (8, 6):
         for n, k in f.occ(h):
             if k == "M" and f.basic[n] in ("debilitated", "enemy", "great_enemy") and _any(f.asp(h), "M"):
+                f.cite("-", [f"{n} 占 {h} 宫"] + f.facts(h, "M", ("asp",)))
                 return "unf", f.text(h) + f"（{n} {f.basic[n]}）", frozenset({h})
     return "none", "6、8 宫无受凶星照的落陷或敌座凶星", frozenset()
 
@@ -569,6 +638,7 @@ class Options:
     d2_link: bool = True  # 连接进成事账（S4）
     d3_need: bool = True  # P-I.3 与能力层按问题读
     d4_context: bool = True  # 类比偈语境检验
+    dedup: bool = True  # 同源只计一次（rubric §1.2，12-04 推广）
 
 
 def _entry(code, f, plan, h, opts):
@@ -577,7 +647,7 @@ def _entry(code, f, plan, h, opts):
     kind = code.split(":")[1] if ":" in code else ""
     level = "B（类比）" if code in ANALOGY else MATTERS[plan.matter].level
     name = RULE_NAMES.get(base.split(":")[0], base)
-    houses, alt, note = frozenset(), None, ""
+    houses, alt, note, d0 = frozenset(), None, "", None
     if base == "PI3":
         d, ev, note = p_i3(f, h)
         reason = f"事项宫 {h} 宫扶压"
@@ -588,7 +658,7 @@ def _entry(code, f, plan, h, opts):
     elif base == "IV3F":
         d, ev = p_iv3_fame(f); reason = "名利（2、5、1 宫吉星）"
     elif base.startswith("II1"):
-        d, ev, note = p_ii1(f, kind); reason = f"动／固座（{kind}）"
+        d, ev, note = p_ii1(f, kind); reason = f"动／固座（{kind}）"; d0 = d
         if kind == "变动" and plan.direction == "避免":
             d = {"fav": "unf", "unf": "fav"}.get(d, d); note += "；问保住，方向相反"
     elif base == "II2":
@@ -625,7 +695,7 @@ def _entry(code, f, plan, h, opts):
     elif base == "VII2":
         d, ev = p_vii2(f); reason = "议婚能否成"
     elif base == "CHY":
-        d, ev = chyuti(f); reason = "变动（裁员、调岗、换工作）"
+        d, ev = chyuti(f); reason = "变动（裁员、调岗、换工作）"; d0 = d
         if plan.direction == "避免":
             d = {"fav": "unf", "unf": "fav"}.get(d, d); note = "问保住，方向相反"
     elif base == "VRI":
@@ -650,7 +720,7 @@ def _entry(code, f, plan, h, opts):
         raise KeyError(code)
     if alt == d:
         alt = None
-    e = Entry(name, level, reason, d, ev, alt=alt, note=note, houses=houses)
+    e = Entry(name, level, reason, d, ev, alt=alt, note=note, houses=houses, basis=f.basis(d if d0 is None else d0))
     if opts.d4_context and code in ANALOGY and score(d) != 0:
         clash = (houses - {1, h}) & plan.role_houses()
         if clash:
@@ -678,16 +748,37 @@ def build_ledger(chart, plan, opts=Options()):
     if plan.matter == "离开" and plan.early_departure:
         codes.append("II9")
     entries = [_entry(c, f, plan, h, opts) for c in codes]
+    ranks = [1 if c.rstrip("*") == "PI3" else 0 for c in codes]
     if not m.has_i4:
         d, ev = p_i4(f)
-        entries.append(Entry("P-I.4", "B（通用环境）", "一般所谋之事能否达成", d, ev))
+        entries.append(Entry("P-I.4", "B（通用环境）", "一般所谋之事能否达成", d, ev, basis=f.basis(d))); ranks.append(2)
     d, ev = p_iv1(f)
-    entries.append(Entry("P-IV.1", "B（通用环境）", "角宫、三方宫吉凶布局（omnibus solution）", d, ev))
+    entries.append(Entry("P-IV.1", "B（通用环境）", "角宫、三方宫吉凶布局（omnibus solution）", d, ev, basis=f.basis(d)))
+    ranks.append(2)
     if opts.d2_link:
         e = link_entry(f, h)
         if e:
-            entries.append(e)
+            entries.append(e); ranks.append(3)
+    if opts.dedup:
+        _same_source(entries, ranks)
     return entries
+
+
+def _same_source(entries, ranks):
+    """rubric §1.2 同源只计一次（12-04 推广）：事项宫 P-I.3、通用环境 P-I.4／P-IV.1 据以定方向的盘面事实，若已全被位次在前的
+    同向条目计过，这一条不再计分，记"同源不计"。位次：本事古法 > 事项宫 P-I.3 > P-I.4、P-IV.1（同位次按账本顺序）；本事古法
+    之间不去重，连接不参与。事实由各规则登记（Facts.cite）；没登记的不被去掉，也不替别人计过。两说条目按第一读法。"""
+    seen = {1: {}, -1: {}}
+    for i in sorted(range(len(entries)), key=lambda j: ranks[j]):
+        e, s = entries[i], entries[i].score
+        if not s or not e.basis:
+            continue
+        if ranks[i] > 0 and all(x in seen[s] for x in e.basis):
+            src = "、".join(dict.fromkeys(seen[s][x] for x in sorted(e.basis)))
+            e.excluded = f"同源不计：所据事实（{'、'.join(sorted(e.basis))}）已由 {src} 计过"
+            continue
+        for x in e.basis:
+            seen[s].setdefault(x, e.rule_id)
 
 
 def _tier(entries, reading=0):
@@ -952,7 +1043,7 @@ def judge(chart, plan, opts=Options(), variants=()):
     failed = [q["name"] for q in qs if q["result"] == "不成立"]
     return {
         "matter": plan.matter, "matter_house": plan.house_of_matter(), "level": m.level,
-        "ledger": [e.__dict__ | {"score": e.score, "houses": sorted(e.houses)} for e in entries],
+        "ledger": [e.__dict__ | {"score": e.score, "houses": sorted(e.houses), "basis": sorted(e.basis)} for e in entries],
         "sum": total, "tier": tier, "strength": strength, "branches": branches, "sensitive": sensitive,
         "ability": ab, "chain": chain, "qualifiers": qs, "condition_failed": failed,
         "timing": "none" if tier == "偏不成" or strength == "盘面未给方向" or m.timing == "none" or failed
