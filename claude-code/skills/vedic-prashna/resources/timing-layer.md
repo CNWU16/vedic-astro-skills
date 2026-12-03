@@ -101,10 +101,10 @@ python scripts/build_timing_overlay.py \
   --lat <lat> --lon <lon> --tz "<IANA>" \
   --matter-house <1-12> --mode general|return \
   --verdict favorable|pending \
-  --out-dir "<当前 prashna_* 目录>"
+  --out-dir "<当前 prashna_* 目录>" [--arudha <星座>]
 ```
 
-- `--datetime/--lat/--lon/--tz` 必须与标准 builder 完全一致，不能另取处理时刻。
+- `--datetime/--lat/--lon/--tz` 必须与标准 builder 完全一致，不能另取处理时刻；起盘元信息写了「后续脚本另加: --arudha」时照抄（`judgment-rubric.md` §14.1）。
 - `--verdict`：`favorable` 对应偏成，`pending` 对应持平。偏不成不运行。
 - 产物是当前 `prashna_*` 目录下的 `timing_overlay.md`，不改 `structured_prashna.md`。
 

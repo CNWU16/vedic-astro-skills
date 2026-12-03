@@ -11,9 +11,12 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import copy
+
 import pytz
 
 import engine
+from format_prashna_standard import SIGNS, _shadvarga_signs
 
 
 DATETIME_FORMATS = (
@@ -107,13 +110,50 @@ def _format_degree(longitude: float) -> str:
     return f"{whole}°{minute:02d}'{second:04.1f}\""
 
 
+# —— Arudha：同一上升星座内的又一个问题（Prasna Marga VIII.29、II.7–11；judgment-rubric.md §14.1）——
+# PM II.7–9 方位圈：Mesha、Vrishabha 东；Mithuna 东南；Karkataka、Simha 南；Kanya 西南；Thula、Vrischika 西；Dhanus 西北；
+# Makara、Kumbha 北；Meena 东北。八方位各 45°：双体座各占一整个方位，其余各占半个（Raman 注）。文字点选＝16 格、每格 22.5°，
+# 从东起按星座顺序排，提问人只报格号，不看对应星座。
+ARUDHA_SLOTS = ("Aries", "Taurus", "Gemini", "Gemini", "Cancer", "Leo", "Virgo", "Virgo",
+                "Libra", "Scorpio", "Sagittarius", "Sagittarius", "Capricorn", "Aquarius", "Pisces", "Pisces")
+
+
+def apply_arudha(chart: dict, sign: str) -> dict:
+    """本题第 1 宫取 Arudha（PM VIII.29 十二宫之事从 Lagna 或 Arudha 读；VIII.35 前文所说 Lagna 皆可作 Arudha）。
+    度数取提问时刻的上升度数（Arudha Sphuta：Arudha 星座加上升度数，PM "Arudha Position"）。只换参照：各星落宫、宫主、
+    照射所及之宫、上升的分盘位置按 Arudha Sphuta 重算；行星经度、尊贵度、燃烧、月相不变。提问时刻的上升另存 udaya_lagna。"""
+    c = copy.deepcopy(chart)
+    si = SIGNS.index(sign)
+    up = c["lagna"]
+    lon = si * 30.0 + up["degree"]
+    c["udaya_lagna"] = {k: up[k] for k in ("sign", "sign_idx", "degree", "longitude", "deg_str")}
+    c["lagna"] = {**up, "longitude": lon, "sign": sign, "sign_idx": si, "nakshatra": engine.get_nakshatra(lon), "house": 1}
+    for p in c["planets"].values():
+        p["house"] = engine.get_house(p["sign_idx"], si)
+    lords = engine.calc_house_lords(si)
+    for info in lords.values():
+        if info["lord"] in c["planets"]:
+            info["lord_house"] = c["planets"][info["lord"]]["house"]
+    c["house_lords"] = lords
+    c["graha_drishti"] = engine.calc_graha_drishti(c["planets"])
+    vargas = _shadvarga_signs(sign, up["degree"])
+    divisional = c.setdefault("divisional_charts", {})
+    for key, n in (("D3", 3), ("D9", 9), ("D12", 12), ("D30", 30)):
+        divisional.setdefault(key, {})["Lagna"] = {
+            "sign": vargas[key], "sign_idx": SIGNS.index(vargas[key]), "degree": round((lon * n) % 30, 4)}
+    c["arudha"] = {"sign": sign, "udaya": up["sign"]}
+    return c
+
+
 def calculate_prashna_chart(
     dt_local: datetime,
     latitude: float,
     longitude: float,
     timezone: str,
+    arudha: str | None = None,
 ) -> dict:
-    """Return the shared chart computed at the exact (second-precise) question instant."""
+    """Return the shared chart computed at the exact (second-precise) question instant.
+    arudha：起盘产物元信息写了 Arudha 时照抄，本题第 1 宫换成它（apply_arudha）。"""
     chart = engine.calculate_full_chart(
         dt_local.year,
         dt_local.month,
@@ -134,4 +174,4 @@ def calculate_prashna_chart(
         "datetime": dt_local.isoformat(),
         "seconds_preserved": True,
     }
-    return chart
+    return apply_arudha(chart, arudha) if arudha else chart

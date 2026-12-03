@@ -760,6 +760,11 @@ def format_standard_layer(chart):
         if lagna["sign"] == "Gemini"
         else ""
     )
+    if chart.get("arudha"):
+        lines.append(
+            f"| 第 1 宫 | Arudha {lagna['sign']}（提问时刻上升 {chart['arudha']['udaya']}） | "
+            "同一上升星座内的又一个问题（`judgment-rubric.md` §14.1）；本盘凡称 Lagna 皆指 Arudha，度数取上升度数 |"
+        )
     lines.append(
         f"| Lagna | {lagna['sign']} {lagna['deg_str']} | "
         f"{_modality(lagna['sign'])}; {_rising_type(lagna['sign'])}{gemini_note} |"

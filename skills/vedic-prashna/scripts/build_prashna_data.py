@@ -45,6 +45,9 @@ if str(_CALC_SCRIPTS) not in sys.path:
 
 from format_prashna_standard import format_standard_layer  # noqa: E402
 from prashna_time import (  # noqa: E402
+    ARUDHA_SLOTS,
+    SIGNS,
+    apply_arudha,
     calculate_prashna_chart,
     datetime_slug,
     format_wall_time,
@@ -74,6 +77,10 @@ def parse_args():
                     help="问题短标签(kebab-case, 1-30 字符 [a-z0-9-])")
     ap.add_argument("--out-parent", default=".",
                     help="独立子目录的父目录(默认 CWD)")
+    ap.add_argument("--prev-lagna", choices=SIGNS,
+                    help="同一次对话里上一个不同问题那张盘的「上升（提问时刻）」星座；与本问相同时本问取 Arudha")
+    ap.add_argument("--arudha-slot", type=int, choices=range(1, 17),
+                    help="提问人报的格号 1–16（judgment-rubric.md §14.1）；只在本问与上一问同一上升星座时用")
     args = ap.parse_args()
 
     if not LABEL_RE.match(args.label):
@@ -87,7 +94,7 @@ def parse_args():
 
 
 def build_prashna_header(
-    dt, lat, lon, tz, question, label, chart_ayanamsa, dst_info, calc_meta=None
+    dt, lat, lon, tz, question, label, chart_ayanamsa, dst_info, calc_meta=None, frame=None
 ):
     lines = []
     lines.append("## 元信息\n")
@@ -96,6 +103,8 @@ def build_prashna_header(
     lines.append(f"提问日期: {dt.strftime('%Y-%m-%d')}")
     lines.append(f"提问时间: {format_wall_time(dt)}")
     lines.append(f"脚本时刻: {instant_text(dt)}（后续脚本的 --datetime 照抄这一行）")
+    for line in frame or ():
+        lines.append(line)
     lines.append(f"提问地点: ({lon:.3f}, {lat:.3f})")
     lines.append(f"时区: {tz}")
     lines.append("时间精度: 秒级输入已保留；小数秒按原输入/本机消息时间保留")
@@ -131,13 +140,31 @@ def main():
     # 1. 起盘(复用共享 engine，只读调用)
     chart = calculate_prashna_chart(args.dt, args.lat, args.lon, args.tz)
 
+    # 1b. 同一上升星座内的又一个问题取 Arudha（judgment-rubric.md §14.1）：上一问的上升星座由模型从本次对话照抄
+    udaya = chart["lagna"]
+    frame = [f"上升（提问时刻）: {udaya['sign']} {udaya['deg_str']}"]
+    if args.prev_lagna == udaya["sign"]:
+        if args.arudha_slot is None:
+            print(f"[需要点选] 本问与上一问同在 {udaya['sign']} 上升之内：请提问人先想着这件事，凭直觉从 1 到 16 里报一个数"
+                  "（不告诉对应哪个星座），再带 --arudha-slot 重跑。未写任何文件。")
+            sys.exit(3)
+        sign = ARUDHA_SLOTS[args.arudha_slot - 1]
+        chart = apply_arudha(chart, sign)
+        frame += [f"第 1 宫: Arudha {sign}（提问人报第 {args.arudha_slot} 格；与上一问同在 {udaya['sign']} 上升之内，"
+                  "PM VIII.29、II.7–11；度数取上升度数）",
+                  f"后续脚本另加: --arudha {sign}（判定、时间副层照抄；Tajika 主星照标准层）"]
+    else:
+        if args.arudha_slot is not None:
+            print(f"[提示] 上升已换（上一问 {args.prev_lagna or '—'}，本问 {udaya['sign']}），本问用上升，--arudha-slot 不用。")
+        frame.append("第 1 宫: 上升（提问时刻）")
+
     # 2. 由 Prashna 专用 formatter 输出白名单字段；不消费共享 natal formatter。
     data_section = format_standard_layer(chart)
 
     # 3. 组装 Prashna 专用头部
     head = build_prashna_header(
         args.dt, args.lat, args.lon, args.tz, args.question, args.label,
-        chart['ayanamsa'], chart.get('dst_info'), chart.get('calc_meta'),
+        chart['ayanamsa'], chart.get('dst_info'), chart.get('calc_meta'), frame,
     )
 
     # 4. Moon 当前事实(沙箱内计算，不生成全局成败或时间窗)
@@ -170,6 +197,8 @@ def main():
         f"{format_wall_time(args.dt)} ({args.tz})"
     )
     print(f"     具体问题: {args.question}")
+    if chart.get("arudha"):
+        print(f"     第 1 宫: Arudha {chart['arudha']['sign']}；后续脚本另加 --arudha {chart['arudha']['sign']}")
 
 
 if __name__ == "__main__":

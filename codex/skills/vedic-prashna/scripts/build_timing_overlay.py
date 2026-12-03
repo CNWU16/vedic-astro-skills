@@ -35,6 +35,7 @@ from calc_timing import (  # noqa: E402
     t4_navamsa_lord_period,
 )
 from prashna_time import (  # noqa: E402
+    SIGNS,
     calculate_prashna_chart,
     format_wall_time,
     local_datetime_to_jd,
@@ -67,6 +68,7 @@ def parse_args() -> argparse.Namespace:
         help="标准层内部档：favorable=偏成，pending=持平；偏不成档不运行本脚本",
     )
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument("--arudha", choices=SIGNS, help="起盘产物元信息「后续脚本另加」写了才照抄")
     args = parser.parse_args()
 
     if not math.isfinite(args.lat) or not -90.0 <= args.lat <= 90.0:
@@ -90,7 +92,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    chart = calculate_prashna_chart(args.dt, args.lat, args.lon, args.tz)
+    chart = calculate_prashna_chart(args.dt, args.lat, args.lon, args.tz, args.arudha)
     planets = chart["planets"]
 
     if args.mode == "return":

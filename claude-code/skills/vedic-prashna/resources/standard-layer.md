@@ -17,7 +17,7 @@
 | `K` | KN Rao 本人直接表述或本人署名案例 | 可进入，但不得扩大原文适用范围 |
 | `P` | *Shatpanchasika* 原文／可定位译文 | 可进入；专题规则只用于对应题型 |
 | `B` | Bhavan／Journal of Astrology 实例 | 可作兼容性与用法证据，不冒充 KN Rao 原话 |
-| `M` | *Prasna Marga*／Kerala 系（Raman 译注） | 有条件进入：逐偈核过原文并记 `M-章.偈`；只用 §4 白名单数据；专题条只用于对应题型；不收寿命、死亡、贞洁、子女夭折、相貌等 C 级内容。征兆、触碰部位、Arudha、Gulika、Thrisphuta、Yama Sukra、仪式补救不收。宫义、星义（XIV.3–14、20–22、31–37、44–48）不单独计分，用于取象、按需读、行动链与叙述（`house-meanings.md`）。时间模块见 `timing-layer.md` |
+| `M` | *Prasna Marga*／Kerala 系（Raman 译注） | 有条件进入：逐偈核过原文并记 `M-章.偈`；只用 §4 白名单数据；专题条只用于对应题型；不收寿命、死亡、贞洁、子女夭折、相貌等 C 级内容。征兆、触碰部位、Gulika、Thrisphuta、Yama Sukra、仪式补救不收；Arudha 只收作同一上升星座内又一个问题的第 1 宫（II.7–11、VIII.26–35，`judgment-rubric.md` §14.1，创始人 2026-12-04 定），Arudha 效应诸偈（VIII.1–4 等）不收。宫义、星义（XIV.3–14、20–22、31–37、44–48）不单独计分，用于取象、按需读、行动链与叙述（`house-meanings.md`）。时间模块见 `timing-layer.md` |
 | `T` | Tajika | 仅 Tajika 沙箱 |
 | `KP` | Krishnamurti Paddhati | 仅 KP 独立栈 |
 | `E` | 工程／产品规则 | 可作输入、隔离和置信度门控，不冒充古典教义 |
@@ -42,7 +42,7 @@
 | Lagna／Lagna 主表示求问者和事情的当前状态 | `P-I.2~4/B` | 全部 | 核心 |
 | 事项宫被其宫主或吉星占据／照射则增强，受凶星伤害则减损 | `P-I.3` | 全部宫位 | 核心；吉凶按 §2.1 |
 | 一般所谋之事可检查 Lagna、Lagna 所落 varga、头升／背升及吉凶扶压 | `P-I.4` | 一般事业成败 | 条件适用 |
-| “falls in a benefic's varga” 的 varga 指六分盘：Lagna、Hora、Drekkana、Navamsa、Dwadasamsa、Trimsamsa（注）；六个座主按 §2.1 功能吉凶计数，吉多算落吉 varga，凶多算反之，相等不计。数法出处：*Prasna Marga* 两偈用同类条件“has a number of benefic vargas”（`M-VIII.29` 说 Lagna，`M-XXIV.45` 说 ascendant，都与“吉星占 Lagna”并列），`M-VIII.29` 注“whether the Lagna has more benefic vargas or malefic ones”；`M-XVIII.148` 注按座主逐个数 varga。Hora 取传统 Sun／Moon Hora（`M-XVIII.148` 注 Virgo 30° 算例为证） | `P-I.4` 注；数法 `M-VIII.29` 注、`M-XXIV.45`、`M-XVIII.148` 注 | 一般事业成败 | 采纳（执行口径）；VIII.29 注称该偈 Lagna 指 Arudha，Arudha 不收，只借其数法；PM 注的七分盘多 Saptamsa，按 Ayer 注取六；数据见 §4 第 2 项 |
+| “falls in a benefic's varga” 的 varga 指六分盘：Lagna、Hora、Drekkana、Navamsa、Dwadasamsa、Trimsamsa（注）；六个座主按 §2.1 功能吉凶计数，吉多算落吉 varga，凶多算反之，相等不计。数法出处：*Prasna Marga* 两偈用同类条件“has a number of benefic vargas”（`M-VIII.29` 说 Lagna，`M-XXIV.45` 说 ascendant，都与“吉星占 Lagna”并列），`M-VIII.29` 注“whether the Lagna has more benefic vargas or malefic ones”；`M-XVIII.148` 注按座主逐个数 varga。Hora 取传统 Sun／Moon Hora（`M-XVIII.148` 注 Virgo 30° 算例为证） | `P-I.4` 注；数法 `M-VIII.29` 注、`M-XXIV.45`、`M-XVIII.148` 注 | 一般事业成败 | 采纳（执行口径）；VIII.29 注称该偈 Lagna 指 Arudha；第一问照用上升，只借其数法（Arudha 只补同一上升星座内的又一个问题，`judgment-rubric.md` §14.1）；PM 注的七分盘多 Saptamsa，按 Ayer 注取六；数据见 §4 第 2 项 |
 | 混合配置表示困难后成：(1)(2) 一合一不合、吉凶星同占头升 Lagna、Pisces 上升；由吉的影响是否占优定局（“preponderance of benefic influence will decide the issue”），不能由单一弱点判死 | `P-I.4` 及注 | 一般事业成败 | 核心；占优数法见 `judgment-rubric.md` §3 |
 | Lagna、Sun、Moon 动／静星座“snapshot” | `K` | KN Rao 的有限快照法 | 只作有限辅证；本人明说并非总有效 |
 | 1宫代表一方、7宫代表另一方 | `B-article-99` | 双方／谈判案例 | B级题型可用 |
@@ -205,12 +205,13 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
 10. 时间副层的指针说明（时间本身只写在 `timing_overlay.md`）；
 11. 由第 4–6 项派生、只列事实的三张表：宫主能力与连接（能力层、意愿层）；行动者视角（转宫）与行动链
     （行动型问题，`judgment-rubric.md` §8）；征象星串联。不进账本合计。
+12. 第 1 宫取 Arudha 时（`judgment-rubric.md` §14.1）：Arudha 星座与提问时刻上升；第 1、2、4、5 项按 Arudha 与 Arudha Sphuta 给出。
 
 判定产物 `prashna_verdict.json`／`prashna_verdict.md` 由判定脚本只读本白名单字段与取象单生成。
 
 默认产物禁止出现：
 
-- Chara Karaka、DK、UL、AL；
+- Chara Karaka、DK、UL、AL（本命 Jaimini 的 Arudha Lagna，不是 §14.1 点选的 Arudha）；
 - SAV／BAV、Shadbala、Bhava Bala；
 - 完整 D9、D10、D4、D5 或其他本命分盘；
 - natal yoga prescan、本命 P1 起点 `functional_nature`（宫表的 Ayer 吉凶标签是 `P-I.3`
@@ -272,7 +273,7 @@ B级照常计分，不得把 B 自动记持平。自然 Karaka 只能作有来�
 - G. N. Saxena, [“Case Study of a Prediction – Missing Persons”](https://www.journalofastrology.com/article.php?article_id=153)：
   Bhavan 实例；含 Tajika，不可整体搬入标准层。
 - [*Prasna Marga*, B. V. Raman 译本](https://archive.org/details/PrasnaMargaBVR)：
-  VI.39、65–67；VIII.29、63–65；XIV.3–14、20–48、81–83、85–86、88、90、98、115–120；XVII.5、8–9、11–19、31 及注；XVIII.30、148 注；
+  II.7–11、114；VI.39、65–67；VIII.29（及 26–35）、63–65；XIV.3–14、20–48、81–83、85–86、88、90、98、115–120；XVII.5、8–9、11–19、31 及注；XVIII.30、148 注；
   XXIV.45、68；XXVII.15–16；XXVIII.1–6、19；Appendix IV。
 - *Shatpanchasika*, V. A. K. Ayer 译本（*Indian Horary*）：I.2–5、I.7、II.1–2、II.5、II.9、
   II.11、III.1、III.3–5、IV.1–5、V.1–3、V.5、VI.1–4、VII.1–4、VII.12–13，

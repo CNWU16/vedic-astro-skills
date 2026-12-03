@@ -679,6 +679,97 @@ def test_known_instant_text() -> None:
     assert got == ["2026-03-29T00:58:30.000000Z", "2026-03-29T01:00:30.000000Z"], got
 
 
+def test_arudha_frame() -> None:
+    """同一上升星座内的又一个问题：第 1 宫取 Arudha（judgment-rubric.md §14.1，2026-12-04）。
+    只换参照：宫位、宫主、照射、上升的分盘位置按 Arudha Sphuta 重算，行星本身不动；起盘脚本没拿到格号就停、不写文件。"""
+    calc = SKILLS_ROOT / "vedic-calculator" / "scripts"
+    scripts = PRASHNA_ROOT / "scripts"
+    if not (calc / "engine.py").exists() or not (scripts / "prashna_time.py").exists():
+        return
+    for p in (str(calc), str(scripts)):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import io
+    import contextlib
+    import subprocess
+    import tempfile
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            import prashna_time as pt
+            import format_prashna_standard as fs
+            import judge_prashna_standard as judge
+    except ImportError as e:
+        raise AssertionError(f"依赖缺失（用 vedic-calculator 的 venv 跑）：{e}")
+
+    # 16 格：按星座顺序，双体座各两格（PM II.7–9 Raman 注：双体座各占一整个方位）
+    slots = pt.ARUDHA_SLOTS
+    assert len(slots) == 16 and list(dict.fromkeys(slots)) == fs.SIGNS, slots
+    dual = {"Gemini", "Virgo", "Sagittarius", "Pisces"}
+    assert all(slots.count(s) == (2 if s in dual else 1) for s in fs.SIGNS), slots
+
+    tz, lat, lon = "Asia/Shanghai", 22.555, 113.883
+    dt = datetime(2026, 10, 21, 14, 0, 50, tzinfo=ZoneInfo(tz))
+    with contextlib.redirect_stdout(io.StringIO()):
+        c = pt.calculate_prashna_chart(dt, lat, lon, tz)
+    assert c["lagna"]["sign"] == "Capricorn" and "arudha" not in c
+
+    # 取自身上升＝原盘：宫位、宫主、照射与 engine 的 D3／D9／D12／D30 上升行逐项复现
+    same = pt.apply_arudha(c, "Capricorn")
+    assert {n: p["house"] for n, p in same["planets"].items()} == {n: p["house"] for n, p in c["planets"].items()}
+    assert same["house_lords"] == c["house_lords"] and same["graha_drishti"] == c["graha_drishti"]
+    for k in ("D3", "D9", "D12", "D30"):
+        assert same["divisional_charts"][k]["Lagna"] == c["divisional_charts"][k]["Lagna"], k
+    assert abs(same["lagna"]["longitude"] - c["lagna"]["longitude"]) < 1e-9
+
+    # 换到 Aries：行星不动，宫位从 Aries 起；Aries 20.02° 手算 D3 第 3 段 Sagittarius、D9 第 7 段 Libra、
+    # D12 第 9 段 Sagittarius、D30 奇数座 18–25° 属 Mercury＝Gemini
+    a = pt.apply_arudha(c, "Aries")
+    assert a["arudha"] == {"sign": "Aries", "udaya": "Capricorn"} and a["udaya_lagna"]["sign"] == "Capricorn"
+    assert a["lagna"]["sign"] == "Aries" and a["lagna"]["degree"] == c["lagna"]["degree"]
+    assert c["lagna"]["sign"] == "Capricorn", "原盘被改动"
+    for n, p in a["planets"].items():
+        assert p["longitude"] == c["planets"][n]["longitude"], n
+        assert p["house"] == (p["sign_idx"] - 0) % 12 + 1, n
+    assert a["house_lords"][1]["sign"] == "Aries" and a["house_lords"][1]["lord"] == "Mars"
+    got = tuple(a["divisional_charts"][k]["Lagna"]["sign"] for k in ("D3", "D9", "D12", "D30"))
+    assert got == ("Sagittarius", "Libra", "Sagittarius", "Gemini"), got
+    text = "\n".join(fs._shadvarga_lines(a))
+    assert "unavailable" not in text and "不一致" not in text, text
+
+    # 判定脚本：本盘与前后误差盘都用同一个 Arudha
+    with contextlib.redirect_stdout(io.StringIO()):
+        base, variants = judge.charts(dt, lat, lon, tz, "city", "Aries")
+    assert all(x["lagna"]["sign"] == "Aries" for x in [base] + [v for _, v in variants])
+
+    # 起盘脚本：同一上升星座没给格号就停（退出码 3、不写文件）；给了格号取 Arudha；上升已换则不用格号
+    def build(parent, *extra):
+        cmd = [sys.executable, "-B", str(scripts / "build_prashna_data.py"), "--datetime", "2026-10-21 14:00:50",
+               "--lat", str(lat), "--lon", str(lon), "--tz", tz, "--question", "q", "--label", "t",
+               "--out-parent", parent, *extra]
+        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    def product(parent):
+        found = list(Path(parent).glob("prashna_*/structured_prashna.md"))
+        return found[0].read_text(encoding="utf-8") if found else None
+
+    with tempfile.TemporaryDirectory() as d:
+        r = build(d, "--prev-lagna", "Capricorn")
+        assert r.returncode == 3 and "[需要点选]" in r.stdout and not any(Path(d).iterdir()), (r.returncode, r.stdout[-400:])
+    with tempfile.TemporaryDirectory() as d:
+        r = build(d, "--prev-lagna", "Capricorn", "--arudha-slot", "1")
+        out = product(d)
+        assert r.returncode == 0 and out, r.stderr[-800:]
+        assert "第 1 宫: Arudha Aries（提问人报第 1 格" in out and "后续脚本另加: --arudha Aries" in out, out[:1500]
+        assert "| 第 1 宫 | Arudha Aries（提问时刻上升 Capricorn）" in out and "| Lagna | Aries 20°" in out
+    with tempfile.TemporaryDirectory() as d:
+        r = build(d, "--prev-lagna", "Sagittarius", "--arudha-slot", "1")
+        out = product(d)
+        assert r.returncode == 0 and out and "[提示] 上升已换" in r.stdout, r.stderr[-800:]
+        assert "第 1 宫: 上升（提问时刻）" in out and "Arudha" not in out and "| Lagna | Capricorn 20°" in out
+
+
 def _run(name, fn):
     try:
         fn()
@@ -704,6 +795,7 @@ if __name__ == "__main__":
         _run("exact_second_chart", test_exact_second_chart),
         _run("judge_worked_example", test_judge_worked_example),
         _run("known_instant_text", test_known_instant_text),
+        _run("arudha_frame", test_arudha_frame),
     ]
     if all(results):
         print("\n[GREEN] 七条隔离断言、时间副层算例、标准层算例、秒级整盘算例与判定算例全绿。")

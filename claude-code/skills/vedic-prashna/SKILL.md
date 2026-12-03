@@ -65,7 +65,7 @@ SAV 工具迁入提问盘。
 
 不得消费或输出：
 
-- Chara Karaka、DK、UL、AL；
+- Chara Karaka、DK、UL、AL（本命 Jaimini 的 Arudha Lagna，不是 `judgment-rubric.md` §14.1 提问人点选的 Arudha）；
 - SAV／BAV、Shadbala、Bhava Bala；
 - 完整 D9、D10、D4、D5 等本命分盘；
 - 本命 P1 起点（engine `functional_nature`）、natal yoga prescan（宫表的吉凶标签是 `P-I.3` 注的 Ayer 功能吉凶，从被占据／照射的星座起算，不是 P1）；
@@ -89,6 +89,7 @@ Dwadasamsa、Trimsamsa 六分盘）、`P-I.7`、`P-VI.1~2`、`P-VI.4`、`P-VII.1
 | 具体问题 | 一个可观察结果，或一个描述对象（相处、局面）；一句多问先拆、先选一个（`question-decomposition.md` 第 8 节） |
 | 提问时刻 | 用户说"现在"或直接发问时，取用户这条消息到达的时刻（提问地时区，保留秒和小数秒）；不在处理数分钟后另取整分钟。用户给了显式时刻就用它 |
 | 提问地点 | 城市或经纬度；必须能确定 IANA 时区。只给城市名时查 `locations.md`；地点、时区未知时澄清，不用机器时区代替 |
+| 同一次对话里的又一个问题 | 不同的新问题照常起盘，起盘时带上一张盘元信息的「上升（提问时刻）」星座（`--prev-lagna`）。上升没换星座时脚本会停下要一个格号：请提问人先想着这件事，凭直觉从 1 到 16 报一个数，不告诉对应哪个星座，再带 `--arudha-slot` 重跑；本题第 1 宫取 Arudha（`judgment-rubric.md` §14.1）。同一问题不另起盘（`qa_rules.md` §1） |
 
 时间地点由提问人负责：按所给的起盘，不因精度追问用户，也不在判读里谈输入精度（`judgment-rubric.md` §13）。
 
@@ -106,12 +107,14 @@ python scripts/build_prashna_data.py \
   --datetime "<YYYY-MM-DD HH:MM[:SS[.ffffff]][+HH:MM]|now>" \
   --lat <lat> --lon <lon> --tz "<IANA>" \
   --question "<single observable question>" \
-  --label "<kebab-case>" --out-parent "<parent>"
+  --label "<kebab-case>" --out-parent "<parent>" \
+  [--prev-lagna <上一问的上升星座> [--arudha-slot <1-16>]]
 ```
 
 `build_prashna_data.py` 只读共享 engine，并用 Prashna 专用 formatter 输出白名单。进入下一阶段条件：产物存在，默认白名单无越权字段。
 
-后面脚本的 `--datetime` 都照抄产物元信息的「脚本时刻」那一行，它带 UTC 偏移，是起盘用的同一个瞬间。
+后面脚本的 `--datetime` 都照抄产物元信息的「脚本时刻」那一行，它带 UTC 偏移，是起盘用的同一个瞬间。元信息有「后续脚本另加: --arudha <星座>」时，
+判定与时间副层照抄这个参数；Tajika 的问者星照标准层的 Lagna 主（此时是 Arudha 主）。
 
 ---
 
@@ -137,7 +140,7 @@ python scripts/judge_prashna_standard.py \
   --datetime "<structured_prashna.md 元信息「脚本时刻」>" \
   --lat <lat> --lon <lon> --tz "<IANA>" \
   --plan "<当前 prashna_* 目录>/prashna_plan.json" \
-  --out-dir "<当前 prashna_* 目录>"
+  --out-dir "<当前 prashna_* 目录>" [--arudha <元信息「后续脚本另加」的星座>]
 ```
 
 读 `prashna_verdict.md`：成事账（每条规则、方向、计分、合计）、内部档与强度、能力层、限定语、行动链、输入提示。判读按它写，**不手算、不改档**。描述型只有事实表，没有档。
@@ -157,7 +160,7 @@ python scripts/build_timing_overlay.py \
   --lat <lat> --lon <lon> --tz "<IANA>" \
   --matter-house <判定的事项宫> --mode <timing 字段：general|return> \
   --verdict favorable|pending \
-  --out-dir "<当前 prashna_* 目录>"
+  --out-dir "<当前 prashna_* 目录>" [--arudha <元信息「后续脚本另加」的星座>]
 ```
 
 偏成写"约……"，持平写成条件式（"如果推进顺利，大约……"）；偏不成不运行，判读单写明不给时间、什么变化之后可以再问。几个候选并列，不平均、

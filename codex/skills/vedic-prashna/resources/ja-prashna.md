@@ -38,6 +38,7 @@ calculation, evidence ledger, judgment authority, or follow-up boundaries in
 | judgment ledger | 判定根拠表 |
 | Tajika | タージカ（Tajika） |
 | KP 1-249 | KP 1–249 独立方式 |
+| Arudha | アールーダ（Arudha） |
 
 Keep filenames, stack names, rule IDs, chart codes, JSON keys, timestamps, scores,
 and evidence citations unchanged.
@@ -54,6 +55,15 @@ Eligibility clarification example:
 
 > この質問で「成立」とみなす観察可能な結果を一つに絞ります。単なる連絡、
 > 交渉開始、契約成立のどれを判定したいですか。
+
+When the builder stops for an Arudha slot (another question in the same conversation while the
+rising sign is unchanged, `judgment-rubric.md` §14.1), ask:
+
+> この件を思い浮かべながら、1 から 16 までの数字を直感で一つ選んでください。
+
+Do not say which sign each number stands for. In the body, say once in plain Japanese that this
+question starts from the sign of the chosen number because it came soon after the previous one;
+do not call it the querent's rising sign.
 
 Do not request a KP number unless the selected optional KP path is validly activated.
 Do not imply that Tajika or KP can revise the classical standard result by voting

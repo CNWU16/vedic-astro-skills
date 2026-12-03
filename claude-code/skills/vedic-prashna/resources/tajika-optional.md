@@ -9,7 +9,7 @@
 只在用户明确要求 Tajika、Itthasala、applying/separating 或十六 Yoga 时运行。
 必须先完成标准层 Phase 2，取得：
 
-- 问者星：Lagna lord；
+- 问者星：Lagna lord（第 1 宫取 Arudha 时是 Arudha 主，`judgment-rubric.md` §14.1）；
 - 事项星：唯一主事项宫之主。
 
 不得固定加入自然 Karaka；Moon 只按 Kamboola／Khallasara 等原规则进入。

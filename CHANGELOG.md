@@ -8,6 +8,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-11-30
 
+### 即时盘：同一上升星座内的又一个问题，第 1 宫取 Arudha（12-04，两仓共用）
+
+- 创始人 12-04 定：上升为主。同一次对话已为另一个问题起过盘、本问提问时刻的上升仍是同一星座时，请提问人凭直觉报 1–16 的一个数（不告诉
+  对应哪个星座），本题第 1 宫取这个数对应的星座（Arudha）。出处 *Prasna Marga* VIII.26–29、35，II.7–11、114；canonical `judgment-rubric.md` §14.1。
+  不取每问都点、两者取强、按情境挑。第一问、上升已换、同一问题的追问都照旧用上升。
+- 只换参照：`prashna_time.apply_arudha` 按 Arudha 重排落宫、宫主、照射；要度数的（六分盘、rising Navamsa）用 Arudha Sphuta（Arudha 星座加
+  上升度数）。行星、尊贵度、燃烧、月相不动，规则与计分不改。
+- 起盘加 `--prev-lagna`／`--arudha-slot`：同一上升星座而没给格号时退出码 3、不写文件；产物元信息记提问时刻上升、第 1 宫和
+  "后续脚本另加: --arudha"。判定、时间副层加 `--arudha`，`prashna_verdict.json` 带 `arudha`。Tajika 问者星照标准层第 1 宫主；KP 不受影响。
+- `standard-layer.md`：M 准入与六分盘行里 Arudha 从"不收"改为只收 §14.1 这一处，Arudha 效应诸偈仍不收；AL 注明是本命 Jaimini 的
+  Arudha Lagna，不是这里的 Arudha。写法（`judgment-writing.md` 第 13 条）：正文一句白话交代起点，不说成提问人的上升星座。
+- 测量（30 年网格 300 盘 × 15 题）：同一刻两道不同题同档 56%，第二道取 Arudha 后 42%（随便两个时刻 39%）；Arudha 盘三档
+  48.5／19.2／32.3，上升盘 50.8／19.8／29.4。判定规则未动，验收集不变。测试补 `arudha_frame`。即时盘仍暂停上线。
+
 ### 即时盘能力否决补上征象星；改正两处前后不一致（12-03 第二批，两仓共用）
 
 - 自查第一批：写"原文这一偈直说结果为否，不另设救应"说过头了。`M-XIV.39` 原文是宫主与征象星都弱且落 6／8／12 宫，`M-XIV.41` 说

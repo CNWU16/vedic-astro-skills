@@ -29,24 +29,26 @@ if str(_CALC) not in sys.path:
     sys.path.insert(0, str(_CALC))
 
 from prashna_rules import DIRECTION_TEXT, Plan, judge  # noqa: E402
-from prashna_time import calculate_prashna_chart, format_wall_time, parse_local_datetime, shift_seconds  # noqa: E402
+from prashna_time import SIGNS, calculate_prashna_chart, format_wall_time, parse_local_datetime, shift_seconds  # noqa: E402
 
 WINDOW = {"city": 60, "exact": 30}
 
 
-def charts(dt, lat, lon, tz, location):
+def charts(dt, lat, lon, tz, location, arudha=None):
     with contextlib.redirect_stdout(io.StringIO()):
-        base = calculate_prashna_chart(dt, lat, lon, tz)
+        base = calculate_prashna_chart(dt, lat, lon, tz, arudha)
         w = WINDOW[location]
-        variants = [(f"−{w} 秒", calculate_prashna_chart(shift_seconds(dt, -w), lat, lon, tz)),
-                    (f"+{w} 秒", calculate_prashna_chart(shift_seconds(dt, w), lat, lon, tz))]
+        variants = [(f"−{w} 秒", calculate_prashna_chart(shift_seconds(dt, -w), lat, lon, tz, arudha)),
+                    (f"+{w} 秒", calculate_prashna_chart(shift_seconds(dt, w), lat, lon, tz, arudha))]
     return base, variants
 
 
 def render(v, plan, dt):
     """核对区引用的 markdown：取象、账本、内部档、能力层、限定语、行动链、输入提示。"""
     L = ["## 判定（judge_prashna_standard.py）\n", f"提问时刻 {format_wall_time(dt)}；事项 {v['matter']}，"
-         f"事项宫 {v['matter_house']}，支持级 {v['level']}。\n"]
+         f"事项宫 {v['matter_house']}，支持级 {v['level']}。"
+         + (f"第 1 宫取 Arudha {v['arudha']['sign']}（提问时刻上升 {v['arudha']['udaya']}，rubric §14.1）。" if v.get("arudha") else "")
+         + "\n"]
     if plan.keywords:
         L.append("**取象**：" + "；".join(
             f"{k['word']} → {'、'.join(map(str, k.get('houses', ()))) or '—'} 宫"
@@ -118,14 +120,17 @@ def main():
     ap.add_argument("--tz", required=True)
     ap.add_argument("--plan", required=True, help="取象单 prashna_plan.json")
     ap.add_argument("--out-dir", required=True, help="当前 prashna_* 目录")
+    ap.add_argument("--arudha", choices=SIGNS, help="起盘产物元信息「后续脚本另加」写了才照抄")
     a = ap.parse_args()
     out = Path(a.out_dir)
     if not (out / "structured_prashna.md").exists():
         ap.error(f"{out} 下没有 structured_prashna.md；先运行 build_prashna_data.py")
     plan = Plan.from_dict(json.loads(Path(a.plan).read_text(encoding="utf-8")))
     dt = parse_local_datetime(a.datetime, a.tz)
-    base, variants = charts(dt, a.lat, a.lon, a.tz, plan.location)
+    base, variants = charts(dt, a.lat, a.lon, a.tz, plan.location, a.arudha)
     v = judge(base, plan, variants=variants)
+    if base.get("arudha"):
+        v["arudha"] = base["arudha"]
     (out / "prashna_verdict.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "prashna_verdict.md").write_text(render(v, plan, dt), encoding="utf-8")
     if v["matter"] == "描述":
