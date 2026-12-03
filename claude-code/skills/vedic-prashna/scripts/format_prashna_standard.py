@@ -212,7 +212,8 @@ def _lord_ability(chart, house):
     （M-XIV.42：宫主落本宫起算的吉位，该宫之事圆满；坐本宫＝本宫起算第 1 宫）。
     救应：吉星同宫或照射；宫主入旺、本座或落天然友座（落陷星不算）；落陷而落吉位（M-XIV.40"弱而落吉位，多少能得"，
     落陷一项照记，只作救应）。
-    结论：三项及以上，或两项而无救应 → 严重受损；一到两项 → 能力打折；无折损项时有力或正常。
+    结论：落陷又落 6／8／12 宫（M-XIV.39 既弱又落凶位，结果为否）→ 严重受损；其余有折损项 → 能力打折
+    （项数与救应只进叙述，M-XIV.30 注要权衡，不按项数否决）；无折损项时有力或正常。
     """
     planet = chart["house_lords"][house]["lord"]
     data = chart["planets"][planet]
@@ -245,7 +246,7 @@ def _lord_ability(chart, house):
         rescue.append("入旺" if basic == "exalted" else "本座" if basic in {"own_sign", "moolatrikona"} else "天然友座")
     if basic == "debilitated" and where in GOOD_PLACES:
         rescue.append(f"弱而落吉位（{where}宫）")
-    if len(factors) >= 3 or (len(factors) == 2 and not rescue):
+    if "落陷" in factors and any(x.startswith("落") and x.endswith("宫") for x in factors):
         verdict = "严重受损"
     elif factors:
         verdict = "能力打折"

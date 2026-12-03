@@ -352,7 +352,9 @@ def test_standard_worked_examples() -> None:
 
     # 能力层与意愿层事实（2026-10-28 杭州私下见面盘的结构，Pisces 上升）。期望值手算：
     # 7 宫主 Mercury 落 8 宫 Libra、逆行，同宫 Venus 是 Libra 宫主（吉）且 Libra 为天然友座 → 两项、有救应 → 能力打折；
-    # 3 宫主 Venus 本座但落 8 宫、燃烧、逆行、同宫 Sun 与照射的 Mars 皆凶且无吉 → 四项 → 严重受损。
+    # 3 宫主 Venus 本座但落 8 宫、燃烧、逆行、同宫 Sun 与照射的 Mars 皆凶且无吉 → 四项，但不落陷：强而落凶位
+    # （M-XIV.40 事出现而不得享），不是 XIV.39 既弱又落凶位 → 能力打折（12-03 起不按项数否决，rubric §5）；
+    # 6 宫主 Sun 落陷又落 8 宫 → XIV.39 → 严重受损；2 宫主 Mars 落陷而落 5 宫（吉位）→ 能力打折。
     order = fs.SIGNS[11:] + fs.SIGNS[:11]
     lords = {h: {"sign": order[h - 1], "lord": fs.SIGN_LORDS[order[h - 1]]} for h in range(1, 13)}
     where = {"Sun": (8, "Libra"), "Moon": (3, "Taurus"), "Mars": (5, "Cancer"),
@@ -375,10 +377,12 @@ def test_standard_worked_examples() -> None:
     planet, factors, rescue, verdict = fs._lord_ability(pisces, 7)
     assert (planet, verdict) == ("Mercury", "能力打折"), (factors, rescue, verdict)
     assert factors == ["落8宫", "逆行"] and "天然友座" in rescue and "吉星占照" in rescue, (factors, rescue)
-    assert fs._lord_ability(pisces, 3)[3] == "严重受损"
+    assert fs._lord_ability(pisces, 3)[3] == "能力打折"
+    assert fs._lord_ability(pisces, 6)[1][:2] == ["落陷", "落8宫"] and fs._lord_ability(pisces, 6)[3] == "严重受损"
+    assert fs._lord_ability(pisces, 2)[3] == "能力打折"
     # 8 宫主 Venus 坐本宫（Libra 8 宫）：不记"落8宫"（M-XIV.42）；3 宫主同一颗 Venus 不在本宫，仍记
     _, f8, _, v8 = fs._lord_ability(pisces, 8)
-    assert "落8宫" not in f8 and f8[:2] == ["燃烧", "逆行"] and v8 == "严重受损", (f8, v8)
+    assert "落8宫" not in f8 and f8[:2] == ["燃烧", "逆行"] and v8 == "能力打折", (f8, v8)
     assert "落8宫" in fs._lord_ability(pisces, 3)[1]
     # Lagna 主 Jupiter 被 Mars 同宫：能力表写出凶星名，供按需减项（rubric §2.1）
     assert fs._lord_ability(pisces, 1)[1] == ["受凶星占照（Mars）、无吉星"]
@@ -492,23 +496,44 @@ def test_judge_worked_example() -> None:
         "qualifiers": ["私下", "主动"], "location": "city"})
     v = pr.judge(base, plan, variants=variants)
     got = [(e["rule_id"], e["direction"], bool(e["excluded"])) for e in v["ledger"]]
-    assert got == [("P-I.4", "mixed", False), ("P-I.3", "unf", False), ("M-XVII.5", "none", False),
+    # 12-03 P-I.4 只数占据（rubric §3）：Pisces 双升、Lagna 只有 Saturn 占（凶）、六分盘 3／3 相等 → 凶多记不利；
+    # 原先把 Jupiter 照 Lagna 也数进来打成 1：1 记混合。合计由 +1 变 0，档由偏成·有阻力变持平·吉凶相当
+    assert got == [("P-I.4", "unf_lean", False), ("P-I.3", "unf", False), ("M-XVII.5", "none", False),
                    ("M-XVII.15", "none", False), ("M-XVII.16", "fav", False), ("M-XVII.17", "unf", True),
                    ("P-IV.1", "mixed", False), ("M-XIV.43", "fav", False)], got
-    assert v["sum"] == 1 and (v["tier"], v["strength"]) == ("偏成", "有阻力"), (v["sum"], v["tier"], v["strength"])
+    assert v["sum"] == 0 and (v["tier"], v["strength"]) == ("持平", "吉凶相当"), (v["sum"], v["tier"], v["strength"])
     assert v["branches"] == [] and v["sensitive"][0]["rules"] == ["P-I.4"], v["sensitive"]
+    assert v["sensitive"][0]["tier"] == "偏成·有阻力", v["sensitive"]
     assert v["chain"]["verdict"] == "偏会"
     assert [(q["name"], q["result"]) for q in v["qualifiers"]] == [("私下", "成立"), ("主动", "成立")], v["qualifiers"]
     ab = v["ability"]
     assert (ab["planet"], ab["factors"], ab["verdict"]) == ("Mercury", ["逆行"], "能力打折"), ab
     assert ab["dropped"] == ["落8宫（措辞点到的宫，应象）"], ab["dropped"]
 
-    # 三项拍板全关＝冻结版账本：合计 −1（HANDOFF 19.5）；档按所给时刻为偏不成·有转机，
-    # −60 秒 P-I.4 转有利、合计 0（持平·吉凶相当）：只记输入提示，不改档
+    # 三项拍板全关＝冻结版账本：冻结时合计 −1（HANDOFF 19.5）；12-03 P-I.4 只数占据后记不利，合计 −2，档偏不成·有转机；
+    # −60 秒 P-I.4 不再记不利、合计 −1，档仍偏不成·有转机：只记输入提示，不改档
     off = pr.judge(base, plan, pr.Options(d2_link=False, d3_need=False, d4_context=False), variants)
-    assert off["sum"] == -1 and (off["tier"], off["strength"]) == ("偏不成", "有转机"), (off["sum"], off["tier"])
-    assert off["sensitive"][0]["tier"] == "持平·吉凶相当", off["sensitive"]
+    assert off["sum"] == -2 and (off["tier"], off["strength"]) == ("偏不成", "有转机"), (off["sum"], off["tier"])
+    assert off["sensitive"][0]["tier"] == "偏不成·有转机", off["sensitive"]
     assert off["ability"]["factors"] == ["落8宫", "逆行"], off["ability"]
+
+    # 两说只比档位（12-03，rubric §4）：档同强度异＝过程两说、档位照用；档异＝持平·两说；两边都是持平仍记持平·两说
+    def entries(*dirs):
+        return [pr.Entry(f"R{i}", "B", "", d, "", alt=a) for i, (d, a) in enumerate(dirs)]
+    stub = type("Stub", (), {"house_of_matter": lambda self: 7})()
+    saved = pr.build_ledger, pr.ability
+    try:
+        for dirs, veto, want in (
+                ((("fav", None), ("fav", None), ("unf", "fav")), False, ("偏成", "过程两说", ["偏成·有阻力", "偏成·顺"])),
+                ((("fav", None), ("unf", "fav")), False, ("持平", "两说", ["持平·吉凶相当", "偏成·顺"])),
+                ((("mixed", "none"),), False, ("持平", "两说", ["持平·吉凶相当", "持平·盘面未给方向"])),
+                ((("fav", None), ("fav", None), ("unf", "fav")), True, ("偏不成", "能力不足", ["偏成·有阻力", "偏成·顺"]))):
+            pr.build_ledger = lambda c, p, o, _e=entries(*dirs): _e
+            pr.ability = lambda *a, _v=veto, **k: {"verdict": "严重受损" if _v else "能力打折"}
+            _, _, tier, strength, _, branches = pr._core(None, stub, pr.Options())
+            assert (tier, strength, branches) == want, (dirs, veto, tier, strength, branches)
+    finally:
+        pr.build_ledger, pr.ability = saved
 
     # 测试用户例："对方会公开我们的关系吗"，7 宫主飞 8 宫、8 宫主坐 8 宫 → 取隐藏之意，"公开"不成立。
     # 显隐第 2 步落入优先于连接（M-XIV.47）：Mercury 落 8 宫即定私密，不因它与 10 宫主互为 4／10 宫而打平落到半球

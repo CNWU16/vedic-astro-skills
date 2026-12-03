@@ -150,8 +150,8 @@ def six_majority(f):
 
 
 def p_i4(f):
-    """P-I.4：(1) Lagna 有吉星占或落吉 varga（六分盘多数）；(2) 头升座。两条同向定方向，否则按第 1 宫标签与六分盘
-    合计一条数占优（rubric §4.1）。"""
+    """P-I.4：(1) Lagna 有吉星占或落吉 varga（六分盘多数）；(2) 头升座。两条同向定方向，否则按第 1 宫占据标签与六分盘
+    合计一条数占优（rubric §3；原文只说占据，不数照射）。"""
     occ = f.occ(1)
     v, vtext = six_majority(f)
     c1 = _d(_any(occ, "B") or v == "B", _any(occ, "M") or v == "M")
@@ -161,7 +161,7 @@ def p_i4(f):
         return "fav", ev
     if c1 == "unf" and c2 == "unf":
         return "unf", ev
-    b, m = _bm(f.both(1))
+    b, m = _bm(occ)
     return _count(b + (v == "B"), m + (v == "M")), ev
 
 
@@ -723,7 +723,7 @@ def ability(chart, house, plan, opts=Options()):
         if x.startswith("落") and x.endswith("宫") and int(x[1:-1]) in roles:
             dropped.append(x + "（措辞点到的宫，应象）"); continue
         out.append(x)
-    if len(out) >= 3 or (len(out) == 2 and not rescue):
+    if "落陷" in out and any(x.startswith("落") and x.endswith("宫") for x in out):  # M-XIV.39（rubric §5）
         v = "严重受损"
     elif out:
         v = "能力打折"
@@ -838,10 +838,14 @@ def _core(chart, plan, opts):
     tier, strength, total = _tier(entries)
     branches = []
     if any(e.alt for e in entries if not e.excluded):
+        # rubric §4：两说只比档位。档位不同记持平·两说；档位相同、强度不同是过程分歧，档位照用，强度记"过程两说"
         t2 = _tier(entries, 1)
         if t2[:2] != (tier, strength):
             branches = [f"{tier}·{strength}", f"{t2[0]}·{t2[1]}"]
-            tier, strength = "持平", "两说"
+            if t2[0] != tier or tier == "持平":
+                tier, strength = "持平", "两说"
+            else:
+                strength = "过程两说"
     if ab["verdict"] == "严重受损":
         tier, strength = "偏不成", "能力不足"
     return entries, ab, tier, strength, total, branches
