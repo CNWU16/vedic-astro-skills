@@ -84,7 +84,7 @@
 - `P-III.3~4` 原文是王者之间的和解；Ayer 注"can be used in all cases where settlement of scores is involved"。复合、恢复往来是类比，标 B；
   谈判、和解原文覆盖（注"… negotiations"），标 A。
 - 人形星座：`P-III.3~4` 取 Gemini、Virgo、Libra、Aquarius（III.3 Ayer 注）；`P-IV.2` 按本偈正文只取 Libra、Gemini、Aquarius。各用各的清单。
-- III.3 的"凶星落变动座则冲突"属和解规则本身，要用；`P-I.2`、`P-II.1~2` 的动／固座讲位置得失，不进复合主判。
+- III.3 的"凶星落变动座则冲突"属和解规则本身，要用；变动座＝双体座（Ayer mutable，全书动／固／变动三分），不是动座；`P-I.2`、`P-II.1~2` 的动／固座讲位置得失，不进复合主判。
 - III.4 吉凶星混落角宫或人形 Lagna：注"will tend to continue the tension without resolving it, a preponderance of benefic influence leading to
   prospective resolution"，按 `judgment-rubric.md` §3 偈内占优数，吉占优记趋向和解（困难后成）。
 - 结婚：`P-VII.2` (a) Moon 落 3／5／7／11／6 宫且受吉星照，或 (b) 吉星落角宫、三方宫，则议婚能成；注：点名的是自然吉星，实指功能吉星，

@@ -248,14 +248,17 @@ def p_iii1(f):
 
 
 def p_iii34(f):
-    """P-III.3~4：人形座上升有吉星、吉星落 12／11 宫、吉星落角宫、人形 Lagna 受吉星照则和解；凶星落动座则冲突，
-    凶星同样落位受凶星照则相反；吉凶混落按 1／4／7／10 宫数占优（III.4 注）。"""
+    """P-III.3~4：人形座上升有吉星、吉星落 12／11 宫、吉星落角宫、人形 Lagna 受吉星照则和解；凶星落变动座（双体座，
+    Ayer mutable）则冲突；凶星落角宫又受凶星照则相反（III.4 "similarly placed" 指本偈的角宫／人形 Lagna，不含 III.3 的
+    12／11 宫）；吉凶混落按 1／4／7／10 宫数占优（III.4 注）。"""
     human = f.lsign in HUMAN_III3
     fav = (human and _any(f.occ(1), "B")) or any(_any(f.occ(h), "B") for h in (11, 12) + KENDRA) \
         or (human and _any(f.asp(1), "B"))
-    unf = any(f.sign(h) in MOV and _any(f.occ(h), "M") for h in range(1, 13)) \
-        or any(_any(f.occ(h), "M") and _any(f.asp(h), "M") for h in KENDRA + (11, 12))
-    ev = f"Lagna {f.lsign}{'（人形座）' if human else ''}；" + "；".join(f.text(h) for h in (1, 4, 7, 10, 11, 12))
+    mut = [f"{n}（{f.sign(h)}，{h} 宫）" for h in range(1, 13) if f.sign(h) not in MOV | FIX
+           for n, k in f.occ(h) if k == "M"]
+    unf = bool(mut) or any(_any(f.occ(h), "M") and _any(f.asp(h), "M") for h in KENDRA)
+    ev = f"Lagna {f.lsign}{'（人形座）' if human else ''}；" + "；".join(f.text(h) for h in (1, 4, 7, 10, 11, 12)) \
+        + f"；凶星落变动座：{'、'.join(mut) or '—'}"
     used = frozenset(h for h in (11, 12) if _any(f.occ(h), "B"))
     if fav and unf:
         return _count(*_bm([x for h in KENDRA for x in f.both(h)])), ev, used

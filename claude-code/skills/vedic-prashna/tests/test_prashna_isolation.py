@@ -528,6 +528,10 @@ def test_judge_worked_example() -> None:
     i4 = [e for e in v["ledger"] if e["rule_id"] == "P-I.4"][0]
     assert "占据 Saturn" in i4["evidence"] and "照射" not in i4["evidence"], i4["evidence"]
 
+    # P-III.3 "凶星落变动座则冲突"的变动座＝双体座（Ayer mutable；12-03 修正，原先读成动座）：Saturn 占 Pisces Lagna 要算进去
+    ev34 = pr.p_iii34(pr.Facts(base))[1]
+    assert "Saturn（Pisces，1 宫）" in ev34.split("凶星落变动座：")[1], ev34
+
     # 两说只比档位（12-03，rubric §4）：档同强度异＝过程两说、档位照用；档异＝持平·两说；两边都是持平仍记持平·两说
     def entries(*dirs):
         return [pr.Entry(f"R{i}", "B", "", d, "", alt=a) for i, (d, a) in enumerate(dirs)]
