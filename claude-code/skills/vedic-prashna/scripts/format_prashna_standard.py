@@ -452,7 +452,7 @@ def _lord_lines(chart):
         "> 意愿层：按 M-XIV.33／47／48 取象、M-XIV.43 看与 Lagna 主的连接。这里只列事实："
         "同宫与照射之星各管哪几宫（从 Lagna 起）；与 Lagna 主的连接按 M-XIV.43 列同宫、照射"
         "（单向即可，写明谁照谁）、互照、互换、互为4/10宫（角宫关系）。"
-        "同宫、照射之星按“带来什么、这题要不要、有没有力送到”读（`house-meanings.md` §5）；"
+        "同宫、照射之星按“带来什么、这题要不要、有没有力送到”读（`house-meanings.md` 第 7 节）；"
         "本表不进成事账。\n"
     )
     lines.append("| 宫 | 宫主 | 同宫之星（所管宫） | 照射宫主之星（所管宫） | 与 Lagna 主 |")
@@ -567,7 +567,7 @@ def _shadvarga_lines(chart):
     lines.append(f"- 六分盘多数临界距离：{critical_text}（Lagna 前移或后移这么多，多数结论会变）")
     lines.append(
         "- 用途边界：只供 `P-I.4` “falls in a benefic's varga”：多吉＝落吉 varga，"
-        "多凶＝落凶 varga，相等不计（数法见 `judgment-rubric.md` §4.1）；"
+        "多凶＝落凶 varga，相等不计（数法见 `judgment-rubric.md` §3）；"
         "禁止由此展开 D2、D3、D9、D12、D30 解读。"
     )
     lines.append("")
@@ -761,7 +761,8 @@ def format_standard_layer(chart):
         "Bhavan 兼容性筛选。这里只给事实，不在数据层生成成败结论。"
     )
     lines.append(
-        "> 判读前必须读取 `resources/standard-layer.md`，按题型支持级和适用规则账本消费。\n"
+        "> 判读按 SKILL.md「读什么」：规则原文要点在 `matter-rules.md` 与 `judgment-rubric.md`；"
+        "`standard-layer.md` 用来核原典与支持级。\n"
     )
 
     lines.append("### Lagna 与 rising Navamsa\n")

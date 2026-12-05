@@ -36,7 +36,7 @@ def _d(good, bad):
 
 
 def _count(good, bad):
-    """rubric §4.1 偈内占优：吉多记有利（困难后成），凶多记不利，相等记混合。"""
+    """rubric §3 偈内占优：吉多记有利（困难后成），凶多记不利，相等记混合。"""
     return "fav_d" if good > bad else "unf_lean" if bad > good else "mixed"
 
 
@@ -410,7 +410,7 @@ def p_vii2(f):
 
 
 def chyuti(f):
-    """P-I.2 Chyuti（Lagna）：动座且受本宫主或吉星占照、无凶星则变动成立；固定座不变；变动座按吉凶多寡（§4.1）。"""
+    """P-I.2 Chyuti（Lagna）：动座且受本宫主或吉星占照、无凶星则变动成立；固定座不变；变动座按吉凶多寡（rubric §3）。"""
     b, m = _bm(f.both(1))
     f.cite("+", f.facts(1, "B")); f.cite("-", f.facts(1, "M"))
     if f.lsign in MOV:
