@@ -92,7 +92,8 @@ def render(v, plan, dt):
             for k in plan.keywords) + (f"；所需征象星 {'、'.join(plan.needed_planets)}" if plan.needed_planets else "") + "\n")
     if v["matter"] == "描述":
         return "\n".join(L + render_describe(v))
-    L.append("**成事账**（每条原文见 `standard-layer.md` 核证矩阵；档由模型按 `judgment-rubric.md` §2 权衡，不按条数）：\n")
+    L.append("**成事账**（每条说什么：本事古法见 `matter-rules.md` 登记表与第 4 节，其余见 `judgment-rubric.md` §1.1、§3；档由模型按 "
+             "rubric §2 权衡，不按条数，混合条目两面各自称分量）：\n")
     L.append("| rule_id | 支持级 | 适用理由 | 原始证据 | 方向 |")
     L.append("|---|---|---|---|---|")
     for e in v["ledger"]:

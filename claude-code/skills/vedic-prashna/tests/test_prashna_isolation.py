@@ -715,7 +715,7 @@ def test_evidence_sheet() -> None:
     md = judge.render(v, plan, dt)
     for word in ("合计", "计分", "内部档", "偏成·", "偏不成·", "有阻力", "有转机"):
         assert word not in md, word
-    assert "**硬规则**：无" in md and "**星况**" in md and "按 `judgment-rubric.md` §2 权衡" in md, md
+    assert "**硬规则**：无" in md and "**星况**" in md and "档由模型按 rubric §2 权衡" in md and "`matter-rules.md` 登记表与第 4 节" in md, md
     # 强弱一处定义：10 宫主 Venus 天秤 moolatrikona，星况"强（本座）"，能力层救应"本座"
     venus = next(s for s in ev["stars"] if s["planet"] == "Venus")
     assert (venus["strength"], venus["why"]) == ("强", "本座") and "本座" in fs._lord_ability(base, 10)[2], venus
